@@ -1,0 +1,115 @@
+---
+import { buildSheet, COLUMNS, ROWS, type Cell } from '../lib/sheet.ts';
+import { pencilLoop } from '../lib/pencil.ts';
+import { seeded } from '../lib/random.ts';
+
+const STEP = 10;
+const SIZE = 7.6;
+const PAD = 12;
+const width = COLUMNS * STEP + PAD * 2;
+const height = ROWS * STEP + PAD * 2;
+
+const cells = buildSheet();
+const x = (c: Cell) => PAD + c.col * STEP + (STEP - SIZE) / 2;
+const y = (c: Cell) => PAD + c.row * STEP + (STEP - SIZE) / 2;
+const squares = (list: Cell[]) =>
+	list.map((c) => `M${x(c).toFixed(1)} ${y(c).toFixed(1)}h${SIZE}v${SIZE}h-${SIZE}z`).join('');
+
+const random = seeded(28);
+const marks = cells
+	.filter((c) => c.missing)
+	.map((c) => pencilLoop(x(c) + SIZE / 2, y(c) + SIZE / 2, 10, random))
+	.join('');
+---
+
+<figure class="sheet">
+	<div class="sheet-head">
+		<p class="sheet-title" id="sheet-title">1,727 reports to the police registry, one square each</p>
+		<label class="sheet-control">
+			<input type="checkbox" id="show-missing" />
+			Show the 28 missing
+		</label>
+	</div>
+	<svg viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby="sheet-title" aria-describedby="sheet-caption">
+		<path class="present" d={squares(cells.filter((c) => !c.missing))} />
+		<path class="missing" d={squares(cells.filter((c) => c.missing))} />
+		<path class="marks" d={marks} />
+	</svg>
+	<figcaption id="sheet-caption">
+		I went through all of them, across 161 properties, and 28 were missing. The numbers are real. The position of each
+		square is not.
+	</figcaption>
+</figure>
+
+<style>
+	.sheet {
+		margin: 0;
+		min-width: 0;
+	}
+	.sheet-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 4px 24px;
+		margin-bottom: 8px;
+	}
+	.sheet-title {
+		margin: 0;
+		font-weight: 600;
+	}
+	.sheet-control {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 44px;
+		cursor: pointer;
+	}
+	input {
+		width: 20px;
+		height: 20px;
+		margin: 0;
+		accent-color: var(--green);
+		cursor: pointer;
+	}
+	/* The viewBox has 12 units of air for the pencil marks; pull it out so the squares align with the text. */
+	svg {
+		display: block;
+		width: 105%;
+		height: auto;
+		margin-inline: -2.5%;
+		overflow: visible;
+	}
+	path {
+		fill: var(--green);
+	}
+	.marks {
+		fill: none;
+		stroke: var(--red);
+		stroke-width: 1.5px;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		vector-effect: non-scaling-stroke;
+		opacity: 0;
+	}
+	.sheet:has(input:checked) .present {
+		opacity: 0.16;
+	}
+	.sheet:has(input:checked) .missing {
+		opacity: 0;
+	}
+	.sheet:has(input:checked) .marks {
+		opacity: 1;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		path {
+			transition: opacity var(--transition);
+		}
+	}
+	figcaption {
+		margin-top: 8px;
+		max-width: 60ch;
+		color: var(--secondary);
+		font-size: 0.9375rem;
+	}
+</style>

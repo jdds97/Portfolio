@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { withBase } from '../lib/url.ts';
+---
+
+<Layout title="This page never arrived, Jesús de Dios" description="I checked. It's not here.">
+	<section class="wrap lost">
+		<h1>This page never arrived</h1>
+		<p>I checked. It's not here.</p>
+		<p><a class="button primary" href={withBase()}>Go to the start</a></p>
+	</section>
+</Layout>

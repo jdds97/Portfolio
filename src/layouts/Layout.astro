@@ -1,22 +1,75 @@
+---
+import '@fontsource-variable/familjen-grotesk/index.css';
+import '@fontsource-variable/geist-mono/index.css';
+import familjen from '@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2?url';
+import '../styles/global.css';
+import { withBase } from '../lib/url.ts';
+
+interface Props {
+	title: string;
+	description: string;
+	/** Path under the base, for the canonical URL. Omit on the 404 page. */
+	path?: string;
+}
+
+const { title, description, path } = Astro.props;
+const absolute = (p: string) => new URL(withBase(p), Astro.site).href;
+const canonical = path === undefined ? undefined : absolute(path);
+
+const person = {
+	'@context': 'https://schema.org',
+	'@type': 'Person',
+	name: 'Jesús de Dios',
+	jobTitle: 'Python backend engineer',
+	url: absolute(''),
+	email: 'mailto:jesusdediossanchez@gmail.com',
+	address: { '@type': 'PostalAddress', addressLocality: 'Seville', addressCountry: 'ES' },
+	sameAs: ['https://www.linkedin.com/in/jesus-de-dios-sanchez', 'https://github.com/jdds97'],
+};
+---
+
 <!doctype html>
 <html lang="en">
 	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta name="theme-color" content="#fbfcfa" />
+		<link rel="preload" href={familjen} as="font" type="font/woff2" crossorigin />
+		<link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
+		{canonical && <link rel="canonical" href={canonical} />}
+		{!canonical && <meta name="robots" content="noindex" />}
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		{canonical && <meta property="og:url" content={canonical} />}
+		<meta property="og:image" content={absolute('og.png')} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<script type="application/ld+json" is:inline set:html={JSON.stringify(person).replace(/</g, '\\u003c')} />
 	</head>
 	<body>
-		<slot />
+		<a class="skip" href="#main">Skip to content</a>
+		<header class="wrap site-header">
+			<a class="home" href={withBase()}>Jesús de Dios</a>
+			<nav aria-label="Main">
+				<ul>
+					<li><a href={withBase('#work')}>Work</a></li>
+					<li><a href={withBase('#live')}>Live projects</a></li>
+					<li><a href={withBase('#how')}>How I work</a></li>
+					<li><a href={withBase('#experience')}>Experience</a></li>
+					<li><a href="mailto:jesusdediossanchez@gmail.com">Email me</a></li>
+				</ul>
+			</nav>
+		</header>
+		<main id="main" tabindex="-1">
+			<slot />
+		</main>
+		<footer class="wrap site-footer">
+			<p>Built with Astro, no JavaScript in your browser.</p>
+			<p><a href="https://github.com/jdds97/Portfolio">Read the code</a></p>
+		</footer>
 	</body>
 </html>
-
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
