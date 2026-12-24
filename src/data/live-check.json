@@ -1,0 +1,26 @@
+{
+	"checkedAt": "2026-12-24T13:17:33.900Z",
+	"projects": {
+		"directo": {
+			"url": "https://directoproducciones.com",
+			"expected": "Que se vea",
+			"status": 200,
+			"found": true,
+			"ok": true
+		},
+		"nazareno": {
+			"url": "https://nazarenodoshermanasfs.com",
+			"expected": "Nazareno Dos Hermanas FS",
+			"status": 200,
+			"found": true,
+			"ok": true
+		},
+		"neustudio": {
+			"url": "https://neustudio.es",
+			"expected": "Neu Studio",
+			"status": 200,
+			"found": true,
+			"ok": true
+		}
+	}
+}

@@ -1,0 +1,23 @@
+[
+	{
+		"id": "directo",
+		"name": "Directo Producciones",
+		"url": "https://directoproducciones.com",
+		"expected": "Que se vea",
+		"text": "A TV production company. I moved them from WordPress to Astro on Cloudflare, with a panel so they can edit it alone. There's an encrypted copy every day, and I tested that it can be restored."
+	},
+	{
+		"id": "nazareno",
+		"name": "Nazareno Dos Hermanas FS",
+		"url": "https://nazarenodoshermanasfs.com",
+		"expected": "Nazareno Dos Hermanas FS",
+		"text": "The futsal club of my town. News, teams, results and a shop, with 560 articles that the club manages from its own panel."
+	},
+	{
+		"id": "neustudio",
+		"name": "Neu Studio",
+		"url": "https://neustudio.es",
+		"expected": "Neu Studio",
+		"text": "A tattoo studio. The artists, their work and a button to book, in black, white and one blue."
+	}
+]
