@@ -1,3 +1,13 @@
+/* Same width and height as Familjen Grotesk, so the text doesn't move when the font arrives. */
+@font-face {
+	font-family: 'Familjen fallback';
+	src: local('Arial'), local('Liberation Sans'), local('Helvetica');
+	size-adjust: 94%;
+	ascent-override: 109.1%;
+	descent-override: 23.9%;
+	line-gap-override: 0%;
+}
+
 :root {
 	color-scheme: light;
 	--page: #fbfcfa;
@@ -8,7 +18,7 @@
 	--green: #1d5c3a;
 	--red: #c8321f;
 	--hairline: rgb(22 33 26 / 10%);
-	--sans: 'Familjen Grotesk Variable', system-ui, sans-serif;
+	--sans: 'Familjen Grotesk Variable', 'Familjen fallback', system-ui, sans-serif;
 	--mono: 'Geist Mono Variable', ui-monospace, monospace;
 	--transition: 160ms cubic-bezier(0.22, 1, 0.36, 1);
 	--gutter: 16px;
