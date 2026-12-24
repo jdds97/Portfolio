@@ -1,14 +1,29 @@
 {
-  "name": "",
+  "name": "portfolio",
   "type": "module",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check": "astro check",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "check:live": "node scripts/check-live.mjs",
+    "og": "node scripts/og.mjs"
   },
   "dependencies": {
-    "astro": "^5.1.10"
+    "@fontsource-variable/familjen-grotesk": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "astro": "^7.5.3"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^22.20.8",
+    "typescript": "^6.0.3"
   }
 }
