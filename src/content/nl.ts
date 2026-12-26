@@ -206,11 +206,14 @@ export const nl: Text = {
 	},
 	skills: {
 		title: 'Wat ik gebruik, en waarvoor',
+		slogans: { need: 'Hebben we dit nodig?', proof: 'Een 200 bewijst niets' },
 		list: [
+			['Het ontwerpen', 'DDD, hexagonale architectuur, CQRS, events'],
 			['De service bouwen', 'Python, FastAPI, Django, SQLAlchemy, PostgreSQL, pytest'],
 			['Tussen services', 'EventBridge en SQS, Redis, Celery, webhooks'],
 			['In productie', 'AWS, Terraform, Docker, GitLab CI, GitHub Actions'],
 			['Wat mensen zien', 'TypeScript, React, Next.js, Astro, Cloudflare Workers'],
+			['Met AI', 'Claude Code, Gemini en MCP-servers. Daarna controleer ik wat ze gedaan hebben'],
 			['Opleiding', 'BSc in Software Development and Testing (UOC, UNED en Open Universiteit), in het Engels, nog bezig'],
 			['Andere studies', 'Ontwikkeling van webapplicaties, eindcijfer 10 van 10. Telecommunicatie-installaties'],
 			['Talen', 'Spaans, moedertaal. Engels, B2'],

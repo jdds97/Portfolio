@@ -1,51 +1,286 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import type { Text } from '../content/index.ts';
+import { seeded } from '../lib/random.ts';
+import { GROUPS, STICKERS } from '../lib/stickers.ts';
 
 const { t } = Astro.props as { t: Text['skills'] };
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/art/things/*.webp', { eager: true });
+const drawing = (id: string) => files[`../assets/art/things/${id}.webp`].default;
+// Nobody puts stickers in a straight line.
+const random = seeded(7);
+const loose = (most: number) => ((random() * 2 - 1) * most).toFixed(1);
+const place = (i: number) => `--i:${i};--turn:${loose(13)}deg;--x:${loose(5)}%;--y:${loose(9)}%`;
 ---
 
 <section class="skills block" aria-labelledby="skills-title">
 	<div class="wrap">
 		<h2 id="skills-title">{t.title}</h2>
-		<dl>
-			{
-				t.list.map(([term, value]) => (
-					<div>
-						<dt>{term}</dt>
-						<dd>{value}</dd>
-					</div>
-				))
-			}
-		</dl>
+		<div class="desk">
+			<div class="laptop" aria-hidden="true">
+				<div class="lid" data-lid>
+					{
+						STICKERS.map(({ id, group, shape, name, back, ink, word, art, box, paths }, i) => (
+							<span class={`sticker ${shape}`} data-group={group} data-name={shape === 'pill' ? undefined : name} style={`${place(i)};--back:${back};--letters:${ink ?? paths?.[0][0]}`}>
+								{paths && (
+									<svg viewBox={`0 0 ${box} ${box}`}>
+										{paths.map(([fill, d]) => (
+											<path fill={fill} d={d} />
+										))}
+									</svg>
+								)}
+								{shape === 'pill' && <b>{name}</b>}
+								{word && <b>{word}</b>}
+								{shape === 'say' && <b>{t.slogans[id as keyof typeof t.slogans]}</b>}
+								{shape === 'hexagon' && (
+									<svg viewBox="0 0 100 100" stroke-linejoin="round" stroke-linecap="round">
+										<path d="M50 5 89 27.5v45L50 95 11 72.500v-45z" fill={back} stroke="var(--ink)" stroke-width="16" />
+										<path d="M50 5 89 27.500v45L50 95 11 72.500v-45z" fill={back} stroke="#fff" stroke-width="9" />
+										<path d="M50 32 66 41v18L50 68 34 59V41z" fill={ink} />
+										<path d="M50 32V17M66 59l13 7.500M34 59l-13 7.500" stroke={ink} stroke-width="6" />
+									</svg>
+								)}
+								{art && <Image src={drawing(art)} alt="" height={130} />}
+							</span>
+						))
+					}
+				</div>
+				<div class="base"></div>
+			</div>
+			<dl>
+				{
+					t.list.map(([term, value], i) => (
+						<div data-group={GROUPS[i]}>
+							<dt>{term}</dt>
+							<dd>{value}</dd>
+						</div>
+					))
+				}
+			</dl>
+		</div>
 	</div>
 </section>
 
 <style>
 	.skills {
+		overflow: clip;
 		background: var(--paper);
 	}
-	dl {
+	.desk {
+		display: grid;
+		grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+		align-items: start;
+		gap: 40px clamp(32px, 5vw, 80px);
 		margin-top: clamp(32px, 4vw, 64px);
+	}
+
+	/* The lid of a laptop, seen from the back. */
+	.laptop {
+		position: sticky;
+		top: 104px;
+	}
+	.lid {
+		--s: clamp(56px, 13.4cqi, 96px);
+		display: flex;
+		flex-wrap: wrap;
+		align-content: center;
+		align-items: center;
+		justify-content: center;
+		gap: calc(var(--s) * 0.13) calc(var(--s) * 0.1);
+		min-height: 62cqi;
+		padding: calc(var(--s) * 0.34) calc(var(--s) * 0.2);
+		border: 6px solid var(--ink);
+		border-radius: 30px 30px 10px 10px;
+		background: #c3cdf0;
+	}
+	.laptop {
+		container-type: inline-size;
+	}
+	.base {
+		width: 106%;
+		height: 26px;
+		margin: -6px 0 0 -3%;
+		border: 6px solid var(--ink);
+		border-radius: 6px 6px 22px 22px;
+		background: linear-gradient(90deg, transparent 42%, var(--ink) 42% 58%, transparent 58%) top / 100% 5px no-repeat #9fabda;
+	}
+
+	.sticker {
+		position: relative;
+		display: grid;
+		flex: none;
+		place-items: center;
+		translate: calc(var(--x) + var(--mx, 0px)) calc(var(--y) + var(--my, 0px));
+		rotate: var(--turn);
+		border: calc(var(--s) * 0.06) solid #fff;
+		background: var(--back);
+		box-shadow: 0 0 0 3px var(--ink);
+		color: var(--letters);
+		cursor: grab;
+		transition: scale 160ms var(--out), opacity 160ms;
+		user-select: none;
+	}
+	.sticker svg {
+		width: 64%;
+		height: auto;
+		pointer-events: none;
+	}
+	.round {
+		width: var(--s);
+		aspect-ratio: 1;
+		border-radius: 50%;
+	}
+	.square {
+		width: calc(var(--s) * 0.92);
+		aspect-ratio: 1;
+		border-radius: 24%;
+	}
+	.square svg {
+		width: 72%;
+	}
+	.pill {
+		grid-auto-flow: column;
+		gap: calc(var(--s) * 0.1);
+		height: calc(var(--s) * 0.66);
+		padding-inline: calc(var(--s) * 0.16) calc(var(--s) * 0.2);
+		border-radius: 99px;
+	}
+	.pill svg {
+		width: calc(var(--s) * 0.32);
+	}
+	.sticker b {
+		font: 400 calc(var(--s) * 0.21) / 1.05 var(--display);
+		white-space: nowrap;
+	}
+	.word,
+	.say {
+		padding: calc(var(--s) * 0.12) calc(var(--s) * 0.18);
+		border-radius: calc(var(--s) * 0.16);
+	}
+	.word b {
+		font-size: calc(var(--s) * 0.42);
+	}
+	.say b {
+		font-size: calc(var(--s) * 0.24);
+	}
+	.hexagon,
+	.drawing {
+		border: 0;
+		background: none;
+		box-shadow: none;
+	}
+	.hexagon svg {
+		width: calc(var(--s) * 1.1);
+		overflow: visible;
+	}
+	.drawing :global(img) {
+		width: auto;
+		height: calc(var(--s) * 1.04);
+		filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff);
+		pointer-events: none;
+	}
+	.sticker[data-name]::after {
+		content: attr(data-name);
+		position: absolute;
+		bottom: calc(100% + 8px);
+		left: 50%;
+		z-index: 1;
+		padding: 5px 12px;
+		border-radius: 8px;
+		background: var(--ink);
+		color: #fff;
+		font: 600 1rem/1.3 var(--text);
+		white-space: nowrap;
+		translate: -50% 0;
+		rotate: calc(var(--turn) * -1);
+		visibility: hidden;
+	}
+	.sticker:hover {
+		z-index: 2;
+	}
+	.sticker:hover::after {
+		visibility: visible;
+	}
+	.sticker:global(.held) {
+		z-index: 3;
+		scale: 1.16;
+		cursor: grabbing;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.lid:global(.empty) .sticker {
+			opacity: 0;
+		}
+		.lid:global(.filling) .sticker {
+			animation: stick 280ms calc(var(--i) * 55ms) var(--out) backwards;
+		}
+	}
+	@keyframes stick {
+		from {
+			opacity: 0;
+			transform: scale(1.9) rotate(18deg);
+		}
+	}
+
+	dl {
 		border-top: 4px solid currentColor;
 	}
 	dl div {
-		display: grid;
-		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-		align-items: baseline;
-		gap: 4px clamp(24px, 5vw, 80px);
-		padding-block: 18px 20px;
+		padding-block: 14px 16px;
 		border-bottom: 2px solid color-mix(in srgb, currentColor 18%, transparent);
 	}
 	dt {
-		font: 400 clamp(1.25rem, 1rem + 1vw, 1.875rem) / 1.15 var(--display);
+		font: 400 clamp(1.25rem, 1rem + 0.8vw, 1.625rem) / 1.15 var(--display);
 	}
 	dd {
-		font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+		margin-top: 6px;
+		font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
 		line-height: 1.5;
 	}
-	@media (max-width: 820px) {
-		dl div {
+	@media (max-width: 960px) {
+		.desk {
 			grid-template-columns: minmax(0, 1fr);
+		}
+		.laptop {
+			position: static;
+			width: 94%;
+			margin-inline: auto;
 		}
 	}
 </style>
+
+<!-- Point at a row and its stickers come forward. -->
+<style is:inline set:html={GROUPS.map((group) => `.skills:has(dl [data-group=${group}]:hover) .sticker{opacity:.28}.skills:has(dl [data-group=${group}]:hover) .sticker[data-group=${group}]{opacity:1;scale:1.14;z-index:2}`).join('')}></style>
+
+<script>
+	import { calm, onceVisible } from '../scripts/motion.ts';
+
+	const lid = document.querySelector<HTMLElement>('[data-lid]')!;
+	if (!calm.matches) {
+		lid.classList.add('empty');
+		onceVisible(lid, () => lid.classList.replace('empty', 'filling'), 0.2);
+	}
+
+	// With a mouse or a pen, every sticker can be moved. A finger keeps scrolling the page.
+	let held: { sticker: HTMLElement; x: number; y: number } | undefined;
+	const far = (sticker: HTMLElement, name: string) => parseFloat(sticker.style.getPropertyValue(name)) || 0;
+	lid.addEventListener('pointerdown', (event) => {
+		const sticker = (event.target as Element).closest<HTMLElement>('.sticker');
+		if (!sticker || event.pointerType === 'touch' || event.button) return;
+		event.preventDefault();
+		held = { sticker, x: event.clientX - far(sticker, '--mx'), y: event.clientY - far(sticker, '--my') };
+		sticker.setPointerCapture(event.pointerId);
+		sticker.classList.add('held');
+	});
+	lid.addEventListener('pointermove', (event) => {
+		if (!held) return;
+		held.sticker.style.setProperty('--mx', `${event.clientX - held.x}px`);
+		held.sticker.style.setProperty('--my', `${event.clientY - held.y}px`);
+	});
+	const drop = () => {
+		held?.sticker.classList.remove('held');
+		held = undefined;
+	};
+	lid.addEventListener('pointerup', drop);
+	lid.addEventListener('pointercancel', drop);
+</script>

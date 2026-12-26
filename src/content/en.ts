@@ -205,11 +205,14 @@ export const en = {
 	},
 	skills: {
 		title: 'What I use, and for what',
+		slogans: { need: 'Do we need it?', proof: 'A 200 is not proof' },
 		list: [
+			['Designing it', 'DDD, hexagonal architecture, CQRS, events'],
 			['Building the service', 'Python, FastAPI, Django, SQLAlchemy, PostgreSQL, pytest'],
 			['Between services', 'EventBridge and SQS, Redis, Celery, webhooks'],
 			['Running it', 'AWS, Terraform, Docker, GitLab CI, GitHub Actions'],
 			['The part people see', 'TypeScript, React, Next.js, Astro, Cloudflare Workers'],
+			['With AI', 'Claude Code, Gemini and MCP servers. Then I check what they did'],
 			['Degree', 'BSc in Software Development and Testing (UOC, UNED and Open Universiteit), in English, in progress'],
 			['Other studies', 'Web Application Development, final grade 10 out of 10. Telecommunications Installations'],
 			['Languages', 'Spanish, native. English, B2'],

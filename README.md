@@ -48,6 +48,7 @@ Some decisions, and why:
 - Everything works with the keyboard, and changes are announced to screen readers.
 - The first visit follows the language of the browser. If you choose another one, the page remembers it.
 - The bulb in the header turns off the lights.
+- The stickers on the laptop are decoration. Everything they say is also in the list next to them.
 - Nothing makes a sound by itself. The techno in the last section starts with a button, and it stops when you leave that part.
 
 ## Run it
@@ -76,4 +77,4 @@ SITE_URL=https://jdds97.github.io BASE_PATH=/Portfolio/ npm run build
 
 ## Credits
 
-The drawings were made with Google's image model from my own descriptions, then cut out and put together with code. The fonts are [Dela Gothic One](https://fonts.google.com/specimen/Dela+Gothic+One) and [Onest](https://fonts.google.com/specimen/Onest), both with an open licence.
+The drawings were made with Google's image model from my own descriptions, then cut out and put together with code. The fonts are [Dela Gothic One](https://fonts.google.com/specimen/Dela+Gothic+One) and [Onest](https://fonts.google.com/specimen/Onest), both with an open licence. The logos come from [Simple Icons](https://simpleicons.org) and [Devicon](https://devicon.dev), and they belong to their owners.

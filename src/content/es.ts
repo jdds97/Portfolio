@@ -206,11 +206,14 @@ export const es: Text = {
 	},
 	skills: {
 		title: 'Qué uso y para qué',
+		slogans: { need: '¿Lo necesitamos?', proof: 'Un 200 no prueba nada' },
 		list: [
+			['Diseñarlo', 'DDD, arquitectura hexagonal, CQRS, eventos'],
 			['Construir el servicio', 'Python, FastAPI, Django, SQLAlchemy, PostgreSQL, pytest'],
 			['Entre servicios', 'EventBridge y SQS, Redis, Celery, webhooks'],
 			['Que funcione cada día', 'AWS, Terraform, Docker, GitLab CI, GitHub Actions'],
 			['Lo que se ve', 'TypeScript, React, Next.js, Astro, Cloudflare Workers'],
+			['Con IA', 'Claude Code, Gemini y servidores MCP. Luego compruebo lo que han hecho'],
 			['Grado', 'BSc in Software Development and Testing (UOC, UNED y Open Universiteit), en inglés, en curso'],
 			['Otros estudios', 'Desarrollo de Aplicaciones Web, nota final 10 de 10. Instalaciones de Telecomunicaciones'],
 			['Idiomas', 'Español, nativo. Inglés, B2'],
