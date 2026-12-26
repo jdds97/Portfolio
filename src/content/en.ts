@@ -203,6 +203,19 @@ export const en = {
 		now: 'And now?',
 		wait: 'Wait. Is it done?',
 	},
+	rules: {
+		title: 'The robots have house rules',
+		text: 'My agents live on a small server. They can ignore a rule in a prompt, so the important ones are code, with tests. They run before the agent touches anything.',
+		alt: 'Cartoon of a robot guard with a cap in an orange booth, holding up a hand. A barrier closes the way to a server shaped like a little house',
+		ask: 'What does the robot try?',
+		tries: [
+			{ name: 'Read the keys', pass: false, says: "Not without a yes from Jesús. If nobody answers, it's a no." },
+			{ name: 'Touch production', pass: false, says: 'There are real people there. Ask first.' },
+			{ name: 'Pass on the job', pass: true, says: 'Go ahead. Take his exact words, not a summary.' },
+			{ name: 'Finish the job', pass: true, says: 'Write down how long it took and what it cost.' },
+			{ name: 'Move house', pass: true, says: 'One script prepares the new server. Then Jesús logs in himself.' },
+		],
+	},
 	skills: {
 		title: 'What I use, and for what',
 		slogans: { need: 'Do we need it?', proof: 'A 200 is not proof' },

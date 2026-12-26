@@ -1,0 +1,296 @@
+---
+import { Image } from 'astro:assets';
+import guard from '../assets/art/guard.webp';
+import robot from '../assets/art/walker.webp';
+import server from '../assets/art/server.webp';
+import type { Text } from '../content/index.ts';
+
+const { t } = Astro.props as { t: Text['rules'] };
+---
+
+<section class="rules" aria-labelledby="rules-title">
+	<div class="wrap">
+		<div class="words">
+			<h2 id="rules-title">{t.title}</h2>
+			<p>{t.text}</p>
+		</div>
+		<div class="gate" data-gate>
+			<div class="place server"><Image src={server} alt="" widths={[260, 520]} sizes="(max-width: 900px) 28vw, 260px" /></div>
+			<div class="place guard"><Image src={guard} alt={t.alt} widths={[340, 680]} sizes="(max-width: 900px) 40vw, 340px" /></div>
+			<svg class="barrier" viewBox="0 0 300 200" aria-hidden="true">
+				<g class="arm">
+					<rect x="20" y="66" width="272" height="26" rx="13" fill="#fff" stroke="#17123a" stroke-width="6"></rect>
+					<path d="M66 69h30l-14 20H52zM128 69h30l-14 20h-30zM190 69h30l-14 20h-30zM250 69h26q8 10-2 20h-38z" fill="#ff6a1f"></path>
+				</g>
+				<rect x="8" y="56" width="36" height="144" rx="8" fill="#1f45d8" stroke="#17123a" stroke-width="6"></rect>
+				<circle cx="26" cy="79" r="8" fill="#ffbf2b" stroke="#17123a" stroke-width="5"></circle>
+			</svg>
+			<div class="place robot"><div class="steps"><Image src={robot} alt="" widths={[220, 440]} sizes="(max-width: 900px) 24vw, 210px" /></div></div>
+			<p class="bubble" data-reply hidden></p>
+		</div>
+		<div class="tries" role="group" aria-labelledby="rules-ask" data-tries hidden>
+			<p id="rules-ask">{t.ask}</p>
+			{
+				t.tries.map(({ name, pass, says }) => (
+					<button class="button" type="button" aria-pressed="false" data-pass={pass ? '' : undefined} data-says={says}>
+						{name}
+					</button>
+				))
+			}
+		</div>
+		<noscript>
+			<dl>
+				{
+					t.tries.map(({ name, says }) => (
+						<div>
+							<dt>{name}</dt>
+							<dd>{says}</dd>
+						</div>
+					))
+				}
+			</dl>
+		</noscript>
+	</div>
+</section>
+
+<style>
+	.rules {
+		--back: #2fb277;
+		background: var(--back);
+		color: var(--ink);
+		padding-block: clamp(72px, 9vw, 128px);
+		overflow: clip;
+	}
+	:global([data-night]) .rules {
+		--back: #0f5a3b;
+		color: #fff;
+	}
+	.words {
+		display: grid;
+		grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+		gap: 20px clamp(32px, 6vw, 96px);
+		align-items: end;
+	}
+	/* The road. Everything on it is placed in hundredths of its width (cqw). */
+	.gate {
+		--stop: 21cqw;
+		--home: 64cqw;
+		position: relative;
+		container-type: inline-size;
+		width: min(100%, 1100px);
+		aspect-ratio: 1100 / 470;
+		margin: clamp(48px, 5vw, 72px) auto 0;
+		border-bottom: 6px solid var(--ink);
+	}
+	.place,
+	.barrier {
+		position: absolute;
+		bottom: 0;
+	}
+	.place :global(img) {
+		display: block;
+		width: 100%;
+	}
+	.guard {
+		left: 33cqw;
+		width: 30cqw;
+	}
+	.server {
+		right: 0;
+		width: 19cqw;
+	}
+	.barrier {
+		left: 58cqw;
+		width: 24cqw;
+		overflow: visible;
+	}
+	.arm {
+		transform-origin: 26px 79px;
+		transition: transform 420ms var(--out);
+	}
+	.robot {
+		left: 0;
+		width: 17cqw;
+	}
+	.gate:global([data-pass='no']) .robot {
+		translate: var(--stop);
+	}
+	.gate:global([data-pass='yes']) .robot {
+		translate: var(--home);
+	}
+	.gate:global([data-pass='yes']) .arm {
+		transform: rotate(-76deg);
+	}
+	.bubble {
+		position: absolute;
+		left: 46cqw;
+		bottom: 34cqw;
+		width: max-content;
+		max-width: 48cqw;
+		padding: 16px 22px;
+		border: 4px solid var(--ink);
+		border-radius: 24px;
+		background: #fff;
+		color: var(--ink);
+		font: 400 clamp(1rem, 0.8rem + 0.9vw, 1.375rem) / 1.25 var(--display);
+		transform-origin: 20% 100%;
+	}
+	.bubble::after {
+		content: '';
+		position: absolute;
+		left: 28px;
+		bottom: -15px;
+		width: 22px;
+		height: 22px;
+		rotate: 45deg;
+		border: solid var(--ink);
+		border-width: 0 4px 4px 0;
+		background: #fff;
+	}
+	.tries {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 12px;
+		margin-top: 28px;
+	}
+	.tries p {
+		flex-basis: 100%;
+		max-width: none;
+		text-align: center;
+		font-weight: 650;
+	}
+	.tries [aria-pressed='true'] {
+		background: var(--ink);
+		color: #fff;
+	}
+	:global([data-night]) .tries [aria-pressed='true'] {
+		background: var(--ochre);
+		color: var(--ink);
+	}
+	dl {
+		margin-top: 28px;
+	}
+	dt {
+		font-weight: 650;
+	}
+	dd {
+		margin: 0 0 12px;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.gate:global([data-pass='no']) .robot {
+			animation: refused 1.15s linear;
+		}
+		.gate:global([data-pass='yes']) .robot {
+			animation: allowed 1.5s linear;
+		}
+		.gate:global([data-pass]) .steps {
+			animation: steps 230ms ease-in-out 4 alternate;
+		}
+		.gate:global([data-pass='yes']) .steps {
+			animation-iteration-count: 6;
+		}
+		.bubble {
+			animation: answer 320ms 620ms var(--out) backwards;
+		}
+	}
+	@keyframes refused {
+		from {
+			translate: 0;
+		}
+		62% {
+			translate: calc(var(--stop) + 5cqw);
+			rotate: 0deg;
+		}
+		74% {
+			translate: calc(var(--stop) + 1cqw) -2cqw;
+			rotate: -9deg;
+		}
+	}
+	@keyframes allowed {
+		from {
+			translate: 0;
+		}
+		45%,
+		55% {
+			translate: var(--stop);
+		}
+	}
+	@keyframes steps {
+		to {
+			transform: translateY(-1.1cqw) rotate(3deg);
+		}
+	}
+	@keyframes answer {
+		from {
+			opacity: 0;
+			transform: scale(0.7);
+		}
+	}
+	@media (max-width: 900px) {
+		.words {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.gate {
+			--stop: 11cqw;
+			--home: 56cqw;
+			aspect-ratio: 1 / 0.86;
+			width: calc(100% + var(--gutter));
+			margin-left: calc(var(--gutter) * -0.5);
+		}
+		.robot {
+			width: 23cqw;
+		}
+		.guard {
+			left: 23cqw;
+			width: 38cqw;
+		}
+		.barrier {
+			left: 54cqw;
+			width: 24cqw;
+		}
+		.server {
+			width: 23cqw;
+		}
+		.bubble {
+			left: 14cqw;
+			bottom: 47cqw;
+			max-width: 76cqw;
+			padding: 12px 16px;
+		}
+		.bubble::after {
+			left: 25cqw;
+		}
+	}
+</style>
+
+<script>
+	import { calm, onceVisible } from '../scripts/motion.ts';
+
+	const gate = document.querySelector<HTMLElement>('[data-gate]')!;
+	const answer = gate.querySelector<HTMLElement>('[data-reply]')!;
+	const tries = gate.parentElement!.querySelector<HTMLElement>('[data-tries]')!;
+	const buttons = [...tries.querySelectorAll('button')];
+
+	/** The robot walks to the barrier. It opens, or it doesn't, and the guard says why. */
+	const go = (button: HTMLButtonElement) => {
+		for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
+		delete gate.dataset.pass;
+		answer.hidden = true;
+		void gate.offsetWidth;
+		gate.dataset.pass = 'pass' in button.dataset ? 'yes' : 'no';
+		answer.textContent = button.dataset.says!;
+		answer.hidden = false;
+	};
+	tries.hidden = false;
+	for (const button of buttons) {
+		button.addEventListener('click', () => {
+			// Only what somebody asks for is read aloud, not the first walk.
+			answer.setAttribute('role', 'status');
+			go(button);
+		});
+	}
+	onceVisible(gate, () => {
+		if (!calm.matches && !gate.dataset.pass) go(buttons[0]);
+	});
+</script>

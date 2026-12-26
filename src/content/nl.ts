@@ -204,6 +204,19 @@ export const nl: Text = {
 		now: 'En nu?',
 		wait: 'Wacht. Is het klaar?',
 	},
+	rules: {
+		title: 'De robots hebben huisregels',
+		text: 'Mijn agents wonen op een kleine server. Een regel in een prompt kunnen ze negeren, dus de belangrijke regels zijn code, met tests. Die draait voordat de agent iets aanraakt.',
+		alt: 'Tekening van een robotbewaker met een pet in een oranje huisje, met zijn hand omhoog. Een slagboom sluit de weg naar een server in de vorm van een klein huis',
+		ask: 'Wat probeert de robot?',
+		tries: [
+			{ name: 'De sleutels lezen', pass: false, says: 'Niet zonder een ja van Jesús. En als niemand antwoordt, is het nee.' },
+			{ name: 'Productie aanraken', pass: false, says: 'Daar zitten echte mensen. Eerst vragen.' },
+			{ name: 'Het werk overdragen', pass: true, says: 'Ga maar. Neem zijn exacte woorden mee, geen samenvatting.' },
+			{ name: 'Het werk afronden', pass: true, says: 'Schrijf op hoe lang het duurde en wat het kostte.' },
+			{ name: 'Verhuizen', pass: true, says: 'Eén script zet de nieuwe server klaar. Daarna logt Jesús zelf in.' },
+		],
+	},
 	skills: {
 		title: 'Wat ik gebruik, en waarvoor',
 		slogans: { need: 'Hebben we dit nodig?', proof: 'Een 200 bewijst niets' },

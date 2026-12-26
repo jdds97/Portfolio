@@ -15,6 +15,7 @@ I'm Jesús de Dios, a software engineer who works on backend and architecture. A
 | **The wall** | 1,727 tiles, one for each report that was sent. 28 never arrived |
 | **The missing booking** | Two lists that should agree. Find the difference without opening all of them |
 | **The checklist** | How I take a task to done. It won't let you cross off the last line first |
+| **The barrier** | The house rules of my AI agents. Choose what the robot tries, and see if the guard lets it pass |
 
 ![Seven canal houses. An envelope flies from Bookings to Check-in, and then to Locks](docs/canal.webp)
 

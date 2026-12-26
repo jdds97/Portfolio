@@ -204,6 +204,19 @@ export const es: Text = {
 		now: '¿Y ahora?',
 		wait: 'Espera. ¿Está hecho?',
 	},
+	rules: {
+		title: 'Los robots tienen normas de la casa',
+		text: 'Mis agentes viven en un servidor pequeño. Una norma escrita en un prompt se la pueden saltar, así que las importantes son código, con sus pruebas. Se ejecutan antes de que el agente toque nada.',
+		alt: 'Dibujo de un robot guardia con gorra en una garita naranja, con la mano levantada. Una barrera cierra el paso a un servidor con forma de casita',
+		ask: '¿Qué intenta el robot?',
+		tries: [
+			{ name: 'Leer las claves', pass: false, says: 'Sin un sí de Jesús, no. Y si nadie contesta, también es que no.' },
+			{ name: 'Tocar producción', pass: false, says: 'Ahí hay gente de verdad. Primero se pregunta.' },
+			{ name: 'Pasar el trabajo a otro', pass: true, says: 'Adelante. Llévate sus palabras exactas, no un resumen.' },
+			{ name: 'Terminar el trabajo', pass: true, says: 'Apunta cuánto has tardado y cuánto ha costado.' },
+			{ name: 'Mudarse', pass: true, says: 'Un script prepara el servidor nuevo. Las sesiones las inicia Jesús.' },
+		],
+	},
 	skills: {
 		title: 'Qué uso y para qué',
 		slogans: { need: '¿Lo necesitamos?', proof: 'Un 200 no prueba nada' },
