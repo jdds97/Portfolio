@@ -5,6 +5,8 @@ import type { Text } from '../content/index.ts';
 
 const { t } = Astro.props as { t: Text['agents'] };
 const words = { yes: t.yes, failing: t.failing, never: t.never, now: t.now, wait: t.wait };
+// One drawing, cut where nobody stands: the desk and each robot. So each one can jump alone.
+const cuts = [0, 48.4, 65.7, 83, 100];
 ---
 
 <section class="agents" aria-labelledby="agents-title">
@@ -14,7 +16,13 @@ const words = { yes: t.yes, failing: t.failing, never: t.never, now: t.now, wait
 			<p>{t.text}</p>
 		</div>
 		<div class="desk" data-desk={JSON.stringify(words)}>
-			<Image src={robots} alt={t.alt} widths={[700, 1236]} sizes="(max-width: 900px) 94vw, 1100px" />
+			{
+				cuts.slice(0, -1).map((from, i) => (
+					<span class={i ? 'robot' : 'table'} style={`clip-path:inset(-20% ${100 - cuts[i + 1]}% 0 ${from}%)`} data-robot={i ? '' : undefined}>
+						<Image src={robots} alt={i ? '' : t.alt} widths={[700, 1236]} sizes="(max-width: 900px) 94vw, 1100px" />
+					</span>
+				))
+			}
 			<p class="bubble" role="status" data-bubble hidden></p>
 		</div>
 		<div class="controls" data-controls hidden>
@@ -49,13 +57,26 @@ const words = { yes: t.yes, failing: t.failing, never: t.never, now: t.now, wait
 		margin: clamp(72px, 7vw, 100px) auto 0;
 		border-bottom: 6px solid var(--ink);
 	}
+	.table,
+	.robot {
+		display: block;
+	}
+	.robot {
+		position: absolute;
+		inset: 0;
+	}
 	.desk :global(img) {
 		width: 100%;
 		margin-bottom: -4px;
 	}
+	/* --at: the middle of the robot that talks. --tail: where the bubble points down, so that it stays inside. */
 	.bubble {
+		--at: 57.1%;
+		--tail: 30%;
 		position: absolute;
-		right: 0;
+		left: var(--at);
+		translate: calc(var(--tail) * -1) 0;
+		width: max-content;
 		bottom: 71%;
 		max-width: min(23em, 46%);
 		padding: 16px 22px;
@@ -68,7 +89,7 @@ const words = { yes: t.yes, failing: t.failing, never: t.never, now: t.now, wait
 	.bubble::after {
 		content: '';
 		position: absolute;
-		right: 22%;
+		left: calc(var(--tail) - 11px);
 		bottom: -15px;
 		width: 22px;
 		height: 22px;
@@ -76,6 +97,14 @@ const words = { yes: t.yes, failing: t.failing, never: t.never, now: t.now, wait
 		border: solid var(--ink);
 		border-width: 0 4px 4px 0;
 		background: #fff;
+	}
+	.bubble:global([data-who='1']) {
+		--at: 74.4%;
+		--tail: 60%;
+	}
+	.bubble:global([data-who='2']) {
+		--at: 91.6%;
+		--tail: 82%;
 	}
 	.controls {
 		display: flex;
@@ -87,6 +116,20 @@ const words = { yes: t.yes, failing: t.failing, never: t.never, now: t.now, wait
 	@media (prefers-reduced-motion: no-preference) {
 		.bubble:global(.new) {
 			animation: say 320ms var(--out);
+		}
+		.robot:global(.talks) {
+			animation: jump 460ms ease-out;
+		}
+	}
+	@keyframes jump {
+		40% {
+			transform: translateY(-7%);
+		}
+		75% {
+			transform: translateY(0);
+		}
+		88% {
+			transform: translateY(-1.5%);
 		}
 	}
 	@keyframes say {
@@ -108,6 +151,10 @@ const words = { yes: t.yes, failing: t.failing, never: t.never, now: t.now, wait
 			max-width: 60%;
 			padding: 12px 16px;
 		}
+		.bubble:global([data-who='2']) {
+			--at: 89.5%;
+			--tail: 84%;
+		}
 	}
 </style>
 
@@ -121,12 +168,20 @@ const words = { yes: t.yes, failing: t.failing, never: t.never, now: t.now, wait
 	);
 	controls.hidden = false;
 
+	const robots = [...desk.querySelectorAll<HTMLElement>('[data-robot]')];
+	let who = -1;
+
+	/** Each answer comes from the next robot. */
 	const say = (text: string) => {
+		who = (who + 1) % robots.length;
 		bubble.hidden = false;
+		bubble.dataset.who = String(who);
 		bubble.textContent = text;
 		bubble.classList.remove('new');
+		for (const robot of robots) robot.classList.remove('talks');
 		void bubble.offsetWidth;
 		bubble.classList.add('new');
+		robots[who].classList.add('talks');
 	};
 	const turn = (asking: boolean) => {
 		ask.hidden = asking;
