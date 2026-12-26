@@ -287,7 +287,7 @@ if (canvas && ctx) {
 			frame = requestAnimationFrame(loop);
 		}
 	};
-	new IntersectionObserver(([entry], observer) => entry.isIntersecting && (observer.disconnect(), start()), {
+	new IntersectionObserver((entries, observer) => entries.some((entry) => entry.isIntersecting) && (observer.disconnect(), start()), {
 		rootMargin: '600px',
 	}).observe(canvas);
 	whileVisible(canvas, (now) => {

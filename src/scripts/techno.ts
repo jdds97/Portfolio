@@ -8,6 +8,7 @@ export function techno(onKick: () => void) {
 	let timer = 0;
 	let step = 0;
 	let next = 0;
+	let wanted = false;
 
 	const build = () => {
 		context = new AudioContext();
@@ -80,8 +81,11 @@ export function techno(onKick: () => void) {
 
 	return {
 		async play() {
+			wanted = true;
 			const audio = context ?? build();
 			await audio.resume();
+			// Opening the audio can take a while, and somebody may have stopped it or left.
+			if (!wanted) return;
 			clearInterval(timer);
 			step = 0;
 			next = audio.currentTime + 0.05;
@@ -90,6 +94,7 @@ export function techno(onKick: () => void) {
 			timer = window.setInterval(() => write(audio), 30);
 		},
 		stop() {
+			wanted = false;
 			clearInterval(timer);
 			if (!context) return;
 			master.gain.cancelScheduledValues(context.currentTime);

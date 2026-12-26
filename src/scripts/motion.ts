@@ -8,15 +8,16 @@ export function whileVisible(element: Element, callback: (visible: boolean) => v
 		const now = inside && !document.hidden;
 		if (now !== last) callback((last = now));
 	};
-	new IntersectionObserver(([entry]) => ((inside = entry.isIntersecting), update()), { rootMargin: margin }).observe(element);
+	// A busy browser tells several changes at once, oldest first. The last one is where we are.
+	new IntersectionObserver((entries) => ((inside = entries.at(-1)!.isIntersecting), update()), { rootMargin: margin }).observe(element);
 	document.addEventListener('visibilitychange', update);
 }
 
 /** Runs once, when enough of the element can be seen. */
 export function onceVisible(element: Element, callback: () => void, threshold = 0.4) {
 	const observer = new IntersectionObserver(
-		([entry]) => {
-			if (!entry.isIntersecting) return;
+		(entries) => {
+			if (!entries.some((entry) => entry.isIntersecting)) return;
 			observer.disconnect();
 			callback();
 		},
