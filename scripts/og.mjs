@@ -1,36 +1,42 @@
-// Draws public/og.png (1200x630) from the same sheet data as the page, using a local headless Chrome.
+// Draws public/og.png (1200x630) with the same art as the page, using a local headless Chrome.
 // Run it again only when the image must change: npm run og
 import { execFileSync } from 'node:child_process';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildSheet } from '../src/lib/sheet.ts';
-import { pencilLoop } from '../src/lib/pencil.ts';
-import { seeded } from '../src/lib/random.ts';
+import { place, THINGS } from '../src/lib/things.ts';
 
 const root = new URL('..', import.meta.url);
-const font = await readFile(
-	new URL('node_modules/@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2', root),
+const inline = async (path, type) =>
+	`data:${type};base64,${(await readFile(new URL(path, root))).toString('base64')}`;
+const art = (name) => inline(`src/assets/art/${name}.webp`, 'image/webp');
+const font = await inline('node_modules/@fontsource/dela-gothic-one/files/dela-gothic-one-latin-400-normal.woff2', 'font/woff2');
+const trolley = (await readFile(new URL('src/components/Trolley.astro', root), 'utf8')).match(/<svg[\s\S]*<\/svg>/)[0];
+const MAN = 330;
+const load = [];
+for (const thing of THINGS.slice(0, 6)) load.push(place(load, thing));
+const pile = await Promise.all(
+	load.map(async ({ id, x, y }) => {
+		const { h, ratio } = THINGS.find((t) => t.id === id);
+		const width = MAN * h * ratio;
+		return `<img style="position:absolute;height:${MAN * h}px;left:${470 + MAN * (0.7 + x) - width / 2}px;bottom:${84 + MAN * (0.149 + y)}px" src="${await art(`things/${id}`)}">`;
+	}),
 );
 
-const random = seeded(28);
-let squares = '';
-let marks = '';
-for (const { col, row, missing } of buildSheet()) {
-	const x = col * 10 + 1.2;
-	const y = row * 10 + 1.2;
-	if (missing) marks += pencilLoop(x + 3.8, y + 3.8, 10, random);
-	else squares += `M${x.toFixed(1)} ${y.toFixed(1)}h7.6v7.6h-7.6z`;
-}
-
 const html = `<!doctype html><meta charset="utf-8"><style>
-@font-face{font-family:F;src:url(data:font/woff2;base64,${font.toString('base64')});font-weight:400 700}
-body{margin:0;width:1200px;height:630px;overflow:hidden;background:#fbfcfa;color:#16211a;font-family:F;display:flex;align-items:center;gap:40px;padding-left:64px;box-sizing:border-box}
-div{width:488px}h1{margin:0 0 32px;font-size:56px;line-height:1.06;font-weight:600;letter-spacing:-1px}p{margin:0;font-size:28px;color:#47554b}
-svg{width:560px;flex:none}</style>
-<div><h1>The system said it was sent.<br>I check that it arrived.</h1><p>Jesús de Dios, Python backend engineer</p></div>
-<svg viewBox="-12 -12 504 384"><path fill="#1d5c3a" opacity=".3" d="${squares}"/><path fill="none" stroke="#c8321f" stroke-width="1.8" stroke-linecap="round" d="${marks}"/></svg>`;
+@font-face{font-family:D;src:url(${font})}
+*{box-sizing:border-box}body{margin:0;width:1200px;height:630px;overflow:hidden;position:relative;background:#ffbf2b;color:#17123a;font-family:D}
+h1{position:absolute;left:56px;top:44px;margin:0;font-weight:400;font-size:78px;line-height:.98;letter-spacing:-1px}
+p{position:absolute;left:58px;top:216px;margin:0;font-size:27px;line-height:1.25}
+.sun{position:absolute;right:30px;bottom:150px;width:360px;height:360px;border-radius:50%;background:#ff6a1f}
+.city{position:absolute;inset:auto 0 96px;height:470px;background:url(${await art('sevilla')}) right -60px bottom/auto 100% repeat-x}
+.curb{position:absolute;inset:auto 0 52px;height:48px;background:url(${await art('azulejos')}) 0 -48px/192px auto;border-block:3px solid #17123a}
+.road{position:absolute;inset:auto 0 0;height:52px;background:#2a2456}
+.man{position:absolute;left:470px;bottom:84px;height:${MAN}px}.trolley{position:absolute;left:${470 + MAN * 0.655}px;bottom:84px;width:${MAN * 0.96}px}</style>
+<div class="sun"></div><div class="city"></div><div class="curb"></div><div class="road"></div>
+${trolley}${pile.join('')}<img class="man" src="${await art('empujar')}">
+<h1>I make sure<br>things arrive.</h1><p>Jesús de Dios<br>Software engineer, backend and architecture</p>`;
 
 const dir = await mkdtemp(join(tmpdir(), 'portfolio-og-'));
 try {

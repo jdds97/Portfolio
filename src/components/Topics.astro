@@ -1,0 +1,101 @@
+---
+import type { Text } from '../content/index.ts';
+
+const { t } = Astro.props as { t: Text['topics'] };
+---
+
+<section class="topics" aria-labelledby="topics-title">
+	<h2 id="topics-title">{t.title}</h2>
+	<ul>
+		{
+			t.list.map(([title, text]) => (
+				<li>
+					<h3>{title}</h3>
+					<p>{text}</p>
+				</li>
+			))
+		}
+	</ul>
+</section>
+
+<style>
+	/* Four big painted tiles, edge to edge. The title sits where they meet. */
+	.topics {
+		position: relative;
+		color: var(--ink);
+		overflow: clip;
+	}
+	ul {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	li {
+		display: grid;
+		align-content: start;
+		padding: clamp(56px, 8vw, 128px) clamp(28px, 6vw, 104px);
+		background: var(--orange);
+	}
+	li:nth-child(2) {
+		background: var(--ochre);
+	}
+	li:nth-child(3) {
+		background: #fff;
+	}
+	li:nth-child(4) {
+		background: var(--green);
+		color: #fff;
+	}
+	li:nth-child(-n + 2) {
+		padding-bottom: clamp(104px, 11vw, 176px);
+	}
+	li:nth-child(n + 3) {
+		padding-top: clamp(104px, 11vw, 176px);
+	}
+	h2 {
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		z-index: 1;
+		translate: -50% -50%;
+		width: max-content;
+		max-width: 92vw;
+		rotate: -2deg;
+		padding: 0.32em 0.62em 0.4em;
+		border-radius: 0.3em;
+		background: var(--ink);
+		color: #fff;
+		font-size: clamp(1.75rem, 1rem + 2.6vw, 3.5rem);
+		text-align: center;
+	}
+	h3 {
+		font-size: clamp(1.625rem, 1.1rem + 1.8vw, 2.75rem);
+		line-height: 1.06;
+	}
+	p {
+		max-width: 33em;
+		margin-top: 18px;
+		font-weight: 500;
+	}
+	@media (max-width: 820px) {
+		ul {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		h2 {
+			position: relative;
+			left: auto;
+			top: auto;
+			translate: none;
+			rotate: none;
+			width: auto;
+			max-width: none;
+			padding: 40px var(--gutter);
+			border-radius: 0;
+			font-size: 2.125rem;
+			text-align: left;
+		}
+		li,
+		li:nth-child(n) {
+			padding: 44px var(--gutter) 48px;
+		}
+	}
+</style>

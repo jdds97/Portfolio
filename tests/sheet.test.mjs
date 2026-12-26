@@ -1,35 +1,33 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { COLUMNS, ROWS, buildSheet } from '../src/lib/sheet.ts';
+import { columnsFor, MISSING, missingTiles, REPORTS } from '../src/lib/sheet.ts';
 
-test('the sheet has exactly 1,727 squares and 28 of them are missing', () => {
-	const cells = buildSheet();
-	assert.equal(COLUMNS, 48);
-	assert.equal(ROWS, 36);
-	assert.equal(cells.length, 1727);
-	assert.equal(cells.filter((c) => c.missing).length, 28);
+const WIDTHS = [320, 390, 768, 1024, 1440, 2560];
+
+test('28 of the 1,727 tiles are missing at every screen size', () => {
+	assert.equal(REPORTS, 1727);
+	assert.equal(MISSING, 28);
+	for (const width of WIDTHS) {
+		const missing = missingTiles(columnsFor(width));
+		assert.equal(new Set(missing).size, 28, `${width}`);
+		assert.ok(missing.every((tile) => Number.isInteger(tile) && tile >= 0 && tile < 1727), `${width}`);
+	}
 });
 
-test('every square has its own position and the last cell stays empty', () => {
-	const cells = buildSheet();
-	const positions = new Set(cells.map((c) => `${c.col},${c.row}`));
-	assert.equal(positions.size, 1727);
-	assert.ok(cells.every((c) => c.col >= 0 && c.col < 48 && c.row >= 0 && c.row < 36));
-	assert.ok(!positions.has('47,35'));
+test('the wall has 1,728 places, so exactly one stays empty at the end', () => {
+	for (const width of WIDTHS) assert.equal(1728 % columnsFor(width), 0, `${width}`);
 });
 
-test('the missing squares are spread out, so their marks do not touch', () => {
-	const missing = buildSheet().filter((c) => c.missing);
-	for (const a of missing) {
-		for (const b of missing) {
-			if (a === b) continue;
-			assert.ok(Math.max(Math.abs(a.col - b.col), Math.abs(a.row - b.row)) >= 4);
+test('missing tiles are at least four places apart', () => {
+	for (const width of WIDTHS) {
+		const columns = columnsFor(width);
+		const missing = missingTiles(columns).map((tile) => [tile % columns, Math.floor(tile / columns)]);
+		for (const [i, a] of missing.entries()) {
+			for (const b of missing.slice(i + 1)) assert.ok(Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1])) >= 4);
 		}
 	}
-	const quadrants = new Set(missing.map((c) => `${c.col < 24},${c.row < 18}`));
-	assert.equal(quadrants.size, 4);
 });
 
-test('the sheet is the same on every run', () => {
-	assert.deepEqual(buildSheet(), buildSheet());
+test('the wall is the same on every visit', () => {
+	assert.deepEqual(missingTiles(72), missingTiles(72));
 });

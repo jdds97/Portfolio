@@ -1,36 +1,22 @@
 import { seeded } from './random.ts';
 
-export const COLUMNS = 48;
-export const ROWS = 36;
 export const REPORTS = 1727;
 export const MISSING = 28;
-/** Minimum distance in cells between two missing squares, so their marks never touch. */
+/** Minimum distance in tiles between two missing ones, so each has to be found on its own. */
 const SPACING = 4;
 
-export interface Cell {
-	col: number;
-	row: number;
-	missing: boolean;
+/** Which of the 1,727 tiles are missing, for a wall with this number of columns. Positions are invented. */
+export function missingTiles(columns: number, seed = 1727): number[] {
+	const random = seeded(seed);
+	const picked: number[] = [];
+	const far = (a: number, b: number) =>
+		Math.max(Math.abs((a % columns) - (b % columns)), Math.abs(Math.floor(a / columns) - Math.floor(b / columns))) >= SPACING;
+	while (picked.length < MISSING) {
+		const tile = Math.floor(random() * REPORTS);
+		if (picked.every((other) => far(other, tile))) picked.push(tile);
+	}
+	return picked.sort((a, b) => a - b);
 }
 
-/** 1,727 squares in a 48 by 36 grid (the last cell stays empty), 28 of them missing. */
-export function buildSheet(seed = 1727): Cell[] {
-	const random = seeded(seed);
-	const cells: Cell[] = Array.from({ length: REPORTS }, (_, i) => ({
-		col: i % COLUMNS,
-		row: Math.floor(i / COLUMNS),
-		missing: false,
-	}));
-	const picked: Cell[] = [];
-	while (picked.length < MISSING) {
-		const cell = cells[Math.floor(random() * cells.length)];
-		const apart = picked.every(
-			(other) => Math.max(Math.abs(other.col - cell.col), Math.abs(other.row - cell.row)) >= SPACING,
-		);
-		if (apart) {
-			cell.missing = true;
-			picked.push(cell);
-		}
-	}
-	return cells;
-}
+/** Columns that make a wall of 1,728 places (one stays empty at the end) with a good shape for this width. */
+export const columnsFor = (width: number) => (width >= 1100 ? 72 : width >= 700 ? 54 : 32);

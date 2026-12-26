@@ -1,9 +1,30 @@
 {
-	"checkedAt": "2026-12-24T13:17:33.900Z",
+	"checkedAt": "2026-12-26T15:37:39.521Z",
 	"projects": {
+		"volts": {
+			"url": "https://volts360.com",
+			"expected": "VOLTS360",
+			"status": 200,
+			"found": true,
+			"ok": true
+		},
+		"pifmaker": {
+			"url": "https://www.pifmaker.nl",
+			"expected": "PIFmaker",
+			"status": 200,
+			"found": true,
+			"ok": true
+		},
 		"directo": {
 			"url": "https://directoproducciones.com",
 			"expected": "Que se vea",
+			"status": 200,
+			"found": true,
+			"ok": true
+		},
+		"bigvape": {
+			"url": "https://bigvape.es",
+			"expected": "BigVape",
 			"status": 200,
 			"found": true,
 			"ok": true
@@ -18,6 +39,13 @@
 		"neustudio": {
 			"url": "https://neustudio.es",
 			"expected": "Neu Studio",
+			"status": 200,
+			"found": true,
+			"ok": true
+		},
+		"toro": {
+			"url": "https://www.latierradeltoro.es",
+			"expected": "La Tierra Del Toro",
 			"status": 200,
 			"found": true,
 			"ok": true

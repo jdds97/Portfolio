@@ -1,0 +1,8 @@
+---
+import Page from '../components/Page.astro';
+import { LANGS, type Lang } from '../content/index.ts';
+
+export const getStaticPaths = () => LANGS.filter((lang) => lang !== 'en').map((lang) => ({ params: { lang } }));
+---
+
+<Page lang={Astro.params.lang as Lang} />

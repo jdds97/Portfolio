@@ -1,0 +1,12 @@
+---
+import { TILES, type TileName } from '../lib/tiles.ts';
+
+interface Props {
+	name: TileName;
+	class?: string;
+}
+const { name, class: extra } = Astro.props;
+const [x, y] = TILES[name];
+---
+
+<span class:list={['tile', extra]} style={`--x:${x};--y:${y}`} aria-hidden="true"></span>

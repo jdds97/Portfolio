@@ -1,19 +1,25 @@
 ---
+import type { Text } from '../content/index.ts';
 import { buildExercise, type Booking } from '../lib/exercise.ts';
+import { fill } from '../lib/fill.ts';
+
+const { t } = Astro.props as { t: Text['booking'] };
 
 const properties = buildExercise().map((property) => {
 	const known = new Set(property.ours.map((b) => b.ref));
 	return { ...property, rows: property.theirs.map((b) => ({ ...b, found: known.has(b.ref) })) };
 });
-const nights = (b: Booking) => `${b.nights} ${b.nights === 1 ? 'night' : 'nights'}`;
+const nights = (b: Booking) => fill(b.nights === 1 ? t.night : t.nights, { n: b.nights });
+const day = (b: Booking) => b.checkIn.replace('Mar', t.month);
+const words = { one: t.one, many: t.many, found: t.found };
 ---
 
-<div class="ledger">
-	<p class="invented">Invented data</p>
+<div class="ledger" data-ledger={JSON.stringify(words)}>
+	<p class="invented"><span role="status" data-opened></span><span>{t.invented}</span></p>
 	<div class="columns head" aria-hidden="true">
-		<span>Property</span>
-		<span>Their total</span>
-		<span>Our total</span>
+		<span>{t.property}</span>
+		<span>{t.theirTotal}</span>
+		<span>{t.ourTotal}</span>
 	</div>
 	<ul class="rows">
 		{
@@ -21,41 +27,41 @@ const nights = (b: Booking) => `${b.nights} ${b.nights === 1 ? 'night' : 'nights
 				const complete = property.theirs.length === property.ours.length;
 				return (
 					<li>
-						<details>
+						<details data-broken={complete ? undefined : ''}>
 							<summary class="columns">
 								<span class="name">{property.name}</span>
 								<span class="total">
-									<span class="vh">Their total </span>
+									<span class="vh">{t.theirTotal} </span>
 									{property.theirs.length}
 								</span>
 								<span class="total">
-									<span class="vh">Our total </span>
+									<span class="vh">{t.ourTotal} </span>
 									{property.ours.length}
 								</span>
 							</summary>
 							<div class="lists">
 								<div>
-									<p class="list-title" id={`theirs-${i}`}>Their bookings</p>
+									<p class="list-title" id={`theirs-${i}`}>{t.theirs}</p>
 									<ul aria-labelledby={`theirs-${i}`}>
 										{property.rows.map((b) => (
 											<li class="booking">
-												<span>{b.ref}</span> <span>{b.checkIn}</span> <span>{nights(b)}</span>
+												<span>{b.ref}</span> <span>{day(b)}</span> <span>{nights(b)}</span>
 											</li>
 										))}
 									</ul>
 								</div>
 								<div>
-									<p class="list-title" id={`ours-${i}`}>Our bookings</p>
+									<p class="list-title" id={`ours-${i}`}>{t.ours}</p>
 									<ul aria-labelledby={`ours-${i}`}>
 										{property.rows.map((b) =>
 											b.found ? (
 												<li class="booking">
-													<span>{b.ref}</span> <span>{b.checkIn}</span> <span>{nights(b)}</span>
+													<span>{b.ref}</span> <span>{day(b)}</span> <span>{nights(b)}</span>
 												</li>
 											) : (
 												<li class="gap">
 													<span class="circled">
-														Missing here
+														{t.missing}
 														<svg viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true">
 															<path d="M26 7C50 1 94 2 110 11C124 20 108 34 70 36C38 38 6 33 5 22C4 11 30 4 62 4C80 4 94 6 102 9" />
 														</svg>
@@ -65,7 +71,7 @@ const nights = (b: Booking) => `${b.nights} ${b.nights === 1 ? 'night' : 'nights
 										)}
 									</ul>
 								</div>
-								{complete && <p class="same">Same bookings on both sides. You didn't need to open this one.</p>}
+								{complete ? <p class="same">{t.same}</p> : <p class="same win">{t.win}</p>}
 							</div>
 						</details>
 					</li>
@@ -78,14 +84,29 @@ const nights = (b: Booking) => `${b.nights} ${b.nights === 1 ? 'night' : 'nights
 <style>
 	.ledger {
 		container-type: inline-size;
-		font-family: var(--mono);
-		font-size: 0.875rem;
+		border: 4px solid var(--ink);
+		border-radius: 20px;
+		overflow: clip;
+		background: var(--card);
+		color: var(--on-paper);
 		font-variant-numeric: tabular-nums;
+		font-size: 1.0625rem;
+		line-height: 1.4;
 	}
 	.invented {
-		margin: 0 0 8px;
-		color: var(--muted);
-		text-align: right;
+		display: flex;
+		justify-content: space-between;
+		gap: 16px;
+		max-width: none;
+		padding: 12px 20px;
+		background: var(--ink);
+		color: #fff;
+		font-size: 1rem;
+		font-weight: 600;
+	}
+	.invented span:last-child {
+		margin-left: auto;
+		font-weight: 400;
 	}
 	ul {
 		list-style: none;
@@ -97,112 +118,129 @@ const nights = (b: Booking) => `${b.nights} ${b.nights === 1 ? 'night' : 'nights
 		grid-template-columns: minmax(0, 1fr) 6.5rem 6.5rem;
 		align-items: center;
 		gap: 8px;
-		padding: 8px 12px;
+		padding: 8px 20px;
 	}
 	.columns > :not(:first-child) {
 		text-align: right;
 	}
 	.head {
-		color: var(--secondary);
-		border-bottom: 1px solid var(--hairline);
+		color: var(--soft);
+		font-size: 1rem;
 	}
-	.rows > li:nth-child(odd) {
-		background: var(--bar);
+	.rows > li {
+		border-top: 2px solid color-mix(in srgb, var(--on-paper) 14%, transparent);
 	}
 	summary {
-		min-height: 44px;
-		border-radius: 4px;
+		min-height: 48px;
 		list-style: none;
 		cursor: pointer;
+		font-weight: 600;
 	}
 	summary::-webkit-details-marker {
 		display: none;
 	}
-	.name::before {
-		content: '+' / '';
-		display: inline-block;
-		width: 2ch;
-		color: var(--green);
+	summary:focus-visible {
+		outline-offset: -4px;
+		outline-color: var(--cobalt);
+		box-shadow: none;
 	}
-	details[open] .name::before {
-		content: '\2212' / '';
+	@media (hover: hover) {
+		summary:hover {
+			background: var(--ochre);
+			color: var(--ink);
+		}
+	}
+	.total {
+		font: 400 1.25rem/1 var(--display);
 	}
 	details[open] summary {
-		font-weight: 600;
+		background: var(--cobalt);
+		color: #fff;
+	}
+	details[open][data-broken] summary {
+		background: var(--orange);
+		color: var(--ink);
 	}
 	.lists {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 8px 16px;
-		padding: 8px 12px 16px;
-		border-bottom: 1px solid var(--hairline);
+		gap: 8px 24px;
+		padding: 16px 20px 20px;
+		font-size: 1rem;
 	}
 	.list-title {
 		margin: 0 0 4px;
-		color: var(--secondary);
+		color: var(--soft);
 	}
 	.booking,
 	.gap {
 		display: flex;
 		flex-wrap: wrap;
 		align-content: center;
-		column-gap: 12px;
-		min-height: 32px;
+		column-gap: 14px;
+		min-height: 36px;
 	}
 	.circled {
-		position: relative;
-		margin-left: 8px;
-		padding: 4px 8px;
-		color: var(--red);
-		font-weight: 600;
+		padding: 4px 12px;
+		border-radius: 8px;
+		background: var(--orange);
+		color: var(--ink);
+		font-weight: 650;
 		white-space: nowrap;
 	}
 	.circled svg {
-		position: absolute;
-		inset: -4px -8px;
-		width: calc(100% + 16px);
-		height: calc(100% + 8px);
-		overflow: visible;
-		fill: none;
-		stroke: var(--red);
-		stroke-width: 1.5px;
-		stroke-linecap: round;
-	}
-	.circled path {
-		vector-effect: non-scaling-stroke;
+		display: none;
 	}
 	.same {
 		grid-column: 1 / -1;
-		margin: 0;
-		color: var(--secondary);
-		font-family: var(--sans);
-		font-size: 0.9375rem;
+		margin: 8px 0 0;
+		color: var(--soft);
 	}
-	/* Narrow: each booking breaks into reference, then date and nights. */
+	.win {
+		font: 400 1.375rem/1.2 var(--display);
+		color: var(--on-paper);
+	}
 	@container (width < 440px) {
 		.columns {
-			grid-template-columns: minmax(0, 1fr) 3rem 3rem;
-			padding-inline: 8px;
-			font-size: 0.8125rem;
+			grid-template-columns: minmax(0, 1fr) 3.25rem 3.25rem;
+			padding-inline: 14px;
+		}
+		.head {
+			font-size: 0.9375rem;
+			line-height: 1.2;
 		}
 		.lists {
-			padding-inline: 8px;
-		}
-		.booking {
-			row-gap: 0;
-			column-gap: 8px;
-			padding-block: 4px;
-			font-size: 0.8125rem;
+			gap: 8px 12px;
+			padding-inline: 14px;
+			font-size: 0.9375rem;
 		}
 		.booking span:first-child {
 			flex-basis: 100%;
+			font-weight: 600;
 		}
+		.booking,
 		.gap {
-			min-height: 48px;
-		}
-		.circled {
-			margin-left: 4px;
-			padding-inline: 4px;
+			min-height: 52px;
 		}
 	}
 </style>
+
+<script>
+	import { fill } from '../lib/fill.ts';
+
+	const ledger = document.querySelector<HTMLElement>('[data-ledger]');
+	const words = JSON.parse(ledger?.dataset.ledger ?? '{}') as Record<'one' | 'many' | 'found', string>;
+	const status = ledger?.querySelector('[data-opened]');
+	const opened = new Set<Element>();
+	ledger?.addEventListener(
+		'toggle',
+		(event) => {
+			const row = event.target as HTMLDetailsElement;
+			if (!row.open || !status) return;
+			opened.add(row);
+			const doors = fill(opened.size === 1 ? words.one : words.many, { n: opened.size });
+			status.textContent = 'broken' in row.dataset ? fill(words.found, { doors }) : doors;
+		},
+		true,
+	);
+</script>

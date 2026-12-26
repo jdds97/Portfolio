@@ -1,0 +1,77 @@
+---
+import type { Lang } from '../content/index.ts';
+import { pathOf, TEXTS } from '../content/index.ts';
+import Layout from '../layouts/Layout.astro';
+import Agents from './Agents.astro';
+import Arrival from './Arrival.astro';
+import Cache from './Cache.astro';
+import Canal from './Canal.astro';
+import Career from './Career.astro';
+import Exercise from './Exercise.astro';
+import Hero from './Hero.astro';
+import Me from './Me.astro';
+import Posters from './Posters.astro';
+import Skills from './Skills.astro';
+import Task from './Task.astro';
+import Topics from './Topics.astro';
+import Wall from './Wall.astro';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = TEXTS[lang];
+---
+
+<Layout lang={lang} title={t.meta.title} description={t.meta.description} path={pathOf(lang)}>
+	<Hero t={t.hero} things={t.things} email={t.nav.email} />
+	<Canal t={t.volts} />
+	<Topics t={t.topics} />
+	<Wall t={t.wall} locale={t.locale} />
+	<section class="booking block" aria-labelledby="booking-title">
+		<div class="wrap">
+			<div class="words">
+				<h2 id="booking-title">{t.booking.title}</h2>
+				{t.booking.text.map((text) => <p>{text}</p>)}
+				<p class="after">{t.booking.after}</p>
+			</div>
+			<Exercise t={t.booking} />
+		</div>
+	</section>
+	<Cache t={t.cache} />
+	<Career t={t.career} />
+	<Posters t={t.projects} />
+	<Task t={t.task} />
+	<Agents t={t.agents} />
+	<Skills t={t.skills} />
+	<Me t={t.me} />
+	<Arrival t={t.arrival} />
+</Layout>
+
+<style>
+	.booking {
+		background: var(--paper);
+	}
+	.booking .wrap {
+		display: grid;
+		grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+		align-items: start;
+		gap: 40px clamp(32px, 6vw, 96px);
+	}
+	.words {
+		position: sticky;
+		top: 112px;
+	}
+	.words p {
+		margin-top: 20px;
+	}
+	.after {
+		color: var(--soft);
+		font-size: 1rem;
+	}
+	@media (max-width: 900px) {
+		.booking .wrap {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.words {
+			position: static;
+		}
+	}
+</style>

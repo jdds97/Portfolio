@@ -1,12 +1,53 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
+import lupa from '../assets/art/lupa.webp';
+import { TEXTS } from '../content/index.ts';
 import { withBase } from '../lib/url.ts';
+
+const t = TEXTS.en.lost;
 ---
 
-<Layout title="This page never arrived, Jesús de Dios" description="I checked. It's not here.">
-	<section class="wrap lost">
-		<h1>This page never arrived</h1>
-		<p>I checked. It's not here.</p>
-		<p><a class="button primary" href={withBase()}>Go to the start</a></p>
+<Layout title={`${t.title}, Jesús de Dios`} description={t.text}>
+	<section class="lost">
+		<div class="wrap">
+			<div>
+				<h1>{t.title}</h1>
+				<p>{t.text}</p>
+				<p><a class="button primary" href={withBase()}>{t.back}</a></p>
+			</div>
+			<Image src={lupa} alt={t.alt} width={420} loading="eager" />
+		</div>
 	</section>
 </Layout>
+
+<style>
+	.lost {
+		min-height: calc(100svh - 160px);
+		display: grid;
+		align-items: center;
+		padding-block: 48px;
+		background: var(--sky);
+		color: var(--on-sky);
+	}
+	.wrap {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 40px;
+	}
+	.wrap > div {
+		flex: 1 1 320px;
+	}
+	h1 {
+		font-size: clamp(2.75rem, 1.4rem + 5vw, 6rem);
+	}
+	p {
+		margin-top: 20px;
+		font-size: 1.25rem;
+	}
+	.lost :global(img) {
+		width: min(60vw, 380px);
+	}
+</style>

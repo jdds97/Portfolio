@@ -7,4 +7,6 @@ export default defineConfig({
 	base: process.env.BASE_PATH || '/',
 	compressHTML: true,
 	build: { inlineStylesheets: 'always' },
+	// The CSS minifier moves animation-timeline into the animation shorthand, and browsers then drop the whole rule.
+	vite: { build: { cssMinify: false } },
 });
