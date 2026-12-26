@@ -1,0 +1,1 @@
+import{t}from"./fill.CWDbDeJ0.js";var e=document.querySelector(`[data-ledger]`),n=JSON.parse(e?.dataset.ledger??`{}`),r=e?.querySelector(`[data-opened]`),i=new Set;e?.addEventListener(`toggle`,e=>{let a=e.target;if(!a.open||!r)return;i.add(a);let o=t(i.size===1?n.one:n.many,{n:i.size});r.textContent=`broken`in a.dataset?t(n.found,{doors:o}):o},!0);

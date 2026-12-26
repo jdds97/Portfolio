@@ -1,0 +1,1 @@
+function e(e,t){return e.replace(/\{(\w+)\}/g,(n,r)=>{if(!(r in t))throw Error(`No value for {${r}} in "${e}"`);return String(t[r])})}export{e as t};

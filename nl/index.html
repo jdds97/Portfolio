@@ -1,0 +1,2709 @@
+<!DOCTYPE html><html lang="nl" style="--tiles:url(/Portfolio/_astro/azulejos.WnTHTKYo_1OqXq7.webp)"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Jesús de Dios, software engineer, backend en architectuur</title><meta name="description" content="Software engineer uit Sevilla. Backend met Python en AWS, events tussen services en integraties die gecontroleerd worden."><meta name="theme-color" content="#ffbf2b"><link rel="preload" href="/Portfolio/_astro/dela-gothic-one-latin-400-normal.AgyGD05y.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/Portfolio/_astro/onest-latin-wght-normal.Dun_Rd-l.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" type="image/svg+xml" href="/Portfolio/favicon.svg"><link rel="canonical" href="https://jdds97.github.io/Portfolio/nl/"><link rel="alternate" hreflang="en" href="https://jdds97.github.io/Portfolio/"><link rel="alternate" hreflang="es" href="https://jdds97.github.io/Portfolio/es/"><link rel="alternate" hreflang="nl" href="https://jdds97.github.io/Portfolio/nl/"><link rel="alternate" hreflang="x-default" href="https://jdds97.github.io/Portfolio/"><meta property="og:type" content="website"><meta property="og:title" content="Jesús de Dios, software engineer, backend en architectuur"><meta property="og:description" content="Software engineer uit Sevilla. Backend met Python en AWS, events tussen services en integraties die gecontroleerd worden."><meta property="og:url" content="https://jdds97.github.io/Portfolio/nl/"><meta property="og:image" content="https://jdds97.github.io/Portfolio/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jesús de Dios","jobTitle":"Software engineer, backend en architectuur","url":"https://jdds97.github.io/Portfolio/","email":"mailto:jesusdediossanchez@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Seville","addressCountry":"ES"},"sameAs":["https://www.linkedin.com/in/jesus-de-dios-sanchez","https://github.com/jdds97"]}</script><script>(function(){const lang = "nl";
+const langs = ["en","es","nl"];
+const choose = false;
+
+			// Before the first paint, so nobody sees a flash of the wrong lights or the wrong language.
+			document.documentElement.classList.add('js');
+			try {
+				if (localStorage.getItem('lights') === 'off') document.documentElement.dataset.night = '';
+				// The English address opens the language the visitor picked, or else the one of the browser.
+				if (choose) {
+					const wanted = [localStorage.getItem('lang'), ...navigator.languages].map((l) => l?.slice(0, 2)).find((l) => langs.includes(l));
+					if (wanted && wanted !== lang) location.replace(wanted + '/' + location.hash);
+				}
+			} catch {}
+		})();</script><style>/* dela-gothic-one-latin-400-normal */
+@font-face {
+  font-family: 'Dela Gothic One';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/Portfolio/_astro/dela-gothic-one-latin-400-normal.AgyGD05y.woff2) format('woff2'), url(/Portfolio/_astro/dela-gothic-one-latin-400-normal.qxqiosUh.woff) format('woff');
+}/* onest-cyrillic-ext-wght-normal */
+@font-face {
+  font-family: 'Onest Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(/Portfolio/_astro/onest-cyrillic-ext-wght-normal.DOFToQv1.woff2) format('woff2-variations');
+  unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
+}
+
+/* onest-cyrillic-wght-normal */
+@font-face {
+  font-family: 'Onest Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(/Portfolio/_astro/onest-cyrillic-wght-normal.DayYxulF.woff2) format('woff2-variations');
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+
+/* onest-math-wght-normal */
+@font-face {
+  font-family: 'Onest Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(/Portfolio/_astro/onest-math-wght-normal.Bl4ZGkZl.woff2) format('woff2-variations');
+  unicode-range: U+0302-0303,U+0305,U+0307-0308,U+0310,U+0312,U+0315,U+031A,U+0326-0327,U+032C,U+032F-0330,U+0332-0333,U+0338,U+033A,U+0346,U+034D,U+0391-03A1,U+03A3-03A9,U+03B1-03C9,U+03D1,U+03D5-03D6,U+03F0-03F1,U+03F4-03F5,U+2016-2017,U+2034-2038,U+203C,U+2040,U+2043,U+2047,U+2050,U+2057,U+205F,U+2070-2071,U+2074-208E,U+2090-209C,U+20D0-20DC,U+20E1,U+20E5-20EF,U+2100-2112,U+2114-2115,U+2117-2121,U+2123-214F,U+2190,U+2192,U+2194-21AE,U+21B0-21E5,U+21F1-21F2,U+21F4-2211,U+2213-2214,U+2216-22FF,U+2308-230B,U+2310,U+2319,U+231C-2321,U+2336-237A,U+237C,U+2395,U+239B-23B7,U+23D0,U+23DC-23E1,U+2474-2475,U+25AF,U+25B3,U+25B7,U+25BD,U+25C1,U+25CA,U+25CC,U+25FB,U+266D-266F,U+27C0-27FF,U+2900-2AFF,U+2B0E-2B11,U+2B30-2B4C,U+2BFE,U+3030,U+FF5B,U+FF5D,U+1D400-1D7FF,U+1EE00-1EEFF;
+}
+
+/* onest-symbols-wght-normal */
+@font-face {
+  font-family: 'Onest Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(/Portfolio/_astro/onest-symbols-wght-normal.DxQzqQfC.woff2) format('woff2-variations');
+  unicode-range: U+0001-000C,U+000E-001F,U+007F-009F,U+20DD-20E0,U+20E2-20E4,U+2150-218F,U+2190,U+2192,U+2194-2199,U+21AF,U+21E6-21F0,U+21F3,U+2218-2219,U+2299,U+22C4-22C6,U+2300-243F,U+2440-244A,U+2460-24FF,U+25A0-27BF,U+2800-28FF,U+2921-2922,U+2981,U+29BF,U+29EB,U+2B00-2BFF,U+4DC0-4DFF,U+FFF9-FFFB,U+10140-1018E,U+10190-1019C,U+101A0,U+101D0-101FD,U+102E0-102FB,U+10E60-10E7E,U+1D2C0-1D2D3,U+1D2E0-1D37F,U+1F000-1F0FF,U+1F100-1F1AD,U+1F1E6-1F1FF,U+1F30D-1F30F,U+1F315,U+1F31C,U+1F31E,U+1F320-1F32C,U+1F336,U+1F378,U+1F37D,U+1F382,U+1F393-1F39F,U+1F3A7-1F3A8,U+1F3AC-1F3AF,U+1F3C2,U+1F3C4-1F3C6,U+1F3CA-1F3CE,U+1F3D4-1F3E0,U+1F3ED,U+1F3F1-1F3F3,U+1F3F5-1F3F7,U+1F408,U+1F415,U+1F41F,U+1F426,U+1F43F,U+1F441-1F442,U+1F444,U+1F446-1F449,U+1F44C-1F44E,U+1F453,U+1F46A,U+1F47D,U+1F4A3,U+1F4B0,U+1F4B3,U+1F4B9,U+1F4BB,U+1F4BF,U+1F4C8-1F4CB,U+1F4D6,U+1F4DA,U+1F4DF,U+1F4E3-1F4E6,U+1F4EA-1F4ED,U+1F4F7,U+1F4F9-1F4FB,U+1F4FD-1F4FE,U+1F503,U+1F507-1F50B,U+1F50D,U+1F512-1F513,U+1F53E-1F54A,U+1F54F-1F5FA,U+1F610,U+1F650-1F67F,U+1F687,U+1F68D,U+1F691,U+1F694,U+1F698,U+1F6AD,U+1F6B2,U+1F6B9-1F6BA,U+1F6BC,U+1F6C6-1F6CF,U+1F6D3-1F6D7,U+1F6E0-1F6EA,U+1F6F0-1F6F3,U+1F6F7-1F6FC,U+1F700-1F7FF,U+1F800-1F80B,U+1F810-1F847,U+1F850-1F859,U+1F860-1F887,U+1F890-1F8AD,U+1F8B0-1F8BB,U+1F8C0-1F8C1,U+1F900-1F90B,U+1F93B,U+1F946,U+1F984,U+1F996,U+1F9E9,U+1FA00-1FA6F,U+1FA70-1FA7C,U+1FA80-1FA89,U+1FA8F-1FAC6,U+1FACE-1FADC,U+1FADF-1FAE9,U+1FAF0-1FAF8,U+1FB00-1FBFF;
+}
+
+/* onest-vietnamese-wght-normal */
+@font-face {
+  font-family: 'Onest Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(/Portfolio/_astro/onest-vietnamese-wght-normal.BBxOatbv.woff2) format('woff2-variations');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+
+/* onest-latin-ext-wght-normal */
+@font-face {
+  font-family: 'Onest Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(/Portfolio/_astro/onest-latin-ext-wght-normal.QAhDxQuo.woff2) format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* onest-latin-wght-normal */
+@font-face {
+  font-family: 'Onest Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(/Portfolio/_astro/onest-latin-wght-normal.Dun_Rd-l.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}/* Two places share these colours: Seville and the Netherlands. Orange, and blue painted tiles. */
+:root {
+	--ink: #17123a;
+	--ochre: #ffbf2b;
+	--orange: #ff6a1f;
+	--cobalt: #1f45d8;
+	--green: #0c6a45;
+	--tile: #f7f9ff;
+	--white: #fff;
+
+	/* What changes when the lights go out. */
+	--sky: var(--ochre);
+	--sun: var(--orange);
+	--on-sky: var(--ink);
+	--warm: var(--orange);
+	--on-warm: var(--ink);
+	--paper: var(--tile);
+	--card: var(--white);
+	--on-paper: var(--ink);
+	--soft: #4a4568;
+	--link: var(--cobalt);
+	--wall: var(--cobalt);
+	--court: var(--green);
+	--dim: 1;
+
+	--display: 'Dela Gothic One', 'Dela fallback', 'Arial Black', sans-serif;
+	--text: 'Onest Variable', 'Onest fallback', system-ui, sans-serif;
+	--out: cubic-bezier(0.22, 1, 0.36, 1);
+	--gutter: clamp(20px, 5vw, 72px);
+	color-scheme: light;
+}
+:root[data-night] {
+	--sky: #2c2474;
+	--sun: #fff0c2;
+	--on-sky: #fff;
+	--warm: #2b1c5c;
+	--on-warm: #fff;
+	--paper: #1c1749;
+	--card: #282260;
+	--on-paper: #fff;
+	--soft: #c5c0e6;
+	--link: #a9d3ff;
+	--wall: #101f6b;
+	--court: #07402a;
+	--dim: 0.72;
+	color-scheme: dark;
+}
+@font-face {
+	font-family: 'Dela fallback';
+	src: local('Arial Black'), local('Arial Bold'), local('Liberation Sans Bold');
+	size-adjust: 116%;
+	ascent-override: 100%;
+	descent-override: 25%;
+	line-gap-override: 0%;
+}
+@font-face {
+	font-family: 'Onest fallback';
+	src: local('Arial'), local('Liberation Sans');
+	size-adjust: 103%;
+	ascent-override: 94%;
+	descent-override: 29%;
+	line-gap-override: 0%;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+html {
+	scroll-padding-top: 88px;
+	-webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+	section,
+	.site-header {
+		transition: background-color 500ms var(--out), color 500ms var(--out);
+	}
+}
+body {
+	margin: 0;
+	background: var(--paper);
+	color: var(--on-paper);
+	font: 400 1.125rem/1.6 var(--text);
+	overflow-x: clip;
+	-webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+	margin: 0;
+	padding: 0;
+}
+ul,
+ol {
+	list-style: none;
+}
+h1,
+h2,
+h3 {
+	font-family: var(--display);
+	font-weight: 400;
+	line-height: 1.04;
+	letter-spacing: -0.01em;
+	text-wrap: balance;
+}
+h2 {
+	font-size: clamp(2.125rem, 1.2rem + 3.9vw, 4.5rem);
+}
+h3 {
+	font-size: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
+	line-height: 1.15;
+}
+p {
+	text-wrap: pretty;
+	max-width: 58ch;
+}
+img,
+svg {
+	display: block;
+	max-width: 100%;
+}
+img {
+	height: auto;
+}
+a {
+	color: inherit;
+	text-underline-offset: 0.2em;
+	text-decoration-thickness: 2px;
+}
+button {
+	font: inherit;
+	color: inherit;
+	cursor: pointer;
+}
+:focus-visible {
+	outline: 4px solid var(--white);
+	outline-offset: 0;
+	box-shadow: 0 0 0 7px var(--ink);
+	border-radius: 6px;
+}
+[hidden] {
+	display: none !important;
+}
+.vh {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+.skip {
+	position: absolute;
+	left: 12px;
+	top: -80px;
+	z-index: 50;
+	padding: 12px 20px;
+	background: var(--ink);
+	color: #fff;
+	border-radius: 10px;
+}
+.skip:focus {
+	top: 12px;
+}
+main:focus {
+	outline: none;
+	box-shadow: none;
+}
+.wrap {
+	width: min(100%, 1360px);
+	margin-inline: auto;
+	padding-inline: var(--gutter);
+}
+.block {
+	padding-block: clamp(72px, 10vw, 144px);
+}
+
+/* Buttons */
+.button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 52px;
+	padding: 10px 22px;
+	border: 3px solid var(--ink);
+	border-radius: 14px;
+	background: var(--white);
+	color: var(--ink);
+	font-weight: 650;
+	font-size: 1.0625rem;
+	line-height: 1.2;
+	text-decoration: none;
+	transition: transform 140ms var(--out), background-color 140ms, color 140ms;
+}
+.button.primary {
+	background: var(--ink);
+	color: #fff;
+}
+@media (hover: hover) {
+	.button:hover {
+		background: var(--orange);
+		color: var(--ink);
+	}
+}
+.button:active {
+	transform: scale(0.96);
+}
+:root[data-night] .button.primary {
+	background: var(--ochre);
+	color: var(--ink);
+}
+
+/* A painted tile, one of sixteen, from a single image. */
+.tile {
+	display: block;
+	flex: none;
+	aspect-ratio: 1;
+	background-image: var(--tiles);
+	background-size: 400% 400%;
+	background-position: calc(var(--x) * 100% / 3) calc(var(--y) * 100% / 3);
+	border-radius: 6%;
+}
+
+/* Header */
+.site-header {
+	position: sticky;
+	top: 0;
+	z-index: 20;
+	background: var(--sky);
+	color: var(--on-sky);
+}
+.site-header .wrap {
+	display: flex;
+	align-items: center;
+	gap: 28px;
+	min-height: 72px;
+}
+.home {
+	margin-right: auto;
+	font-family: var(--display);
+	font-size: 1.25rem;
+	line-height: 1.1;
+	text-decoration: none;
+}
+.site-header nav ul {
+	display: flex;
+	gap: 24px;
+	white-space: nowrap;
+}
+.site-header nav a {
+	display: block;
+	padding: 10px 0;
+	font-weight: 600;
+	font-size: 1rem;
+	text-decoration: none;
+}
+.site-header nav a:hover {
+	text-decoration: underline;
+}
+.site-header .button {
+	min-height: 46px;
+	padding: 6px 18px;
+	font-size: 1rem;
+}
+.langs {
+	display: flex;
+}
+.langs a {
+	display: grid;
+	place-items: center;
+	min-width: 40px;
+	min-height: 46px;
+	font-weight: 600;
+	font-size: 1rem;
+	text-decoration: none;
+}
+.langs a:hover {
+	text-decoration: underline;
+}
+.langs [aria-current] {
+	font-weight: 800;
+	text-decoration: underline;
+	text-decoration-thickness: 4px;
+	text-underline-offset: 6px;
+}
+.notice {
+	max-width: none;
+	background: var(--ink);
+	color: #fff;
+	font-size: 1rem;
+	line-height: 1.4;
+}
+.notice span {
+	display: block;
+	padding-block: 12px;
+}
+.lights {
+	display: grid;
+	place-items: center;
+	width: 46px;
+	height: 46px;
+	padding: 0;
+	border: 3px solid var(--ink);
+	border-radius: 14px;
+	background: var(--white);
+	color: var(--ink);
+}
+.lights svg {
+	width: 24px;
+	height: 24px;
+}
+.lights .glass {
+	fill: var(--ochre);
+}
+:root[data-night] .lights .glass {
+	fill: #fff;
+}
+:root[data-night] .lights .ray {
+	opacity: 0;
+}
+@media (max-width: 1120px) {
+	.site-header nav {
+		display: none;
+	}
+}
+@media (max-width: 820px) {
+	.langs a {
+		min-width: 38px;
+	}
+	.site-header .wrap {
+		gap: 10px;
+		min-height: 64px;
+	}
+	html {
+		scroll-padding-top: 76px;
+	}
+}
+@media (max-width: 560px) {
+	/* The same button is a few lines below, in the first screen. */
+	.site-header .button {
+		display: none;
+	}
+}
+
+/* The little traveller who crosses the screen while you read. */
+.trip {
+	display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+	@supports (animation-timeline: scroll()) {
+		.trip {
+			position: fixed;
+			inset: auto 0 0;
+			z-index: 15;
+			display: block;
+			height: 0;
+			pointer-events: none;
+			animation: trip-on linear both;
+			animation-timeline: scroll(root);
+			animation-range: 60svh 110svh;
+		}
+		.trip::before {
+			content: '';
+			position: absolute;
+			inset: -6px 0 0;
+			background: var(--ink);
+		}
+		.trip::after {
+			content: '';
+			position: absolute;
+			inset: -6px 0 0;
+			background: var(--orange);
+			transform-origin: 0 50%;
+			animation: trip-road linear both;
+			animation-timeline: scroll(root);
+		}
+		.trip span {
+			position: absolute;
+			left: 0;
+			bottom: 6px;
+			width: 100%;
+			z-index: 1;
+			animation: trip-go linear both;
+			animation-timeline: scroll(root);
+		}
+		.trip img {
+			position: absolute;
+			bottom: 0;
+			right: 0;
+			width: auto;
+			height: 58px;
+			max-width: none;
+			translate: 26px 0;
+		}
+		@media (max-width: 820px) {
+			.trip img {
+				height: 42px;
+			}
+		}
+	}
+}
+@keyframes trip-on {
+	from {
+		transform: translateY(90px);
+	}
+}
+@keyframes trip-road {
+	from {
+		transform: scaleX(0);
+	}
+}
+@keyframes trip-go {
+	from {
+		transform: translateX(-100%);
+	}
+	to {
+		transform: translateX(-30px);
+	}
+}
+
+/* Things that rise into place, once, only when motion is welcome. */
+@media (prefers-reduced-motion: no-preference) {
+	@supports ((animation-timeline: view()) and (animation-range: entry)) {
+		.pop {
+			animation: pop both var(--out);
+			animation-timeline: view();
+			animation-range: entry 5% entry 75%;
+		}
+	}
+}
+@keyframes pop {
+	from {
+		transform: translateY(70px) rotate(var(--tilt, 0deg));
+	}
+}
+
+.site-footer {
+	background: #100c2e;
+	color: #cfcbea;
+	font-size: 1rem;
+}
+.site-footer .wrap {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 8px 32px;
+	padding-block: 28px 84px;
+}
+@media print {
+	.trip,
+	.lights {
+		display: none !important;
+	}
+}
+.agents[data-astro-cid-24tx6ewc] {
+  --back: #a9d3ff;
+  background: var(--back);
+  color: var(--ink);
+  padding-block: clamp(72px, 9vw, 128px);
+  overflow: clip;
+}
+
+[data-night] .agents[data-astro-cid-24tx6ewc] {
+  --back: #22307e;
+  color: #fff;
+}
+
+.words[data-astro-cid-24tx6ewc] {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+  gap: 20px clamp(32px, 6vw, 96px);
+  align-items: end;
+}
+
+.desk[data-astro-cid-24tx6ewc] {
+  position: relative;
+  width: min(100%, 1100px);
+  margin: clamp(72px, 7vw, 100px) auto 0;
+  border-bottom: 6px solid var(--ink);
+}
+
+.desk[data-astro-cid-24tx6ewc] img {
+  width: 100%;
+  margin-bottom: -4px;
+}
+
+.bubble[data-astro-cid-24tx6ewc] {
+  position: absolute;
+  right: 0;
+  bottom: 71%;
+  max-width: min(23em, 46%);
+  padding: 16px 22px;
+  border: 4px solid var(--ink);
+  border-radius: 24px;
+  background: #fff;
+  color: var(--ink);
+  font: 400 clamp(1rem, .8rem + .9vw, 1.375rem) / 1.25 var(--display);
+}
+
+.bubble[data-astro-cid-24tx6ewc]:after {
+  content: "";
+  position: absolute;
+  right: 22%;
+  bottom: -15px;
+  width: 22px;
+  height: 22px;
+  rotate: 45deg;
+  border: solid var(--ink);
+  border-width: 0 4px 4px 0;
+  background: #fff;
+}
+
+.controls[data-astro-cid-24tx6ewc] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bubble[data-astro-cid-24tx6ewc].new {
+    animation: say .32s var(--out);
+  }
+}
+
+@keyframes say {
+  from {
+    transform: scale(.7) translateY(20px);
+  }
+}
+
+@media (width <= 900px) {
+  .words[data-astro-cid-24tx6ewc] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .desk[data-astro-cid-24tx6ewc] {
+    margin-top: 116px;
+    width: calc(100% + var(--gutter));
+    margin-left: calc(var(--gutter) * -.5);
+  }
+
+  .bubble[data-astro-cid-24tx6ewc] {
+    bottom: 74%;
+    max-width: 60%;
+    padding: 12px 16px;
+  }
+}
+.arrival[data-astro-cid-klj2wxkb] {
+  --sky-night: #141037;
+  position: relative;
+  overflow: clip;
+  background: var(--sky-night);
+  color: #fff;
+  padding-top: clamp(80px, 10vw, 150px);
+}
+
+.moon[data-astro-cid-klj2wxkb] {
+  position: absolute;
+  right: 7vw;
+  top: clamp(40px, 6vw, 90px);
+  width: clamp(90px, 13vw, 190px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff0c2;
+}
+
+.words[data-astro-cid-klj2wxkb] {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  align-items: end;
+  gap: 40px clamp(32px, 6vw, 96px);
+}
+
+h2[data-astro-cid-klj2wxkb] {
+  font-size: clamp(3.25rem, 1.4rem + 8vw, 8rem);
+}
+
+[lang="nl"] h2[data-astro-cid-klj2wxkb] {
+  font-size: min(5.6vw, 4.75rem);
+}
+
+.words[data-astro-cid-klj2wxkb] p[data-astro-cid-klj2wxkb] {
+  margin-top: 20px;
+  font-size: clamp(1.125rem, 1rem + .4vw, 1.3125rem);
+}
+
+.words[data-astro-cid-klj2wxkb] ul[data-astro-cid-klj2wxkb] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.envelope[data-astro-cid-klj2wxkb] {
+  position: relative;
+  display: block;
+  width: min(100%, 420px);
+  aspect-ratio: 420 / 260;
+  margin-top: 150px;
+  justify-self: center;
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform .3s var(--out);
+}
+
+.envelope[data-astro-cid-klj2wxkb] > [data-astro-cid-klj2wxkb] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+
+.inside[data-astro-cid-klj2wxkb] {
+  border-radius: 14px;
+  background: #a9d3ff;
+  border: 5px solid var(--ink);
+}
+
+.pocket[data-astro-cid-klj2wxkb] {
+  height: 100%;
+}
+
+.flap[data-astro-cid-klj2wxkb] {
+  height: 61%;
+  transform-origin: 50% 0;
+  transform: rotateX(180deg);
+  z-index: -1;
+}
+
+.letter[data-astro-cid-klj2wxkb] {
+  height: 92%;
+  padding: 26px 20px;
+  border: 5px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+  font-weight: 600;
+  font-size: clamp(1rem, .9rem + .4vw, 1.1875rem);
+  line-height: 1.4;
+  text-align: center;
+  transform: translateY(-47%);
+  inset: auto 6% 12% !important;
+  width: auto !important;
+}
+
+.letter[data-astro-cid-klj2wxkb] b[data-astro-cid-klj2wxkb] {
+  display: block;
+  margin-bottom: 6px;
+  font: 400 clamp(1.5rem, 1.2rem + 1vw, 2.125rem) / 1.1 var(--display);
+}
+
+.js .envelope[data-astro-cid-klj2wxkb].closed .letter[data-astro-cid-klj2wxkb] {
+  transform: translateY(4%);
+}
+
+.js .envelope[data-astro-cid-klj2wxkb].closed .flap[data-astro-cid-klj2wxkb] {
+  transform: none;
+  z-index: 1;
+}
+
+.canal[data-astro-cid-klj2wxkb] {
+  position: relative;
+  margin-top: clamp(48px, 6vw, 96px);
+}
+
+.city[data-astro-cid-klj2wxkb] {
+  height: clamp(190px, 25vw, 460px);
+  background: var(--city) center bottom / auto 100% repeat-x;
+}
+
+.street[data-astro-cid-klj2wxkb] {
+  position: relative;
+  height: 14px;
+  background: var(--orange);
+  border-block: 4px solid #0a0724;
+}
+
+.water[data-astro-cid-klj2wxkb] {
+  height: clamp(110px, 13vw, 210px);
+  overflow: hidden;
+  background: var(--cobalt);
+}
+
+.water[data-astro-cid-klj2wxkb] .city[data-astro-cid-klj2wxkb] {
+  transform: scaleY(-1);
+  opacity: .28;
+}
+
+.water[data-astro-cid-klj2wxkb]:after {
+  content: "";
+  position: absolute;
+  inset: auto -80px 0;
+  height: clamp(110px, 13vw, 210px);
+  background: linear-gradient(#a9d3ff, #a9d3ff) 40px 22% / 90px 5px, linear-gradient(#a9d3ff, #a9d3ff) 210px 48% / 140px 5px, linear-gradient(#a9d3ff, #a9d3ff) 90px 74% / 60px 5px;
+  background-repeat: repeat-x;
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 110px, #0000 110px 330px);
+  mask: repeating-linear-gradient(90deg, #000 0 110px, #0000 110px 330px);
+  opacity: .6;
+}
+
+.canal[data-astro-cid-klj2wxkb] > .walker {
+  position: absolute;
+  left: clamp(8px, 16vw, 300px);
+  bottom: calc(clamp(110px, 13vw, 210px) + 6px);
+  width: auto;
+  height: clamp(150px, 21vw, 380px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .letter[data-astro-cid-klj2wxkb] {
+    transition: transform .9s var(--out) .45s;
+  }
+
+  .flap[data-astro-cid-klj2wxkb] {
+    transition: transform .5s var(--out), z-index 0s .25s;
+  }
+
+  @media (hover: hover) {
+    .envelope[data-astro-cid-klj2wxkb]:hover {
+      transform: rotate(-2deg) translateY(-6px);
+    }
+  }
+
+  @supports (animation-timeline: view()) and (animation-range: entry) {
+    .canal[data-astro-cid-klj2wxkb] > .walker {
+      animation: linear both walk;
+      animation-timeline: view();
+      animation-range: entry cover 45%;
+    }
+  }
+}
+
+@keyframes walk {
+  0% {
+    transform: translateX(-46vw);
+  }
+
+  20%, 60% {
+    rotate: 2deg;
+  }
+
+  40%, 80% {
+    rotate: -2deg;
+  }
+}
+
+@media (width <= 820px) {
+  .arrival[data-astro-cid-klj2wxkb] {
+    padding-top: 132px;
+  }
+
+  [lang="nl"] h2[data-astro-cid-klj2wxkb] {
+    font-size: 10.8vw;
+  }
+
+  .moon[data-astro-cid-klj2wxkb] {
+    top: 28px;
+    right: 24px;
+    width: 84px;
+  }
+
+  .letter[data-astro-cid-klj2wxkb] {
+    padding-inline: 6px;
+    font-size: clamp(.8125rem, 3.9vw, 1rem);
+    inset-inline: 4% !important;
+  }
+
+  .words[data-astro-cid-klj2wxkb] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .envelope[data-astro-cid-klj2wxkb] {
+    width: min(88%, 380px);
+    margin-top: 130px;
+  }
+
+  .city[data-astro-cid-klj2wxkb] {
+    height: 210px;
+    background-image: var(--city-small);
+    background-position-x: 34%;
+  }
+
+  .canal[data-astro-cid-klj2wxkb] > .walker {
+    height: 190px;
+    left: 6%;
+  }
+}
+.cache[data-astro-cid-za64ipoj] {
+  background: var(--warm);
+  color: var(--on-warm);
+  padding-block: clamp(72px, 9vw, 128px);
+}
+
+.wrap[data-astro-cid-za64ipoj] {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: 40px clamp(32px, 7vw, 112px);
+}
+
+h2[data-astro-cid-za64ipoj] + p[data-astro-cid-za64ipoj], p[data-astro-cid-za64ipoj] + p[data-astro-cid-za64ipoj] {
+  margin-top: 20px;
+}
+
+.tiles[data-astro-cid-za64ipoj] {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--ink);
+  rotate: -2.5deg;
+}
+
+.flip[data-astro-cid-za64ipoj] {
+  position: relative;
+  display: block;
+  transform-style: preserve-3d;
+  transform: perspective(700px) rotateY(var(--turn, 0deg));
+  transition: transform .6s var(--out);
+  transition-delay: calc(var(--i) * 70ms);
+}
+
+.flip[data-astro-cid-za64ipoj] > * {
+  backface-visibility: hidden;
+}
+
+.blank[data-astro-cid-za64ipoj] {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  border-radius: 6%;
+  background: #e9ecf7;
+  box-shadow: inset 0 0 0 5px #b9bfd8;
+}
+
+.tiles[data-astro-cid-za64ipoj].expired .flip[data-astro-cid-za64ipoj] {
+  --turn: 180deg;
+}
+
+.fix[data-astro-cid-za64ipoj] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 28px;
+}
+
+.fix[data-astro-cid-za64ipoj] p[data-astro-cid-za64ipoj] {
+  margin: 0;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip[data-astro-cid-za64ipoj] {
+    transition: none;
+  }
+}
+
+@media (width <= 820px) {
+  .wrap[data-astro-cid-za64ipoj] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tiles[data-astro-cid-za64ipoj] {
+    order: 2;
+    width: min(100%, 420px);
+    justify-self: center;
+  }
+}
+.volts[data-astro-cid-f2x5a2hj] {
+  --back: #a9d3ff;
+  position: relative;
+  overflow: clip;
+  background: var(--back);
+  color: var(--ink);
+  padding-top: clamp(72px, 9vw, 128px);
+}
+
+[data-night] .volts[data-astro-cid-f2x5a2hj] {
+  --back: #22307e;
+  color: #fff;
+}
+
+.words[data-astro-cid-f2x5a2hj] {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: 20px clamp(32px, 6vw, 96px);
+}
+
+.words[data-astro-cid-f2x5a2hj] p[data-astro-cid-f2x5a2hj] {
+  font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem);
+}
+
+.words[data-astro-cid-f2x5a2hj] p[data-astro-cid-f2x5a2hj] + p[data-astro-cid-f2x5a2hj] {
+  margin-top: 16px;
+}
+
+.site[data-astro-cid-f2x5a2hj] {
+  font-weight: 800;
+}
+
+.canal[data-astro-cid-f2x5a2hj] {
+  position: relative;
+  margin-top: clamp(64px, 7vw, 104px);
+}
+
+ul[data-astro-cid-f2x5a2hj] {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-items: end;
+  width: min(100%, 1360px);
+  margin-inline: auto;
+  padding-inline: clamp(8px, 3vw, 48px);
+}
+
+li[data-astro-cid-f2x5a2hj] {
+  position: relative;
+  display: grid;
+  justify-items: center;
+}
+
+li[data-astro-cid-f2x5a2hj]:first-child:after, li[data-astro-cid-f2x5a2hj]:nth-child(5):after {
+  content: "";
+  position: absolute;
+  inset: auto -100vw 0;
+  height: 76px;
+  background: #2a2456;
+  border-block: 6px solid var(--ink);
+  z-index: 0;
+}
+
+li[data-astro-cid-f2x5a2hj]:nth-child(5):after {
+  display: none;
+}
+
+li[data-astro-cid-f2x5a2hj] button[data-astro-cid-f2x5a2hj] {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  display: grid;
+  justify-items: center;
+}
+
+li[data-astro-cid-f2x5a2hj] button[data-astro-cid-f2x5a2hj]:disabled {
+  cursor: default;
+}
+
+li[data-astro-cid-f2x5a2hj] img {
+  position: relative;
+  z-index: 1;
+  width: min(92%, 156px);
+  transform-origin: 50% 100%;
+  filter: brightness(var(--dim));
+  transition: filter .26s;
+}
+
+li[data-astro-cid-f2x5a2hj].out img {
+  filter: brightness(.34) saturate(.7);
+}
+
+@media (hover: hover) {
+  li[data-astro-cid-f2x5a2hj] button[data-astro-cid-f2x5a2hj]:not(:disabled):hover img {
+    transform: scaleY(1.03);
+  }
+}
+
+.name[data-astro-cid-f2x5a2hj] {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 10px;
+  width: 100%;
+  height: 76px;
+  color: #fff;
+  font-weight: 650;
+  font-size: clamp(.9375rem, .7rem + .55vw, 1.125rem);
+  line-height: 1.15;
+  text-align: center;
+  pointer-events: none;
+}
+
+.name[data-astro-cid-f2x5a2hj] i[data-astro-cid-f2x5a2hj] {
+  width: 34px;
+  height: 20px;
+  border: 3px solid #fff;
+  border-radius: 20px;
+  background: radial-gradient(circle at calc(100% - 7px) 50%, #17123a 5px, transparent 5.5px) var(--ochre);
+}
+
+li[data-astro-cid-f2x5a2hj].out .name[data-astro-cid-f2x5a2hj] i[data-astro-cid-f2x5a2hj] {
+  background: #17123a radial-gradient(circle at 7px, #fff 5px, #0000 5.5px);
+}
+
+.waits[data-astro-cid-f2x5a2hj] {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  z-index: 3;
+  padding: 6px 12px 7px;
+  border: 4px solid var(--ink);
+  border-radius: 14px;
+  background: var(--orange);
+  color: var(--ink);
+  font: 400 .9375rem/1.1 var(--display);
+  white-space: nowrap;
+}
+
+.sky[data-astro-cid-f2x5a2hj] {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.sky[data-astro-cid-f2x5a2hj] svg {
+  position: absolute;
+  left: -32px;
+  top: -22px;
+  width: 64px;
+  max-width: none;
+  height: 44px;
+  overflow: visible;
+}
+
+.water[data-astro-cid-f2x5a2hj] {
+  position: relative;
+  min-height: 96px;
+  padding-block: clamp(28px, 3vw, 44px) clamp(36px, 4vw, 60px);
+  background: var(--wall);
+  color: #fff;
+}
+
+.water[data-astro-cid-f2x5a2hj] .wrap[data-astro-cid-f2x5a2hj] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px 40px;
+}
+
+.status[data-astro-cid-f2x5a2hj] {
+  min-height: 2.5em;
+  max-width: 24em;
+  font: 400 clamp(1.1875rem, 1rem + .9vw, 1.625rem) / 1.25 var(--display);
+}
+
+.buttons[data-astro-cid-f2x5a2hj] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.note[data-astro-cid-f2x5a2hj] {
+  grid-column: 1 / -1;
+  max-width: none;
+  font-size: 1rem;
+  color: #dfe6ff;
+}
+
+@media (width <= 1100px) {
+  .water[data-astro-cid-f2x5a2hj] .wrap[data-astro-cid-f2x5a2hj] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (width <= 820px) {
+  .words[data-astro-cid-f2x5a2hj] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  ul[data-astro-cid-f2x5a2hj] {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    row-gap: 52px;
+    padding-inline: 6px;
+  }
+
+  li[data-astro-cid-f2x5a2hj] {
+    grid-column: span 2;
+  }
+
+  li[data-astro-cid-f2x5a2hj]:nth-child(5) {
+    grid-column: 2 / span 2;
+  }
+
+  li[data-astro-cid-f2x5a2hj]:nth-child(5):after {
+    display: block;
+  }
+
+  li[data-astro-cid-f2x5a2hj] img {
+    width: min(94%, 130px);
+  }
+
+  .name[data-astro-cid-f2x5a2hj] {
+    flex-flow: column;
+    justify-content: flex-start;
+    padding-top: 15px;
+  }
+
+  .waits[data-astro-cid-f2x5a2hj] {
+    font-size: .8125rem;
+    padding: 4px 7px 5px;
+    border-width: 3px;
+  }
+
+  .sky[data-astro-cid-f2x5a2hj] svg {
+    left: -24px;
+    top: -16px;
+    width: 48px;
+    height: 33px;
+  }
+
+  .status[data-astro-cid-f2x5a2hj] {
+    min-height: 3.75em;
+  }
+}
+
+@media (width <= 420px) {
+  .name[data-astro-cid-f2x5a2hj] {
+    font-size: .875rem;
+    letter-spacing: -.01em;
+  }
+}
+
+@media (width <= 560px) {
+  .buttons[data-astro-cid-f2x5a2hj] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.career[data-astro-cid-ypepf4gz] {
+  background: var(--paper);
+  color: var(--on-paper);
+  padding-block: clamp(72px, 9vw, 128px);
+}
+
+.jobs[data-astro-cid-ypepf4gz] {
+  margin-top: clamp(40px, 5vw, 72px);
+}
+
+.jobs[data-astro-cid-ypepf4gz] li[data-astro-cid-ypepf4gz] {
+  display: grid;
+  grid-template-columns: clamp(92px, 12vw, 168px) minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: 20px clamp(20px, 4vw, 64px);
+  padding-block: 14px;
+}
+
+.tile[data-astro-cid-ypepf4gz] {
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+}
+
+.jobs[data-astro-cid-ypepf4gz] h3[data-astro-cid-ypepf4gz] {
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
+}
+
+.role[data-astro-cid-ypepf4gz] {
+  margin-top: 6px;
+  color: var(--soft);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry) {
+    .spin[data-astro-cid-ypepf4gz] {
+      animation: linear both turn;
+      animation-timeline: view();
+      animation-range: entry cover 34%;
+    }
+  }
+}
+
+@keyframes turn {
+  from {
+    transform: perspective(600px) rotateY(-180deg) rotate(-14deg);
+  }
+}
+
+@media (width <= 820px) {
+  .jobs[data-astro-cid-ypepf4gz] li[data-astro-cid-ypepf4gz] {
+    grid-template-columns: 92px minmax(0, 1fr);
+    align-items: center;
+    padding-block: 20px;
+  }
+
+  .jobs[data-astro-cid-ypepf4gz] li[data-astro-cid-ypepf4gz] > p[data-astro-cid-ypepf4gz] {
+    grid-column: 1 / -1;
+  }
+}
+.ledger[data-astro-cid-uuxinsbd] {
+  container-type: inline-size;
+  border: 4px solid var(--ink);
+  border-radius: 20px;
+  overflow: clip;
+  background: var(--card);
+  color: var(--on-paper);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+
+.invented[data-astro-cid-uuxinsbd] {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: none;
+  padding: 12px 20px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.invented[data-astro-cid-uuxinsbd] span[data-astro-cid-uuxinsbd]:last-child {
+  margin-left: auto;
+  font-weight: 400;
+}
+
+ul[data-astro-cid-uuxinsbd] {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.columns[data-astro-cid-uuxinsbd] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6.5rem 6.5rem;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+}
+
+.columns[data-astro-cid-uuxinsbd] > [data-astro-cid-uuxinsbd]:not(:first-child) {
+  text-align: right;
+}
+
+.head[data-astro-cid-uuxinsbd] {
+  color: var(--soft);
+  font-size: 1rem;
+}
+
+.rows[data-astro-cid-uuxinsbd] > li[data-astro-cid-uuxinsbd] {
+  border-top: 2px solid color-mix(in srgb, var(--on-paper) 14%, transparent);
+}
+
+summary[data-astro-cid-uuxinsbd] {
+  min-height: 48px;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+summary[data-astro-cid-uuxinsbd]::-webkit-details-marker {
+  display: none;
+}
+
+summary[data-astro-cid-uuxinsbd]:focus-visible {
+  outline-offset: -4px;
+  outline-color: var(--cobalt);
+  box-shadow: none;
+}
+
+@media (hover: hover) {
+  summary[data-astro-cid-uuxinsbd]:hover {
+    background: var(--ochre);
+    color: var(--ink);
+  }
+}
+
+.total[data-astro-cid-uuxinsbd] {
+  font: 400 1.25rem/1 var(--display);
+}
+
+details[data-astro-cid-uuxinsbd][open] summary[data-astro-cid-uuxinsbd] {
+  background: var(--cobalt);
+  color: #fff;
+}
+
+details[data-astro-cid-uuxinsbd][open][data-broken] summary[data-astro-cid-uuxinsbd] {
+  background: var(--orange);
+  color: var(--ink);
+}
+
+.lists[data-astro-cid-uuxinsbd] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 24px;
+  padding: 16px 20px 20px;
+  font-size: 1rem;
+}
+
+.list-title[data-astro-cid-uuxinsbd] {
+  margin: 0 0 4px;
+  color: var(--soft);
+}
+
+.booking[data-astro-cid-uuxinsbd], .gap[data-astro-cid-uuxinsbd] {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  column-gap: 14px;
+  min-height: 36px;
+}
+
+.circled[data-astro-cid-uuxinsbd] {
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: var(--orange);
+  color: var(--ink);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.circled[data-astro-cid-uuxinsbd] svg[data-astro-cid-uuxinsbd] {
+  display: none;
+}
+
+.same[data-astro-cid-uuxinsbd] {
+  grid-column: 1 / -1;
+  margin: 8px 0 0;
+  color: var(--soft);
+}
+
+.win[data-astro-cid-uuxinsbd] {
+  font: 400 1.375rem/1.2 var(--display);
+  color: var(--on-paper);
+}
+
+@container (width < 440px) {
+  .columns[data-astro-cid-uuxinsbd] {
+    grid-template-columns: minmax(0, 1fr) 3.25rem 3.25rem;
+    padding-inline: 14px;
+  }
+
+  .head[data-astro-cid-uuxinsbd] {
+    font-size: .9375rem;
+    line-height: 1.2;
+  }
+
+  .lists[data-astro-cid-uuxinsbd] {
+    gap: 8px 12px;
+    padding-inline: 14px;
+    font-size: .9375rem;
+  }
+
+  .booking[data-astro-cid-uuxinsbd] span[data-astro-cid-uuxinsbd]:first-child {
+    flex-basis: 100%;
+    font-weight: 600;
+  }
+
+  .booking[data-astro-cid-uuxinsbd], .gap[data-astro-cid-uuxinsbd] {
+    min-height: 52px;
+  }
+}
+.wheel[data-astro-cid-n7neyqyv] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.hero[data-astro-cid-ge2uvauf] {
+  --curb: clamp(40px, 5.6svh, 56px);
+  --ground: calc(var(--curb) + 96px);
+  --man: clamp(210px, 41svh, 430px);
+  --tall: 64svh;
+  position: relative;
+  overflow: clip;
+  height: calc(100svh - 72px - var(--bar, 0px));
+  min-height: 640px;
+  max-height: 1100px;
+  background: var(--sky);
+  color: var(--on-sky);
+}
+
+.words[data-astro-cid-ge2uvauf] {
+  position: relative;
+  z-index: 4;
+  padding-top: clamp(24px, 6svh, 72px);
+}
+
+h1[data-astro-cid-ge2uvauf] {
+  max-width: 9.5em;
+  font-size: min(clamp(2.75rem, 1.1rem + 6vw, 6.5rem), 12svh);
+  line-height: .98;
+}
+
+:is([lang="es"], [lang="nl"]) h1[data-astro-cid-ge2uvauf] {
+  max-width: 13em;
+  font-size: clamp(2.5rem, .9rem + 4.1vw, 5rem);
+}
+
+.notice ~ main .hero[data-astro-cid-ge2uvauf] {
+  --bar: 46px;
+}
+
+.lead[data-astro-cid-ge2uvauf] {
+  max-width: 29em;
+  margin-top: 20px;
+  font-size: clamp(1.0625rem, 1rem + .35vw, 1.3125rem);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.actions[data-astro-cid-ge2uvauf] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.sun[data-astro-cid-ge2uvauf] {
+  position: absolute;
+  right: 7vw;
+  bottom: calc(var(--ground) + 12svh);
+  width: 48svh;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--sun);
+  transition: background-color .5s, transform .9s var(--out);
+}
+
+[data-night] .sun[data-astro-cid-ge2uvauf] {
+  transform: translate(3vw, -20svh) scale(.4);
+}
+
+.city[data-astro-cid-ge2uvauf] {
+  position: absolute;
+  inset: auto 0 var(--ground);
+  height: var(--tall);
+  background: var(--city) right -2vw bottom / auto 100% repeat-x;
+  filter: brightness(var(--dim));
+  transition: filter .5s;
+}
+
+.ground[data-astro-cid-ge2uvauf] {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--ground);
+  background: var(--ink);
+  overflow: clip;
+}
+
+.curb[data-astro-cid-ge2uvauf], .road[data-astro-cid-ge2uvauf] {
+  position: relative;
+  overflow: clip;
+}
+
+.curb[data-astro-cid-ge2uvauf] {
+  --size: var(--curb);
+  height: var(--size);
+  border-block: 3px solid var(--ink);
+  filter: brightness(var(--dim));
+}
+
+.curb[data-astro-cid-ge2uvauf] i[data-astro-cid-ge2uvauf] {
+  display: block;
+  width: calc(100% + var(--size) * 4);
+  height: 100%;
+  background: var(--tiles) 0 calc(var(--size) * -1) / calc(var(--size) * 4) auto;
+  --loop: calc(var(--size) * -4);
+}
+
+.road[data-astro-cid-ge2uvauf] {
+  height: 100%;
+  background: #2a2456;
+}
+
+.mover[data-astro-cid-ge2uvauf] {
+  position: absolute;
+  left: 43%;
+  bottom: calc(var(--ground) - 14px);
+  z-index: 3;
+  width: calc(var(--man) * 1.62);
+  height: var(--man);
+}
+
+.man[data-astro-cid-ge2uvauf] {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--man) * .719);
+  transform-origin: 40% 100%;
+}
+
+.man[data-astro-cid-ge2uvauf] img {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: auto;
+  height: 100%;
+  max-width: none;
+}
+
+.man[data-astro-cid-ge2uvauf] .two {
+  opacity: 0;
+}
+
+.mover[data-astro-cid-ge2uvauf] > .trolley {
+  position: absolute;
+  left: calc(var(--man) * .655);
+  bottom: 0;
+  width: calc(var(--man) * .96);
+  overflow: visible;
+}
+
+.load[data-astro-cid-ge2uvauf] {
+  position: absolute;
+  left: calc(var(--man) * .7);
+  bottom: calc(var(--man) * .149);
+  width: calc(var(--man) * .9);
+  height: var(--man);
+  transform-origin: 50% 100%;
+}
+
+.load[data-astro-cid-ge2uvauf] img {
+  position: absolute;
+  left: calc(var(--man) * var(--x));
+  bottom: calc(var(--man) * var(--y));
+  width: calc(var(--man) * var(--h) * var(--ratio));
+  height: calc(var(--man) * var(--h));
+  max-width: none;
+  transform: translate(-50%);
+  transform-origin: 50% 100%;
+}
+
+.load[data-astro-cid-ge2uvauf] [data-state="waiting"] {
+  visibility: hidden;
+  transform: translate(-50%, -60svh);
+}
+
+.load[data-astro-cid-ge2uvauf] [data-state="gone"] {
+  visibility: hidden;
+  transform: translate(120vw, -30svh) rotate(200deg);
+}
+
+.load[data-astro-cid-ge2uvauf] [data-state="fell"] {
+  visibility: hidden;
+  transform: translate(60vw, 90svh) rotate(420deg);
+}
+
+.play[data-astro-cid-ge2uvauf] {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 5;
+  height: calc(var(--ground) - var(--curb));
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.talk[data-astro-cid-ge2uvauf] {
+  margin-right: auto;
+  color: #fff;
+}
+
+.ask[data-astro-cid-ge2uvauf] {
+  font: 400 clamp(1.125rem, 1rem + .6vw, 1.5rem) / 1.2 var(--display);
+}
+
+.said[data-astro-cid-ge2uvauf] {
+  min-height: 1.5em;
+  margin-top: 4px;
+  color: #d9d6f0;
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.choices[data-astro-cid-ge2uvauf] {
+  display: flex;
+  gap: 10px;
+}
+
+.round[data-astro-cid-ge2uvauf] {
+  width: 52px;
+  padding: 0;
+}
+
+.round[data-astro-cid-ge2uvauf] .is-paused[data-astro-cid-ge2uvauf], .round[data-astro-cid-ge2uvauf][aria-pressed="true"] .is-playing[data-astro-cid-ge2uvauf] {
+  display: none;
+}
+
+.round[data-astro-cid-ge2uvauf][aria-pressed="true"] .is-paused[data-astro-cid-ge2uvauf] {
+  display: inline;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .moving[data-astro-cid-ge2uvauf] {
+    animation: roll var(--time) linear infinite;
+    animation-play-state: paused;
+  }
+
+  .curb[data-astro-cid-ge2uvauf] .moving[data-astro-cid-ge2uvauf] {
+    --time: 2.6s;
+  }
+
+  .mover[data-astro-cid-ge2uvauf] .wheel {
+    animation: 1.1s linear infinite spin;
+    animation-play-state: paused;
+  }
+
+  .man[data-astro-cid-ge2uvauf] {
+    animation: .84s linear infinite step;
+    animation-play-state: paused;
+  }
+
+  .man[data-astro-cid-ge2uvauf] img {
+    animation: .84s step-end infinite frame;
+    animation-play-state: paused;
+  }
+
+  .man[data-astro-cid-ge2uvauf] .two {
+    animation-name: other;
+  }
+
+  .load[data-astro-cid-ge2uvauf] {
+    animation: 1.68s ease-in-out infinite alternate sway;
+    animation-play-state: paused;
+  }
+
+  .load[data-astro-cid-ge2uvauf] [data-state="asked"] {
+    transition: transform .42s var(--out);
+  }
+
+  .load[data-astro-cid-ge2uvauf] [data-state="gone"], .load[data-astro-cid-ge2uvauf] [data-state="fell"] {
+    transition: transform .7s cubic-bezier(.5, 0, .8, .5), visibility 0s .7s;
+  }
+
+  .hero[data-astro-cid-ge2uvauf].go .moving[data-astro-cid-ge2uvauf], .hero[data-astro-cid-ge2uvauf].go .man[data-astro-cid-ge2uvauf], .hero[data-astro-cid-ge2uvauf].go .load[data-astro-cid-ge2uvauf], .hero[data-astro-cid-ge2uvauf].go .man[data-astro-cid-ge2uvauf] img, .hero[data-astro-cid-ge2uvauf].go .wheel {
+    animation-play-state: running;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .city[data-astro-cid-ge2uvauf] {
+      animation: linear both slide;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+    }
+
+    .sun[data-astro-cid-ge2uvauf] {
+      animation: linear both set;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+    }
+  }
+}
+
+@keyframes roll {
+  to {
+    transform: translateX(var(--loop));
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes step {
+  0%, 50%, 100% {
+    transform: translateY(0);
+  }
+
+  25%, 75% {
+    transform: translateY(-2.2%) rotate(.8deg);
+  }
+}
+
+@keyframes frame {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes other {
+  0% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(calc(var(--sway, .8deg) * -1));
+  }
+
+  to {
+    transform: rotate(var(--sway, .8deg));
+  }
+}
+
+@keyframes slide {
+  to {
+    translate: 0 6svh;
+  }
+}
+
+@keyframes set {
+  to {
+    translate: 0 34svh;
+  }
+}
+
+@media (width >= 821px) and (width <= 1400px) {
+  .lead[data-astro-cid-ge2uvauf] {
+    max-width: min(29em, 37vw);
+  }
+
+  .actions[data-astro-cid-ge2uvauf] {
+    max-width: 37vw;
+  }
+}
+
+@media (width <= 1180px) {
+  .hero[data-astro-cid-ge2uvauf] {
+    --tall: 47svh;
+  }
+
+  .city[data-astro-cid-ge2uvauf] {
+    background-position-x: right -9vw;
+  }
+
+  .sun[data-astro-cid-ge2uvauf] {
+    width: 38svh;
+    bottom: calc(var(--ground) + 8svh);
+  }
+}
+
+@media (width <= 820px) {
+  .hero[data-astro-cid-ge2uvauf] {
+    --tall: 40svh;
+    --man: min(clamp(170px, 25svh, 260px), 57vw);
+    height: auto;
+    min-height: min(calc(100svh - 64px - var(--bar, 0px)), 900px);
+    max-height: none;
+    padding-bottom: calc(var(--ground) + var(--tall) * .66);
+  }
+
+  h1[data-astro-cid-ge2uvauf] {
+    font-size: min(11.2vw, 4.5rem);
+  }
+
+  :is([lang="es"], [lang="nl"]) h1[data-astro-cid-ge2uvauf] {
+    font-size: min(8.1vw, 4rem);
+  }
+
+  .notice ~ main .hero[data-astro-cid-ge2uvauf] {
+    --bar: 68px;
+  }
+
+  .city[data-astro-cid-ge2uvauf] {
+    background-image: var(--city-small);
+    background-position-x: right -38vw;
+  }
+
+  .mover[data-astro-cid-ge2uvauf] {
+    left: 2%;
+  }
+
+  .sun[data-astro-cid-ge2uvauf] {
+    width: 34svh;
+    right: -6vw;
+    bottom: calc(var(--ground) + 7svh);
+  }
+
+  .lead[data-astro-cid-ge2uvauf] {
+    margin-top: 14px;
+    line-height: 1.42;
+  }
+
+  .words[data-astro-cid-ge2uvauf] {
+    padding-top: clamp(20px, 3svh, 48px);
+  }
+
+  .actions[data-astro-cid-ge2uvauf] {
+    margin-top: 16px;
+    gap: 8px;
+  }
+
+  .actions[data-astro-cid-ge2uvauf] .button[data-astro-cid-ge2uvauf] {
+    min-height: 48px;
+    padding-inline: 16px;
+    font-size: 1rem;
+  }
+
+  .hero[data-astro-cid-ge2uvauf] {
+    --ground: calc(var(--curb) + 134px);
+  }
+
+  .play[data-astro-cid-ge2uvauf] {
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .talk[data-astro-cid-ge2uvauf] {
+    flex: 1 0 100%;
+    min-height: 54px;
+  }
+
+  .play[data-astro-cid-ge2uvauf] .button[data-astro-cid-ge2uvauf] {
+    min-height: 48px;
+  }
+
+  .round[data-astro-cid-ge2uvauf] {
+    margin-left: auto;
+  }
+}
+
+@media (width <= 360px) {
+  .lead[data-astro-cid-ge2uvauf] {
+    font-size: 1rem;
+  }
+}
+.me[data-astro-cid-x3iwlpm2] {
+  overflow: clip;
+  background: var(--sky);
+  color: var(--on-sky);
+  padding-block: clamp(72px, 9vw, 128px);
+}
+
+.wrap[data-astro-cid-x3iwlpm2] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 32px clamp(28px, 4.5vw, 80px);
+}
+
+.words[data-astro-cid-x3iwlpm2] p[data-astro-cid-x3iwlpm2] {
+  margin-top: 18px;
+  font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem);
+}
+
+.lamp[data-astro-cid-x3iwlpm2] {
+  align-self: end;
+  width: clamp(150px, 18vw, 260px);
+  margin-bottom: calc(-1 * clamp(72px, 9vw, 128px));
+}
+
+[data-night] .lamp[data-astro-cid-x3iwlpm2] {
+  filter: brightness(.45);
+}
+
+figure[data-astro-cid-x3iwlpm2] {
+  position: relative;
+}
+
+figure[data-astro-cid-x3iwlpm2] img {
+  width: clamp(200px, 24vw, 340px);
+  border-radius: 50%;
+  border: 5px solid var(--ink);
+  outline: 10px solid #fff;
+  outline-offset: -1px;
+}
+
+figcaption[data-astro-cid-x3iwlpm2] {
+  position: absolute;
+  right: -14px;
+  bottom: 4px;
+  rotate: -8deg;
+  padding: 8px 16px;
+  border: 4px solid var(--ink);
+  border-radius: 12px;
+  background: var(--orange);
+  color: var(--ink);
+  font: 400 1.125rem/1.1 var(--display);
+}
+
+.wallswitch[data-astro-cid-x3iwlpm2] {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.wallswitch[data-astro-cid-x3iwlpm2] button[data-astro-cid-x3iwlpm2] {
+  flex: none;
+  width: 84px;
+  height: 116px;
+  padding: 12px;
+  border: 4px solid var(--ink);
+  border-radius: 18px;
+  background: #fff;
+}
+
+.wallswitch[data-astro-cid-x3iwlpm2] i[data-astro-cid-x3iwlpm2] {
+  display: block;
+  height: 100%;
+  border: 4px solid var(--ink);
+  border-radius: 9px;
+  background: linear-gradient(var(--ochre) 50%, #dfe4f5 50%);
+  transition: background .1s;
+}
+
+.wallswitch[data-astro-cid-x3iwlpm2] button[data-astro-cid-x3iwlpm2][aria-checked="false"] i[data-astro-cid-x3iwlpm2] {
+  background: linear-gradient(#dfe4f5 50%, #8f8ab5 50%);
+}
+
+.wallswitch[data-astro-cid-x3iwlpm2] p[data-astro-cid-x3iwlpm2] {
+  margin: 0;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wallswitch[data-astro-cid-x3iwlpm2] .fail {
+    animation: .32s linear shake;
+  }
+}
+
+@keyframes shake {
+  25% {
+    transform: translateX(-5px);
+  }
+
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+@media (width <= 1000px) {
+  .wrap[data-astro-cid-x3iwlpm2] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  figure[data-astro-cid-x3iwlpm2] {
+    justify-self: start;
+  }
+
+  .lamp[data-astro-cid-x3iwlpm2] {
+    justify-self: center;
+  }
+}
+.posters[data-astro-cid-vxsezwn3] {
+  background: var(--ink);
+  color: #fff;
+  padding-block: clamp(72px, 9vw, 128px);
+  overflow: clip;
+}
+
+.intro[data-astro-cid-vxsezwn3] p[data-astro-cid-vxsezwn3] {
+  margin-top: 20px;
+  color: #d9d6f0;
+}
+
+.wall[data-astro-cid-vxsezwn3] {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(56px, 6vw, 88px) clamp(24px, 3vw, 48px);
+  width: min(100%, 1360px);
+  margin: clamp(48px, 5vw, 80px) auto 0;
+  padding-inline: var(--gutter);
+}
+
+.poster[data-astro-cid-vxsezwn3] {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1.6;
+  margin: 0 0 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  rotate: -1.2deg;
+  transform-style: preserve-3d;
+  transition: transform .62s var(--out);
+}
+
+li[data-astro-cid-vxsezwn3]:nth-child(2n) .poster[data-astro-cid-vxsezwn3] {
+  rotate: 1.4deg;
+}
+
+.poster[data-astro-cid-vxsezwn3]:disabled {
+  color: inherit;
+  cursor: default;
+}
+
+.side[data-astro-cid-vxsezwn3] {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  border: 8px solid #fff;
+  border-radius: 4px;
+  backface-visibility: hidden;
+  background: var(--back);
+}
+
+.front[data-astro-cid-vxsezwn3] img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.back[data-astro-cid-vxsezwn3] {
+  display: grid;
+  place-items: center;
+  transform: rotateY(180deg);
+}
+
+.back[data-astro-cid-vxsezwn3] img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.tape[data-astro-cid-vxsezwn3] {
+  position: absolute;
+  left: 50%;
+  top: -16px;
+  width: 86px;
+  height: 32px;
+  translate: -50%;
+  rotate: -4deg;
+  background: #ffbf2be6;
+  clip-path: polygon(0 0, 4% 25%, 0 50%, 4% 75%, 0 100%, 100% 100%, 96% 75%, 100% 50%, 96% 25%, 100% 0);
+}
+
+li[data-astro-cid-vxsezwn3]:nth-child(2n) .tape[data-astro-cid-vxsezwn3] {
+  rotate: 5deg;
+  background: #ff6a1fe6;
+}
+
+.poster[data-astro-cid-vxsezwn3][aria-pressed="true"] {
+  transform: rotateY(180deg);
+}
+
+h3[data-astro-cid-vxsezwn3] {
+  min-height: 2.3em;
+}
+
+li[data-astro-cid-vxsezwn3] p[data-astro-cid-vxsezwn3] {
+  margin-top: 12px;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: #d9d6f0;
+}
+
+.status[data-astro-cid-vxsezwn3] a[data-astro-cid-vxsezwn3] {
+  display: inline-block;
+  padding-block: 6px;
+  color: var(--ochre);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.status[data-astro-cid-vxsezwn3] span[data-astro-cid-vxsezwn3] {
+  color: #a9d3ff;
+  font-weight: 600;
+}
+
+.code[data-astro-cid-vxsezwn3] {
+  margin-top: clamp(56px, 6vw, 96px);
+}
+
+.code[data-astro-cid-vxsezwn3] h3[data-astro-cid-vxsezwn3] {
+  min-height: 0;
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
+}
+
+.code[data-astro-cid-vxsezwn3] ul[data-astro-cid-vxsezwn3] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px clamp(24px, 4vw, 64px);
+  margin-top: 24px;
+}
+
+.code[data-astro-cid-vxsezwn3] a[data-astro-cid-vxsezwn3] {
+  display: inline-block;
+  padding-block: 6px;
+  color: var(--ochre);
+  font: 400 1.25rem/1.2 var(--display);
+}
+
+.code[data-astro-cid-vxsezwn3] li[data-astro-cid-vxsezwn3] p[data-astro-cid-vxsezwn3] {
+  margin-top: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) {
+    .poster[data-astro-cid-vxsezwn3]:not(:disabled):hover:not([aria-pressed="true"]) {
+      transform: perspective(900px) rotateY(24deg);
+    }
+  }
+
+  @supports (animation-timeline: view()) and (animation-range: entry) {
+    .wall[data-astro-cid-vxsezwn3] li[data-astro-cid-vxsezwn3] {
+      animation: linear both hang;
+      animation-timeline: view();
+      animation-range: entry entry 45%;
+    }
+
+    .wall[data-astro-cid-vxsezwn3] li[data-astro-cid-vxsezwn3]:nth-child(2n) {
+      --from: 150px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poster[data-astro-cid-vxsezwn3] {
+    transition: none;
+  }
+}
+
+@keyframes hang {
+  from {
+    transform: translateY(var(--from, 70px));
+  }
+}
+
+@media (width <= 1100px) {
+  .wall[data-astro-cid-vxsezwn3] {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(66vw, 280px);
+    gap: 28px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    padding-block: 24px 16px;
+    margin-top: 16px;
+    scrollbar-color: var(--ochre) transparent;
+  }
+
+  .wall[data-astro-cid-vxsezwn3] li[data-astro-cid-vxsezwn3] {
+    scroll-snap-align: start;
+    animation: none;
+  }
+
+  .code[data-astro-cid-vxsezwn3] ul[data-astro-cid-vxsezwn3] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  h3[data-astro-cid-vxsezwn3] {
+    min-height: 0;
+  }
+}
+.skills[data-astro-cid-2zwc476k] {
+  background: var(--paper);
+}
+
+dl[data-astro-cid-2zwc476k] {
+  margin-top: clamp(32px, 4vw, 64px);
+  border-top: 4px solid;
+}
+
+dl[data-astro-cid-2zwc476k] div[data-astro-cid-2zwc476k] {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: baseline;
+  gap: 4px clamp(24px, 5vw, 80px);
+  padding-block: 18px 20px;
+  border-bottom: 2px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+
+dt[data-astro-cid-2zwc476k] {
+  font: 400 clamp(1.25rem, 1rem + 1vw, 1.875rem) / 1.15 var(--display);
+}
+
+dd[data-astro-cid-2zwc476k] {
+  font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem);
+  line-height: 1.5;
+}
+
+@media (width <= 820px) {
+  dl[data-astro-cid-2zwc476k] div[data-astro-cid-2zwc476k] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.task[data-astro-cid-zosxxm24] {
+  background: var(--sky);
+  color: var(--on-sky);
+  overflow: clip;
+}
+
+.wrap[data-astro-cid-zosxxm24] {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 56px clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+
+.words[data-astro-cid-zosxxm24] > p[data-astro-cid-zosxxm24] {
+  margin-top: 20px;
+  font-size: clamp(1.125rem, 1rem + .4vw, 1.25rem);
+}
+
+.try[data-astro-cid-zosxxm24] {
+  display: block;
+  margin-top: 14px;
+  font-weight: 700;
+}
+
+.sheet[data-astro-cid-zosxxm24] {
+  position: relative;
+  padding: clamp(28px, 4vw, 56px) clamp(18px, 3.4vw, 52px) clamp(28px, 3vw, 44px);
+  border: 4px solid var(--ink);
+  border-radius: 14px;
+  background: linear-gradient(#dbe4fb 2px, #0000 2px) 0 -2px / 28px 28px, linear-gradient(90deg, #dbe4fb 2px, #0000 2px) -2px 0 / 28px 28px, #fff;
+  color: var(--ink);
+  rotate: .7deg;
+}
+
+li[data-astro-cid-zosxxm24] {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 18px;
+}
+
+li[data-astro-cid-zosxxm24] + li[data-astro-cid-zosxxm24] {
+  margin-top: 22px;
+}
+
+.box[data-astro-cid-zosxxm24] {
+  display: block;
+  width: 40px;
+  height: 40px;
+  padding: 2px;
+  border: 4px solid var(--ink);
+  border-radius: 9px;
+  background: #fff;
+}
+
+.box[data-astro-cid-zosxxm24] svg[data-astro-cid-zosxxm24] {
+  overflow: visible;
+}
+
+.box[data-astro-cid-zosxxm24] path[data-astro-cid-zosxxm24] {
+  fill: none;
+  stroke: var(--cobalt);
+  stroke-width: 5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1px;
+  visibility: hidden;
+}
+
+h3[data-astro-cid-zosxxm24] {
+  font-size: clamp(1.3125rem, 1.1rem + .9vw, 1.75rem);
+  padding-top: 5px;
+}
+
+.line[data-astro-cid-zosxxm24] {
+  background: linear-gradient(var(--cobalt), var(--cobalt)) 0 55% / 0 6px no-repeat;
+}
+
+h3[data-astro-cid-zosxxm24] button[data-astro-cid-zosxxm24] {
+  position: absolute;
+  inset: -6px -8px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+}
+
+li[data-astro-cid-zosxxm24] p[data-astro-cid-zosxxm24] {
+  margin-top: 4px;
+  max-width: 46ch;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+li[data-astro-cid-zosxxm24].off path[data-astro-cid-zosxxm24] {
+  stroke-dashoffset: 0;
+  visibility: visible;
+}
+
+li[data-astro-cid-zosxxm24].off .line[data-astro-cid-zosxxm24] {
+  background-size: 100% 6px;
+}
+
+.answer[data-astro-cid-zosxxm24] {
+  min-height: 3.2em;
+  margin-top: 26px;
+  font-weight: 700;
+  color: #1a3bbf;
+}
+
+.answer[data-astro-cid-zosxxm24]:empty {
+  min-height: 0;
+  margin: 0;
+}
+
+.stamp[data-astro-cid-zosxxm24] {
+  position: absolute;
+  right: clamp(10px, 4vw, 56px);
+  bottom: clamp(20px, 3vw, 40px);
+  padding: 8px 26px 12px;
+  border: 9px solid #c93a00;
+  border-radius: 14px;
+  color: #c93a00;
+  background: #ffffffd9;
+  font: 400 clamp(2.5rem, 6vw, 4.5rem) / 1 var(--display);
+  rotate: -11deg;
+  visibility: hidden;
+}
+
+.sheet[data-astro-cid-zosxxm24].finished .stamp[data-astro-cid-zosxxm24] {
+  visibility: visible;
+}
+
+@media (hover: hover) {
+  li[data-astro-cid-zosxxm24]:has(button:hover) .box[data-astro-cid-zosxxm24] {
+    background: var(--ochre);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .box[data-astro-cid-zosxxm24] path[data-astro-cid-zosxxm24] {
+    transition: stroke-dashoffset .26s var(--out);
+  }
+
+  .line[data-astro-cid-zosxxm24] {
+    transition: background-size .42s var(--out) .12s;
+  }
+
+  li[data-astro-cid-zosxxm24].no {
+    animation: .34s linear no;
+  }
+
+  .sheet[data-astro-cid-zosxxm24].finished .stamp[data-astro-cid-zosxxm24] {
+    animation: .42s cubic-bezier(.3, 0, .6, 1) slam;
+  }
+}
+
+@keyframes no {
+  20%, 60% {
+    transform: translateX(-9px);
+  }
+
+  40%, 80% {
+    transform: translateX(9px);
+  }
+}
+
+@keyframes slam {
+  from {
+    transform: scale(3.4) rotate(18deg);
+    opacity: 0;
+  }
+
+  60% {
+    transform: scale(.92);
+    opacity: 1;
+  }
+}
+
+@media (width <= 900px) {
+  .wrap[data-astro-cid-zosxxm24] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .words[data-astro-cid-zosxxm24] {
+    display: contents;
+  }
+
+  .words[data-astro-cid-zosxxm24] > p[data-astro-cid-zosxxm24] {
+    margin-top: -36px;
+  }
+
+  .sheet[data-astro-cid-zosxxm24] {
+    margin-inline: -8px;
+  }
+}
+.topics[data-astro-cid-htbm2ibg] {
+  position: relative;
+  color: var(--ink);
+  overflow: clip;
+}
+
+ul[data-astro-cid-htbm2ibg] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+li[data-astro-cid-htbm2ibg] {
+  display: grid;
+  align-content: start;
+  padding: clamp(56px, 8vw, 128px) clamp(28px, 6vw, 104px);
+  background: var(--orange);
+}
+
+li[data-astro-cid-htbm2ibg]:nth-child(2) {
+  background: var(--ochre);
+}
+
+li[data-astro-cid-htbm2ibg]:nth-child(3) {
+  background: #fff;
+}
+
+li[data-astro-cid-htbm2ibg]:nth-child(4) {
+  background: var(--green);
+  color: #fff;
+}
+
+li[data-astro-cid-htbm2ibg]:nth-child(-n+2) {
+  padding-bottom: clamp(104px, 11vw, 176px);
+}
+
+li[data-astro-cid-htbm2ibg]:nth-child(n+3) {
+  padding-top: clamp(104px, 11vw, 176px);
+}
+
+h2[data-astro-cid-htbm2ibg] {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  translate: -50% -50%;
+  width: max-content;
+  max-width: 92vw;
+  rotate: -2deg;
+  padding: .32em .62em .4em;
+  border-radius: .3em;
+  background: var(--ink);
+  color: #fff;
+  font-size: clamp(1.75rem, 1rem + 2.6vw, 3.5rem);
+  text-align: center;
+}
+
+h3[data-astro-cid-htbm2ibg] {
+  font-size: clamp(1.625rem, 1.1rem + 1.8vw, 2.75rem);
+  line-height: 1.06;
+}
+
+p[data-astro-cid-htbm2ibg] {
+  max-width: 33em;
+  margin-top: 18px;
+  font-weight: 500;
+}
+
+@media (width <= 820px) {
+  ul[data-astro-cid-htbm2ibg] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  h2[data-astro-cid-htbm2ibg] {
+    position: relative;
+    left: auto;
+    top: auto;
+    translate: none;
+    rotate: none;
+    width: auto;
+    max-width: none;
+    padding: 40px var(--gutter);
+    border-radius: 0;
+    font-size: 2.125rem;
+    text-align: left;
+  }
+
+  li[data-astro-cid-htbm2ibg], li[data-astro-cid-htbm2ibg]:nth-child(n) {
+    padding: 44px var(--gutter) 48px;
+  }
+}
+.wall[data-astro-cid-wrp6m7e6] {
+  position: relative;
+  background: var(--wall);
+  color: #fff;
+  padding-block: clamp(64px, 9vw, 128px) clamp(56px, 7vw, 96px);
+}
+
+.top[data-astro-cid-wrp6m7e6] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 24px clamp(24px, 6vw, 96px);
+}
+
+h2[data-astro-cid-wrp6m7e6] {
+  max-width: 13em;
+}
+
+.top[data-astro-cid-wrp6m7e6] p[data-astro-cid-wrp6m7e6] {
+  margin-top: 24px;
+  margin-bottom: clamp(32px, 4vw, 56px);
+  font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem);
+}
+
+.top[data-astro-cid-wrp6m7e6] img {
+  position: relative;
+  z-index: 2;
+  width: clamp(120px, 21vw, 300px);
+  margin-bottom: -14px;
+}
+
+.frame[data-astro-cid-wrp6m7e6] {
+  border-block: 6px solid var(--ink);
+  background: #cfd3e6;
+}
+
+canvas[data-astro-cid-wrp6m7e6] {
+  display: block;
+  width: 100%;
+  aspect-ratio: 72 / 24;
+  touch-action: pan-y;
+  cursor: none;
+}
+
+html:not(.js) .frame[data-astro-cid-wrp6m7e6] {
+  display: none;
+}
+
+@media (width <= 1099px) {
+  canvas[data-astro-cid-wrp6m7e6] {
+    aspect-ratio: 54 / 32;
+  }
+}
+
+@media (width <= 699px) {
+  canvas[data-astro-cid-wrp6m7e6] {
+    aspect-ratio: 32 / 54;
+  }
+}
+
+.bottom[data-astro-cid-wrp6m7e6] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px 32px;
+  margin-top: 28px;
+}
+
+.count[data-astro-cid-wrp6m7e6] {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-weight: 600;
+}
+
+.count[data-astro-cid-wrp6m7e6] b[data-astro-cid-wrp6m7e6] {
+  min-width: 1.5em;
+  font: 400 clamp(3rem, 5vw, 4.5rem) / 1 var(--display);
+  color: var(--ochre);
+}
+
+.hint[data-astro-cid-wrp6m7e6] {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+@media (width <= 820px) {
+  .top[data-astro-cid-wrp6m7e6] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .top[data-astro-cid-wrp6m7e6] p[data-astro-cid-wrp6m7e6] {
+    margin-bottom: 0;
+  }
+
+  .top[data-astro-cid-wrp6m7e6] img {
+    justify-self: end;
+    margin-top: -8px;
+  }
+
+  .bottom[data-astro-cid-wrp6m7e6] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bottom[data-astro-cid-wrp6m7e6] .button[data-astro-cid-wrp6m7e6] {
+    justify-self: start;
+  }
+}
+.booking[data-astro-cid-bia74qtx] {
+  background: var(--paper);
+}
+
+.booking[data-astro-cid-bia74qtx] .wrap[data-astro-cid-bia74qtx] {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: start;
+  gap: 40px clamp(32px, 6vw, 96px);
+}
+
+.words[data-astro-cid-bia74qtx] {
+  position: sticky;
+  top: 112px;
+}
+
+.words[data-astro-cid-bia74qtx] p[data-astro-cid-bia74qtx] {
+  margin-top: 20px;
+}
+
+.after[data-astro-cid-bia74qtx] {
+  color: var(--soft);
+  font-size: 1rem;
+}
+
+@media (width <= 900px) {
+  .booking[data-astro-cid-bia74qtx] .wrap[data-astro-cid-bia74qtx] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .words[data-astro-cid-bia74qtx] {
+    position: static;
+  }
+}
+</style></head> <body> <a class="skip" href="#main">Naar de inhoud</a> <header class="site-header"> <div class="wrap"> <a class="home" href="/Portfolio/nl/">Jesús de Dios</a> <nav aria-label="Hoofdmenu"> <ul> <li> <a href="/Portfolio/nl/#work">Volts</a> </li><li> <a href="/Portfolio/nl/#jobs">Ervaring</a> </li><li> <a href="/Portfolio/nl/#projects">Projecten</a> </li><li> <a href="/Portfolio/nl/#how">Hoe ik werk</a> </li><li> <a href="/Portfolio/nl/#me">Over mij</a> </li> </ul> </nav> <ul class="langs" aria-label="Taal"> <li> <a href="/Portfolio/" hreflang="en" lang="en" data-lang="en" aria-label="EN, English"> EN </a> </li><li> <a href="/Portfolio/es/" hreflang="es" lang="es" data-lang="es" aria-label="ES, Español"> ES </a> </li><li> <a href="/Portfolio/nl/" hreflang="nl" lang="nl" data-lang="nl" aria-current="true" aria-label="NL, Nederlands"> NL </a> </li> </ul> <button class="lights" type="button" aria-label="Licht uit" aria-pressed="false" data-lights hidden> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path class="glass" d="M8 16c0-2-2-3-2-6a6 6 0 0 1 12 0c0 3-2 4-2 6z"></path> <path d="M9 19h6M10.5 22h3"></path> <path class="ray" d="M12 1v.5M3 4l.5.5M21 4l-.5.5M1.500 11H2M22 11h.5"></path> </svg> </button> <a class="button primary" href="mailto:jesusdediossanchez@gmail.com">Mail me</a> </div> </header> <p class="notice"><span class="wrap">Ik spreek nog geen Nederlands. Deze pagina is vertaald, dus schrijf me gerust in het Engels.</span></p> <main id="main" tabindex="-1">  <link rel="preload" as="image" href="/Portfolio/_astro/sevilla.471-NRLs_Zssb9Y.webp" media="(max-width: 820px)" fetchpriority="high"> <link rel="preload" as="image" href="/Portfolio/_astro/sevilla.471-NRLs_Z2b9nii.webp" media="(min-width: 821px)" fetchpriority="high"> <section class="hero" aria-labelledby="hero-title" data-words="{&quot;hero&quot;:{&quot;title&quot;:&quot;Ik zorg dat dingen aankomen.&quot;,&quot;lead&quot;:&quot;Ik ben Jesús de Dios, software engineer uit Sevilla. Ik ontwerp en bouw backendsystemen met Python en AWS, en ik controleer dat er onderweg geen boeking, bestelling of bericht verloren gaat.&quot;,&quot;cv&quot;:&quot;Mijn cv (pdf, Engels)&quot;,&quot;group&quot;:&quot;Hebben we dit nodig?&quot;,&quot;yes&quot;:&quot;Inpakken&quot;,&quot;no&quot;:&quot;Laten staan&quot;,&quot;again&quot;:&quot;Opnieuw inpakken&quot;,&quot;pause&quot;:&quot;Animatie pauzeren&quot;,&quot;play&quot;:&quot;Animatie afspelen&quot;,&quot;ask&quot;:&quot;{thing}. Hebben we dit nodig?&quot;,&quot;end&quot;:&quot;{n} onderdelen ingepakt. Nu moeten ze alleen nog aankomen.&quot;,&quot;left&quot;:&quot;Niet mee: {n}. Een systeem is ook wat je weglaat.&quot;,&quot;all&quot;:&quot;Alles gaat mee. Dat systeem wordt lastig te onderhouden.&quot;,&quot;fell&quot;:&quot;{thing}: dat was er één te veel. Gevallen.&quot;},&quot;things&quot;:{&quot;database&quot;:[&quot;PostgreSQL&quot;,&quot;Eén schema per service, zodat elke service zijn eigen data beheert.&quot;,&quot;Nee. Deze gaat altijd mee.&quot;],&quot;queue&quot;:[&quot;Een wachtrij per service&quot;,&quot;Als een service uitvalt, blijven zijn berichten wachten.&quot;,&quot;Dan valt er één service uit en gaan de andere mee.&quot;],&quot;tests&quot;:[&quot;Meer dan 8.000 tests&quot;,&quot;Ik schrijf eerst de test die faalt.&quot;,&quot;Nee. Deze gaan met mij mee.&quot;],&quot;alarm&quot;:[&quot;Een alarm voor verloren berichten&quot;,&quot;Na vijf mislukte pogingen moet iemand het weten.&quot;,&quot;Dan gaat het in stilte mis. Dat is ons een keer gebeurd.&quot;],&quot;terraform&quot;:[&quot;De infrastructuur in Terraform&quot;,&quot;Elke wijziging in AWS kun je eerst lezen en reviewen.&quot;,&quot;Vraag het dan aan degene die heeft geklikt, als die het nog weet.&quot;],&quot;cache&quot;:[&quot;Een cache voor de rechten&quot;,&quot;Die heb ik een keer ingepakt. Hij verliep. Het verhaal staat verderop.&quot;,&quot;Goed. Ik moest de mijne weghalen. Het verhaal staat verderop.&quot;],&quot;orchestrator&quot;:[&quot;Een grotere container-orchestrator&quot;,&quot;Voor zeven services en een klein team is het schip groter dan de reis.&quot;,&quot;Goed. Docker Swarm was genoeg.&quot;],&quot;broadcast&quot;:[&quot;Elk event naar iedereen sturen&quot;,&quot;Dan staat elke wachtrij vol dingen waar niemand om heeft gevraagd.&quot;,&quot;Goed. Ik heb de algemene regels vervangen door precieze regels.&quot;],&quot;protection&quot;:[&quot;Verwijderbeveiliging voor de database&quot;,&quot;Niemand bedankt je ervoor, tot die ene dag.&quot;,&quot;Eén verkeerd commando en je wilt hem terug.&quot;],&quot;timeout&quot;:[&quot;Een langere time-out&quot;,&quot;Het probleem schuift op. Het is er nog steeds.&quot;,&quot;Goed. Ik heb het gemeten, zo gelaten en opgeschreven waarom.&quot;],&quot;replica&quot;:[&quot;Een kopie van de rechten in elke service&quot;,&quot;Events houden die bij, en een oud event wint nooit.&quot;,&quot;Dan moet elk verzoek eerst iets aan een ander vragen.&quot;],&quot;agent&quot;:[&quot;Een AI-agent&quot;,&quot;Die schrijft snel. Iemand anders moet het controleren.&quot;,&quot;Jouw keuze. De mijne werken elke dag, met een reviewer.&quot;]}}" style="--city:url(/Portfolio/_astro/sevilla.471-NRLs_Z2b9nii.webp);--city-small:url(/Portfolio/_astro/sevilla.471-NRLs_Zssb9Y.webp)" data-astro-cid-ge2uvauf> <div class="sun" aria-hidden="true" data-astro-cid-ge2uvauf></div> <div class="city" aria-hidden="true" data-astro-cid-ge2uvauf></div> <div class="wrap words" data-astro-cid-ge2uvauf> <h1 id="hero-title" data-astro-cid-ge2uvauf>Ik zorg dat dingen aankomen.</h1> <p class="lead" data-astro-cid-ge2uvauf>Ik ben Jesús de Dios, software engineer uit Sevilla. Ik ontwerp en bouw backendsystemen met Python en AWS, en ik controleer dat er onderweg geen boeking, bestelling of bericht verloren gaat.</p> <p class="actions" data-astro-cid-ge2uvauf> <a class="button primary" href="mailto:jesusdediossanchez@gmail.com" data-astro-cid-ge2uvauf>Mail me</a> <a class="button" href="/Portfolio/cv-jesus-de-dios.pdf" data-astro-cid-ge2uvauf>Mijn cv (pdf, Engels)</a> </p> </div> <div class="ground" aria-hidden="true" data-astro-cid-ge2uvauf> <div class="curb" data-astro-cid-ge2uvauf><i class="moving" data-astro-cid-ge2uvauf></i></div> <div class="road" data-astro-cid-ge2uvauf></div> </div> <div class="mover" aria-hidden="true" data-astro-cid-ge2uvauf> <svg class="trolley" viewBox="0 0 480 270" aria-hidden="true" data-astro-cid-n7neyqyv> <g stroke="#17123a" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" data-astro-cid-n7neyqyv> <path d="M44 216 26 18" fill="none" stroke-width="22" data-astro-cid-n7neyqyv></path> <path d="M44 216 26 18" fill="none" stroke="#a9d3ff" stroke-width="8" data-astro-cid-n7neyqyv></path> <path d="M8 18h38" stroke-width="20" data-astro-cid-n7neyqyv></path> <rect x="28" y="196" width="446" height="24" rx="8" fill="#ff6a1f" data-astro-cid-n7neyqyv></rect> <path d="M82 220h40l-8 14H90zM380 220h40l-8 14h-24z" fill="#a9d3ff" data-astro-cid-n7neyqyv></path> <g class="wheel" data-astro-cid-n7neyqyv><circle cx="102" cy="246" r="20" fill="#fff" data-astro-cid-n7neyqyv></circle><path d="M102 236v20M92 246h20" stroke-width="5" data-astro-cid-n7neyqyv></path></g> <g class="wheel" data-astro-cid-n7neyqyv><circle cx="400" cy="246" r="20" fill="#fff" data-astro-cid-n7neyqyv></circle><path d="M400 236v20M390 246h20" stroke-width="5" data-astro-cid-n7neyqyv></path></g> </g> </svg> <div class="load" data-astro-cid-ge2uvauf>  <img src="/Portfolio/_astro/database.DJeD5wMl_2m9PF8.webp" alt loading="eager" fetchpriority="low" data-thing="database" data-state="packed" style="--h:0.3;--ratio:0.779;--x:0.25;--y:0" data-astro-cid-ge2uvauf="true" decoding="async" width="155" height="199"> <img src="/Portfolio/_astro/queue.DhXAUDpf_ZmhjMF.webp" alt loading="eager" fetchpriority="low" data-thing="queue" data-state="packed" style="--h:0.3;--ratio:1.025;--x:0.67;--y:0" data-astro-cid-ge2uvauf="true" decoding="async" width="208" height="203"> <img src="/Portfolio/_astro/tests.DrpP0hQA_1ndKlT.webp" alt loading="eager" fetchpriority="low" data-thing="tests" data-state="packed" style="--h:0.31;--ratio:0.716;--x:0.25;--y:0.3" data-astro-cid-ge2uvauf="true" decoding="async" width="151" height="211"> <img src="/Portfolio/_astro/alarm.CQtF0eno_Z1Dmbhp.webp" alt loading="eager" fetchpriority="low" data-thing="alarm" data-state="packed" style="--h:0.29;--ratio:1.072;--x:0.67;--y:0.3" data-astro-cid-ge2uvauf="true" decoding="async" width="222" height="207"> <img src="/Portfolio/_astro/terraform.DiVaGVBx_z2GWw.webp" alt loading="eager" fetchpriority="low" data-thing="terraform" data-state="packed" style="--h:0.21;--ratio:1.319;--x:0.67;--y:0.59" data-astro-cid-ge2uvauf="true" decoding="async" width="215" height="163"> <img src="/Portfolio/_astro/cache.BlM7AL3Q_1adPdt.webp" alt loading="eager" fetchpriority="low" data-thing="cache" data-state="waiting" style="--h:0.37;--ratio:0.728;--x:0.46;--y:1" data-astro-cid-ge2uvauf="true" decoding="async" width="155" height="213"> <img src="/Portfolio/_astro/orchestrator.B6F6NaO7_1krlzH.webp" alt loading="eager" fetchpriority="low" data-thing="orchestrator" data-state="waiting" style="--h:0.3;--ratio:0.995;--x:0.46;--y:1" data-astro-cid-ge2uvauf="true" decoding="async" width="214" height="215"> <img src="/Portfolio/_astro/broadcast.BtokC5HL_KPGM6.webp" alt loading="eager" fetchpriority="low" data-thing="broadcast" data-state="waiting" style="--h:0.25;--ratio:1.010;--x:0.46;--y:1" data-astro-cid-ge2uvauf="true" decoding="async" width="197" height="195"> <img src="/Portfolio/_astro/protection.DnmQabSm_hWx9f.webp" alt loading="eager" fetchpriority="low" data-thing="protection" data-state="waiting" style="--h:0.26;--ratio:0.714;--x:0.46;--y:1" data-astro-cid-ge2uvauf="true" decoding="async" width="147" height="206"> <img src="/Portfolio/_astro/timeout.ZTbYpT_n_1T10wK.webp" alt loading="eager" fetchpriority="low" data-thing="timeout" data-state="waiting" style="--h:0.27;--ratio:0.579;--x:0.46;--y:1" data-astro-cid-ge2uvauf="true" decoding="async" width="125" height="216"> <img src="/Portfolio/_astro/replica.CJFL40Z9_2iE2pb.webp" alt loading="eager" fetchpriority="low" data-thing="replica" data-state="waiting" style="--h:0.25;--ratio:1.022;--x:0.46;--y:1" data-astro-cid-ge2uvauf="true" decoding="async" width="184" height="180"> <img src="/Portfolio/_astro/agent.578lIcmB_Zl1n9G.webp" alt loading="eager" fetchpriority="low" data-thing="agent" data-state="waiting" style="--h:0.33;--ratio:0.728;--x:0.46;--y:1" data-astro-cid-ge2uvauf="true" decoding="async" width="163" height="224"> </div> <div class="man" data-astro-cid-ge2uvauf>  <img src="/Portfolio/_astro/empujar.Dc6zmivZ_17O8Ii.webp" srcset="/Portfolio/_astro/empujar.Dc6zmivZ_17O8Ii.webp 1x, /Portfolio/_astro/empujar.Dc6zmivZ_Z84i1M.webp 1.5x" alt loading="eager" data-astro-cid-ge2uvauf="true" decoding="async" width="330" height="459" class="one">  <img src="/Portfolio/_astro/paso.CZ1zTXU1_FChmQ.webp" srcset="/Portfolio/_astro/paso.CZ1zTXU1_FChmQ.webp 1x, /Portfolio/_astro/paso.CZ1zTXU1_CERlR.webp 1.5x" alt loading="eager" data-astro-cid-ge2uvauf="true" decoding="async" width="330" height="459" class="two"> </div> </div> <div class="wrap play" hidden data-astro-cid-ge2uvauf> <div class="talk" data-astro-cid-ge2uvauf> <p class="ask" data-ask data-astro-cid-ge2uvauf></p> <p class="said" data-astro-cid-ge2uvauf></p> </div> <div class="choices" data-choices role="group" aria-label="Hebben we dit nodig?" hidden data-astro-cid-ge2uvauf> <button class="button" type="button" data-pack="yes" data-astro-cid-ge2uvauf>Inpakken</button> <button class="button" type="button" data-pack="no" data-astro-cid-ge2uvauf>Laten staan</button> </div> <button class="button" type="button" data-again hidden data-astro-cid-ge2uvauf>Opnieuw inpakken</button> <button class="button round" type="button" data-pause aria-label="Animatie pauzeren" aria-pressed="false" data-astro-cid-ge2uvauf> <svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true" data-astro-cid-ge2uvauf> <path class="is-playing" d="M4 3h4v14H4zM12 3h4v14h-4z" data-astro-cid-ge2uvauf></path> <path class="is-paused" d="M5 3l12 7-12 7z" data-astro-cid-ge2uvauf></path> </svg> </button> </div> </section><script type="module" src="/Portfolio/_astro/Hero.astro_astro_type_script_index_0_lang.Uk4L0EG3.js"></script> <section class="volts" id="work" aria-labelledby="volts-title" data-astro-cid-f2x5a2hj> <div class="wrap words" data-astro-cid-f2x5a2hj> <h2 id="volts-title" data-astro-cid-f2x5a2hj>Zeven services aan één gracht</h2> <div data-astro-cid-f2x5a2hj> <p data-astro-cid-f2x5a2hj>Volts is een platform voor vakantieverhuur. Het verwerkt de boeking, meldt de gasten bij de politie en opent de deur. Ik was de belangrijkste auteur van de backend en het technische aanspreekpunt voor de klant.</p> <p data-astro-cid-f2x5a2hj><a class="site" href="https://volts360.com" data-astro-cid-f2x5a2hj>volts360.com</a></p> <p data-astro-cid-f2x5a2hj>Elk huis is een service met eigen data. Als er in één huis iets gebeurt, stuurt het een event naar de huizen die het moeten weten. <strong data-try hidden data-astro-cid-f2x5a2hj>Zet een huis uit en stuur er daarna iets naartoe.</strong></p> </div> </div> <div class="canal" data-canal="{&quot;houses&quot;:{&quot;bookings&quot;:&quot;Boekingen&quot;,&quot;checkin&quot;:&quot;Check-in&quot;,&quot;locks&quot;:&quot;Sloten&quot;,&quot;finance&quot;:&quot;Financiën&quot;,&quot;users&quot;:&quot;Gebruikers&quot;,&quot;messages&quot;:&quot;Berichten&quot;,&quot;operations&quot;:&quot;Beheer&quot;},&quot;says&quot;:{&quot;start&quot;:&quot;Alle zeven werken.&quot;,&quot;off&quot;:&quot;{house} staat uit. De berichten blijven wachten.&quot;,&quot;on&quot;:&quot;{house} is terug. Er stond niets te wachten.&quot;,&quot;back&quot;:&quot;{house} is terug en leest wat er stond te wachten.&quot;,&quot;sent&quot;:&quot;Er gaat een nieuwe boeking naar Check-in.&quot;,&quot;sentTwice&quot;:&quot;Dezelfde boeking gaat twee keer weg. Dat gebeurt in het echt ook.&quot;,&quot;sentAccess&quot;:&quot;Gebruikers wijzigt een recht. Drie huizen moeten het weten.&quot;,&quot;waits&quot;:&quot;{house} staat uit, dus het bericht wacht. Het is niet verloren.&quot;,&quot;booking&quot;:&quot;Check-in heeft de boeking.&quot;,&quot;registered&quot;:&quot;De gasten zijn geregistreerd. Sloten maakt de deurcode.&quot;,&quot;code&quot;:&quot;De deurcode is verstuurd. Van boeking tot deur heeft niemand iets ingetypt.&quot;,&quot;accessDone&quot;:&quot;{house} heeft versie {v} van het recht.&quot;,&quot;repeated&quot;:&quot;Check-in heeft deze al gezien en doet dus niets.&quot;,&quot;old&quot;:&quot;Versie {v} kwam te laat aan bij {house}. Daar staat al een nieuwere.&quot;,&quot;nobody&quot;:&quot;Boekingen staat uit, dus er kan geen boeking weg. Die moet eerst terugkomen.&quot;,&quot;noUsers&quot;:&quot;Gebruikers staat uit, dus niemand kan nu een recht wijzigen.&quot;},&quot;waiting&quot;:&quot;{n} in de wacht&quot;}" data-astro-cid-f2x5a2hj> <ul data-astro-cid-f2x5a2hj> <li data-house="bookings" data-astro-cid-f2x5a2hj> <b class="waits" data-waits hidden data-astro-cid-f2x5a2hj></b> <button type="button" aria-pressed="false" aria-label="Boekingen uitzetten" disabled data-astro-cid-f2x5a2hj>  <img src="/Portfolio/_astro/bookings.vL-oz2jE_Z2bQCtO.webp" alt data-astro-cid-f2x5a2hj="true" loading="lazy" decoding="async" width="259" height="800"> </button> <span class="name" data-astro-cid-f2x5a2hj> Boekingen <i data-knob hidden data-astro-cid-f2x5a2hj></i> </span> </li><li data-house="checkin" data-astro-cid-f2x5a2hj> <b class="waits" data-waits hidden data-astro-cid-f2x5a2hj></b> <button type="button" aria-pressed="false" aria-label="Check-in uitzetten" disabled data-astro-cid-f2x5a2hj>  <img src="/Portfolio/_astro/checkin.DLcNww2h_vVmg2.webp" alt data-astro-cid-f2x5a2hj="true" loading="lazy" decoding="async" width="259" height="790"> </button> <span class="name" data-astro-cid-f2x5a2hj> Check-in <i data-knob hidden data-astro-cid-f2x5a2hj></i> </span> </li><li data-house="locks" data-astro-cid-f2x5a2hj> <b class="waits" data-waits hidden data-astro-cid-f2x5a2hj></b> <button type="button" aria-pressed="false" aria-label="Sloten uitzetten" disabled data-astro-cid-f2x5a2hj>  <img src="/Portfolio/_astro/locks.DWV1Gjfp_RwsMh.webp" alt data-astro-cid-f2x5a2hj="true" loading="lazy" decoding="async" width="259" height="791"> </button> <span class="name" data-astro-cid-f2x5a2hj> Sloten <i data-knob hidden data-astro-cid-f2x5a2hj></i> </span> </li><li data-house="finance" data-astro-cid-f2x5a2hj> <b class="waits" data-waits hidden data-astro-cid-f2x5a2hj></b>  <img src="/Portfolio/_astro/finance.mIWGPIle_dtahF.webp" alt data-astro-cid-f2x5a2hj="true" loading="lazy" decoding="async" width="259" height="837"> <span class="name" data-astro-cid-f2x5a2hj> Financiën  </span> </li><li data-house="users" data-astro-cid-f2x5a2hj> <b class="waits" data-waits hidden data-astro-cid-f2x5a2hj></b> <button type="button" aria-pressed="false" aria-label="Gebruikers uitzetten" disabled data-astro-cid-f2x5a2hj>  <img src="/Portfolio/_astro/users.DVEGgzOY_1Qp5AO.webp" alt data-astro-cid-f2x5a2hj="true" loading="lazy" decoding="async" width="259" height="800"> </button> <span class="name" data-astro-cid-f2x5a2hj> Gebruikers <i data-knob hidden data-astro-cid-f2x5a2hj></i> </span> </li><li data-house="messages" data-astro-cid-f2x5a2hj> <b class="waits" data-waits hidden data-astro-cid-f2x5a2hj></b>  <img src="/Portfolio/_astro/messages.D7iLVCN6_1x7LeR.webp" alt data-astro-cid-f2x5a2hj="true" loading="lazy" decoding="async" width="259" height="807"> <span class="name" data-astro-cid-f2x5a2hj> Berichten  </span> </li><li data-house="operations" data-astro-cid-f2x5a2hj> <b class="waits" data-waits hidden data-astro-cid-f2x5a2hj></b>  <img src="/Portfolio/_astro/operations.BUakjX7p_Z27oUBN.webp" alt data-astro-cid-f2x5a2hj="true" loading="lazy" decoding="async" width="259" height="800"> <span class="name" data-astro-cid-f2x5a2hj> Beheer  </span> </li> </ul> <div class="sky" data-sky aria-hidden="true" data-astro-cid-f2x5a2hj></div> </div> <div class="water" data-astro-cid-f2x5a2hj> <div class="wrap" data-panel hidden data-astro-cid-f2x5a2hj> <p class="status" role="status" data-astro-cid-f2x5a2hj>Alle zeven werken.</p> <div class="buttons" data-astro-cid-f2x5a2hj> <button class="button" type="button" data-send="booking" data-astro-cid-f2x5a2hj>Stuur een boeking</button> <button class="button" type="button" data-send="twice" data-astro-cid-f2x5a2hj>Stuur hem twee keer</button> <button class="button" type="button" data-send="access" data-astro-cid-f2x5a2hj>Wijzig een recht</button> </div> <p class="note" data-astro-cid-f2x5a2hj>Een eenvoudige versie van de echte routes. Financiën, Berichten en Beheer hebben er geen in dit voorbeeld.</p> </div> </div> </section><script type="module" src="/Portfolio/_astro/Canal.astro_astro_type_script_index_0_lang.C1AqTYpQ.js"></script> <section class="topics" aria-labelledby="topics-title" data-astro-cid-htbm2ibg> <h2 id="topics-title" data-astro-cid-htbm2ibg>Vraag me hiernaar</h2> <ul data-astro-cid-htbm2ibg> <li data-astro-cid-htbm2ibg> <h3 data-astro-cid-htbm2ibg>Waar je een systeem splitst</h3> <p data-astro-cid-htbm2ibg>We hebben Volts opgedeeld volgens de business: boekingen, check-in, sloten, gebruikers. De regels staan in het midden en weten niet welke database of leverancier er buiten zit. Een nieuwe leverancier betekent een nieuwe adapter, en de regels blijven gelijk. Daar zijn DDD en hexagonale architectuur voor.</p> </li><li data-astro-cid-htbm2ibg> <h3 data-astro-cid-htbm2ibg>Events die één keer tellen</h3> <p data-astro-cid-htbm2ibg>Het event wordt in dezelfde transactie opgeslagen als de data, dus je hebt nooit het één zonder het ander. De ontvanger onthoudt wat hij al heeft gedaan en negeert oude versies. Na vijf mislukte pogingen gaat het bericht naar een aparte wachtrij en gaat er een alarm af.</p> </li><li data-astro-cid-htbm2ibg> <h3 data-astro-cid-htbm2ibg>Systemen die ja zeggen</h3> <p data-astro-cid-htbm2ibg>Deursloten, boekingsplatforms, het politieregister. Sommige zijn traag, en andere zeggen ja en doen daarna niets. Ik stel tijdslimieten in, stop met aanroepen als ze falen en lees terug wat ik heb verstuurd.</p> </li><li data-astro-cid-htbm2ibg> <h3 data-astro-cid-htbm2ibg>AWS die je kunt lezen</h3> <p data-astro-cid-htbm2ibg>Alles staat in Terraform, voor test en voor productie. De pipeline bouwt alleen de services die zijn veranderd. Vóór een release vergelijkt een controle de routes van de events met de code, want een ontbrekende route geeft geen foutmelding.</p> </li> </ul> </section> <section class="wall" aria-labelledby="wall-title" data-astro-cid-wrp6m7e6> <div class="wrap top" data-astro-cid-wrp6m7e6> <div data-astro-cid-wrp6m7e6> <h2 id="wall-title" data-astro-cid-wrp6m7e6>Het systeem zei dat het verstuurd was. Ik controleer of het is aangekomen.</h2> <p data-astro-cid-wrp6m7e6>Elke gast in een vakantiewoning moet bij de politie worden gemeld. Ik vergeleek 1.727 meldingen met wat er echt stond, en er ontbraken er 28. De data wezen op een fout bij de leverancier, en ik kon het bewijzen. Sindsdien is er een extra stap: als we een melding versturen, lezen we die terug.</p> </div>  <img src="/Portfolio/_astro/lupa.IwODGixu_2pOKl2.webp" srcset="/Portfolio/_astro/lupa.IwODGixu_2pOKl2.webp 1x, /Portfolio/_astro/lupa.IwODGixu_1NhYvU.webp 1.5x" alt="Tekening van Jesús die gehurkt met een vergrootglas naar de muur kijkt" data-astro-cid-wrp6m7e6="true" loading="lazy" decoding="async" width="300" height="439" class="pop"> </div> <div class="frame" data-astro-cid-wrp6m7e6> <canvas data-wall role="img" data-words="{&quot;found&quot;:&quot;gevonden, van de 1.727&quot;,&quot;all&quot;:&quot;nooit aangekomen, van de 1.727&quot;,&quot;drop&quot;:&quot;Laat alle 28 vallen&quot;,&quot;again&quot;:&quot;Opnieuw&quot;}" aria-label="Een muur met 1.727 geschilderde tegels, één per melding. Er ontbreken er 28." data-astro-cid-wrp6m7e6></canvas> </div> <div class="wrap bottom" data-astro-cid-wrp6m7e6> <p class="count" data-astro-cid-wrp6m7e6><b data-found data-astro-cid-wrp6m7e6>28</b> <span data-label data-astro-cid-wrp6m7e6>ontbreken, van de 1.727</span></p> <p class="hint" data-hint data-astro-cid-wrp6m7e6>De aantallen zijn echt. De plaats van elke tegel niet, en de data zijn van het bedrijf, dus vraag me hoe ik het heb bewezen.</p> <button class="button" type="button" data-drop hidden data-astro-cid-wrp6m7e6>Laat alle 28 vallen</button> </div> </section><script type="module" src="/Portfolio/_astro/Wall.astro_astro_type_script_index_0_lang.CTNIjjF_.js"></script> <section class="booking block" aria-labelledby="booking-title" data-astro-cid-bia74qtx> <div class="wrap" data-astro-cid-bia74qtx> <div class="words" data-astro-cid-bia74qtx> <h2 id="booking-title" data-astro-cid-bia74qtx>Vind de ontbrekende boeking</h2> <p data-astro-cid-bia74qtx>Een echte boeking stond een maand in een ander systeem en kwam nooit bij ons aan. We hadden een proces dat naar ontbrekende boekingen zocht. Het las er elke keer 200, en 195 daarvan hoorden bij woningen die wij niet beheerden.</p><p data-astro-cid-bia74qtx>Dus dacht ik als een boekhouder. Eerst vergelijk je de totalen. Je opent een woning alleen als ze niet kloppen. Probeer het hier: bij één van de twaalf klopt het niet.</p> <p class="after" data-astro-cid-bia74qtx>Met een totaal vind je een ontbrekende boeking, maar geen boeking die is gewijzigd. Daarvoor zou ik ook de datum van de laatste wijziging vergelijken.</p> </div> <div class="ledger" data-ledger="{&quot;one&quot;:&quot;{n} woning geopend&quot;,&quot;many&quot;:&quot;{n} woningen geopend&quot;,&quot;found&quot;:&quot;Gevonden, {doors}&quot;}" data-astro-cid-uuxinsbd> <p class="invented" data-astro-cid-uuxinsbd><span role="status" data-opened data-astro-cid-uuxinsbd></span><span data-astro-cid-uuxinsbd>Verzonnen data</span></p> <div class="columns head" aria-hidden="true" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>Woning</span> <span data-astro-cid-uuxinsbd>Hun totaal</span> <span data-astro-cid-uuxinsbd>Ons totaal</span> </div> <ul class="rows" data-astro-cid-uuxinsbd> <li data-astro-cid-uuxinsbd> <details data-astro-cid-uuxinsbd> <summary class="columns" data-astro-cid-uuxinsbd> <span class="name" data-astro-cid-uuxinsbd>Casa Azahar</span> <span class="total" data-astro-cid-uuxinsbd> <span class="vh" data-astro-cid-uuxinsbd>Hun totaal </span> 6 </span> <span class="total" data-astro-cid-uuxinsbd> <span class="vh" data-astro-cid-uuxinsbd>Ons totaal </span> 6 </span> </summary> <div class="lists" data-astro-cid-uuxinsbd> <div data-astro-cid-uuxinsbd> <p class="list-title" id="theirs-0" data-astro-cid-uuxinsbd>Hun boekingen</p> <ul aria-labelledby="theirs-0" data-astro-cid-uuxinsbd> <li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-3615</span> <span data-astro-cid-uuxinsbd>5 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-3330</span> <span data-astro-cid-uuxinsbd>9 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-8912</span> <span data-astro-cid-uuxinsbd>10 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-8490</span> <span data-astro-cid-uuxinsbd>12 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-2040</span> <span data-astro-cid-uuxinsbd>16 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-7278</span> <span data-astro-cid-uuxinsbd>17 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li> </ul> </div> <div data-astro-cid-uuxinsbd> <p class="list-title" id="ours-0" data-astro-cid-uuxinsbd>Onze boekingen</p> <ul aria-labelledby="ours-0" data-astro-cid-uuxinsbd> <li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-3615</span> <span data-astro-cid-uuxinsbd>5 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-3330</span> <span data-astro-cid-uuxinsbd>9 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-8912</span> <span data-astro-cid-uuxinsbd>10 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-8490</span> <span data-astro-cid-uuxinsbd>12 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-2040</span> <span data-astro-cid-uuxinsbd>16 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-7278</span> <span data-astro-cid-uuxinsbd>17 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li> </ul> </div> <p class="same" data-astro-cid-uuxinsbd>Dezelfde boekingen aan beide kanten. Deze hoefde je niet te openen.</p> </div> </details> </li><li data-astro-cid-uuxinsbd> <details data-astro-cid-uuxinsbd> <summary class="columns" data-astro-cid-uuxinsbd> <span class="name" data-astro-cid-uuxinsbd>Patio de la Luna</span> <span class="total" data-astro-cid-uuxinsbd> <span class="vh" data-astro-cid-uuxinsbd>Hun totaal </span> 6 </span> <span class="total" data-astro-cid-uuxinsbd> <span class="vh" data-astro-cid-uuxinsbd>Ons totaal </span> 6 </span> </summary> <div class="lists" data-astro-cid-uuxinsbd> <div data-astro-cid-uuxinsbd> <p class="list-title" id="theirs-1" data-astro-cid-uuxinsbd>Hun boekingen</p> <ul aria-labelledby="theirs-1" data-astro-cid-uuxinsbd> <li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-8328</span> <span data-astro-cid-uuxinsbd>2 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-6345</span> <span data-astro-cid-uuxinsbd>5 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-1022</span> <span data-astro-cid-uuxinsbd>9 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-9031</span> <span data-astro-cid-uuxinsbd>11 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-2555</span> <span data-astro-cid-uuxinsbd>13 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-9492</span> <span data-astro-cid-uuxinsbd>14 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li> </ul> </div> <div data-astro-cid-uuxinsbd> <p class="list-title" id="ours-1" data-astro-cid-uuxinsbd>Onze boekingen</p> <ul aria-labelledby="ours-1" data-astro-cid-uuxinsbd> <li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-8328</span> <span data-astro-cid-uuxinsbd>2 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-6345</span> <span data-astro-cid-uuxinsbd>5 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-1022</span> <span data-astro-cid-uuxinsbd>9 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-9031</span> <span data-astro-cid-uuxinsbd>11 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-2555</span> <span data-astro-cid-uuxinsbd>13 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-9492</span> <span data-astro-cid-uuxinsbd>14 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li> </ul> </div> <p class="same" data-astro-cid-uuxinsbd>Dezelfde boekingen aan beide kanten. Deze hoefde je niet te openen.</p> </div> </details> </li><li data-astro-cid-uuxinsbd> <details data-astro-cid-uuxinsbd> <summary class="columns" data-astro-cid-uuxinsbd> <span class="name" data-astro-cid-uuxinsbd>Ático Giralda</span> <span class="total" data-astro-cid-uuxinsbd> <span class="vh" data-astro-cid-uuxinsbd>Hun totaal </span> 5 </span> <span class="total" data-astro-cid-uuxinsbd> <span class="vh" data-astro-cid-uuxinsbd>Ons totaal </span> 5 </span> </summary> <div class="lists" data-astro-cid-uuxinsbd> <div data-astro-cid-uuxinsbd> <p class="list-title" id="theirs-2" data-astro-cid-uuxinsbd>Hun boekingen</p> <ul aria-labelledby="theirs-2" data-astro-cid-uuxinsbd> <li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-8164</span> <span data-astro-cid-uuxinsbd>4 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-5033</span> <span data-astro-cid-uuxinsbd>6 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-6172</span> <span data-astro-cid-uuxinsbd>8 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-8795</span> <span data-astro-cid-uuxinsbd>10 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-7814</span> <span data-astro-cid-uuxinsbd>12 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li> </ul> </div> <div data-astro-cid-uuxinsbd> <p class="list-title" id="ours-2" data-astro-cid-uuxinsbd>Onze boekingen</p> <ul aria-labelledby="ours-2" data-astro-cid-uuxinsbd> <li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-8164</span> <span data-astro-cid-uuxinsbd>4 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-5033</span> <span data-astro-cid-uuxinsbd>6 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-6172</span> <span data-astro-cid-uuxinsbd>8 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-8795</span> <span data-astro-cid-uuxinsbd>10 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-7814</span> <span data-astro-cid-uuxinsbd>12 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li> </ul> </div> <p class="same" data-astro-cid-uuxinsbd>Dezelfde boekingen aan beide kanten. Deze hoefde je niet te openen.</p> </div> </details> </li><li data-astro-cid-uuxinsbd> <details data-astro-cid-uuxinsbd> <summary class="columns" data-astro-cid-uuxinsbd> <span class="name" data-astro-cid-uuxinsbd>Loft Cartuja</span> <span class="total" data-astro-cid-uuxinsbd> <span class="vh" data-astro-cid-uuxinsbd>Hun totaal </span> 4 </span> <span class="total" data-astro-cid-uuxinsbd> <span class="vh" data-astro-cid-uuxinsbd>Ons totaal </span> 4 </span> </summary> <div class="lists" data-astro-cid-uuxinsbd> <div data-astro-cid-uuxinsbd> <p class="list-title" id="theirs-3" data-astro-cid-uuxinsbd>Hun boekingen</p> <ul aria-labelledby="theirs-3" data-astro-cid-uuxinsbd> <li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-6560</span> <span data-astro-cid-uuxinsbd>3 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-9839</span> <span data-astro-cid-uuxinsbd>4 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-4296</span> <span data-astro-cid-uuxinsbd>5 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-6930</span> <span data-astro-cid-uuxinsbd>7 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li> </ul> </div> <div data-astro-cid-uuxinsbd> <p class="list-title" id="ours-3" data-astro-cid-uuxinsbd>Onze boekingen</p> <ul aria-labelledby="ours-3" data-astro-cid-uuxinsbd> <li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-6560</span> <span data-astro-cid-uuxinsbd>3 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-9839</span> <span data-astro-cid-uuxinsbd>4 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-4296</span> <span data-astro-cid-uuxinsbd>5 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-6930</span> <span data-astro-cid-uuxinsbd>7 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li> </ul> </div> <p class="same" data-astro-cid-uuxinsbd>Dezelfde boekingen aan beide kanten. Deze hoefde je niet te openen.</p> </div> </details> </li><li data-astro-cid-uuxinsbd> <details data-astro-cid-uuxinsbd> <summary class="columns" data-astro-cid-uuxinsbd> <span class="name" data-astro-cid-uuxinsbd>Casa del Limonero</span> <span class="total" data-astro-cid-uuxinsbd> <span class="vh" data-astro-cid-uuxinsbd>Hun totaal </span> 7 </span> <span class="total" data-astro-cid-uuxinsbd> <span class="vh" data-astro-cid-uuxinsbd>Ons totaal </span> 7 </span> </summary> <div class="lists" data-astro-cid-uuxinsbd> <div data-astro-cid-uuxinsbd> <p class="list-title" id="theirs-4" data-astro-cid-uuxinsbd>Hun boekingen</p> <ul aria-labelledby="theirs-4" data-astro-cid-uuxinsbd> <li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-2367</span> <span data-astro-cid-uuxinsbd>4 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-5268</span> <span data-astro-cid-uuxinsbd>6 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-1660</span> <span data-astro-cid-uuxinsbd>8 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-3789</span> <span data-astro-cid-uuxinsbd>9 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-7243</span> <span data-astro-cid-uuxinsbd>11 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-5252</span> <span data-astro-cid-uuxinsbd>15 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-7339</span> <span data-astro-cid-uuxinsbd>19 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li> </ul> </div> <div data-astro-cid-uuxinsbd> <p class="list-title" id="ours-4" data-astro-cid-uuxinsbd>Onze boekingen</p> <ul aria-labelledby="ours-4" data-astro-cid-uuxinsbd> <li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-2367</span> <span data-astro-cid-uuxinsbd>4 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-5268</span> <span data-astro-cid-uuxinsbd>6 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-1660</span> <span data-astro-cid-uuxinsbd>8 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-3789</span> <span data-astro-cid-uuxinsbd>9 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-7243</span> <span data-astro-cid-uuxinsbd>11 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-5252</span> <span data-astro-cid-uuxinsbd>15 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-7339</span> <span data-astro-cid-uuxinsbd>19 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li> </ul> </div> <p class="same" data-astro-cid-uuxinsbd>Dezelfde boekingen aan beide kanten. Deze hoefde je niet te openen.</p> </div> </details> </li><li data-astro-cid-uuxinsbd> <details data-astro-cid-uuxinsbd> <summary class="columns" data-astro-cid-uuxinsbd> <span class="name" data-astro-cid-uuxinsbd>Estudio Alameda</span> <span class="total" data-astro-cid-uuxinsbd> <span class="vh" data-astro-cid-uuxinsbd>Hun totaal </span> 7 </span> <span class="total" data-astro-cid-uuxinsbd> <span class="vh" data-astro-cid-uuxinsbd>Ons totaal </span> 7 </span> </summary> <div class="lists" data-astro-cid-uuxinsbd> <div data-astro-cid-uuxinsbd> <p class="list-title" id="theirs-5" data-astro-cid-uuxinsbd>Hun boekingen</p> <ul aria-labelledby="theirs-5" data-astro-cid-uuxinsbd> <li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-8610</span> <span data-astro-cid-uuxinsbd>2 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-5256</span> <span data-astro-cid-uuxinsbd>5 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-2256</span> <span data-astro-cid-uuxinsbd>9 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-7172</span> <span data-astro-cid-uuxinsbd>12 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-3597</span> <span data-astro-cid-uuxinsbd>14 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-9405</span> <span data-astro-cid-uuxinsbd>17 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-2913</span> <span data-astro-cid-uuxinsbd>21 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li> </ul> </div> <div data-astro-cid-uuxinsbd> <p class="list-title" id="ours-5" data-astro-cid-uuxinsbd>Onze boekingen</p> <ul aria-labelledby="ours-5" data-astro-cid-uuxinsbd> <li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-8610</span> <span data-astro-cid-uuxinsbd>2 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-5256</span> <span data-astro-cid-uuxinsbd>5 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-2256</span> <span data-astro-cid-uuxinsbd>9 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-7172</span> <span data-astro-cid-uuxinsbd>12 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-3597</span> <span data-astro-cid-uuxinsbd>14 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-9405</span> <span data-astro-cid-uuxinsbd>17 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-2913</span> <span data-astro-cid-uuxinsbd>21 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li> </ul> </div> <p class="same" data-astro-cid-uuxinsbd>Dezelfde boekingen aan beide kanten. Deze hoefde je niet te openen.</p> </div> </details> </li><li data-astro-cid-uuxinsbd> <details data-astro-cid-uuxinsbd> <summary class="columns" data-astro-cid-uuxinsbd> <span class="name" data-astro-cid-uuxinsbd>Piso Buganvilla</span> <span class="total" data-astro-cid-uuxinsbd> <span class="vh" data-astro-cid-uuxinsbd>Hun totaal </span> 6 </span> <span class="total" data-astro-cid-uuxinsbd> <span class="vh" data-astro-cid-uuxinsbd>Ons totaal </span> 6 </span> </summary> <div class="lists" data-astro-cid-uuxinsbd> <div data-astro-cid-uuxinsbd> <p class="list-title" id="theirs-6" data-astro-cid-uuxinsbd>Hun boekingen</p> <ul aria-labelledby="theirs-6" data-astro-cid-uuxinsbd> <li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-2770</span> <span data-astro-cid-uuxinsbd>2 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-5524</span> <span data-astro-cid-uuxinsbd>5 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-7028</span> <span data-astro-cid-uuxinsbd>9 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-1521</span> <span data-astro-cid-uuxinsbd>12 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-2810</span> <span data-astro-cid-uuxinsbd>15 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-7307</span> <span data-astro-cid-uuxinsbd>16 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li> </ul> </div> <div data-astro-cid-uuxinsbd> <p class="list-title" id="ours-6" data-astro-cid-uuxinsbd>Onze boekingen</p> <ul aria-labelledby="ours-6" data-astro-cid-uuxinsbd> <li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-2770</span> <span data-astro-cid-uuxinsbd>2 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-5524</span> <span data-astro-cid-uuxinsbd>5 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-7028</span> <span data-astro-cid-uuxinsbd>9 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-1521</span> <span data-astro-cid-uuxinsbd>12 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-2810</span> <span data-astro-cid-uuxinsbd>15 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-7307</span> <span data-astro-cid-uuxinsbd>16 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li> </ul> </div> <p class="same" data-astro-cid-uuxinsbd>Dezelfde boekingen aan beide kanten. Deze hoefde je niet te openen.</p> </div> </details> </li><li data-astro-cid-uuxinsbd> <details data-astro-cid-uuxinsbd> <summary class="columns" data-astro-cid-uuxinsbd> <span class="name" data-astro-cid-uuxinsbd>La Azotea Azul</span> <span class="total" data-astro-cid-uuxinsbd> <span class="vh" data-astro-cid-uuxinsbd>Hun totaal </span> 7 </span> <span class="total" data-astro-cid-uuxinsbd> <span class="vh" data-astro-cid-uuxinsbd>Ons totaal </span> 7 </span> </summary> <div class="lists" data-astro-cid-uuxinsbd> <div data-astro-cid-uuxinsbd> <p class="list-title" id="theirs-7" data-astro-cid-uuxinsbd>Hun boekingen</p> <ul aria-labelledby="theirs-7" data-astro-cid-uuxinsbd> <li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-4293</span> <span data-astro-cid-uuxinsbd>3 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-1579</span> <span data-astro-cid-uuxinsbd>5 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-1621</span> <span data-astro-cid-uuxinsbd>8 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-2679</span> <span data-astro-cid-uuxinsbd>10 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-9993</span> <span data-astro-cid-uuxinsbd>11 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-7014</span> <span data-astro-cid-uuxinsbd>14 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-6521</span> <span data-astro-cid-uuxinsbd>15 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li> </ul> </div> <div data-astro-cid-uuxinsbd> <p class="list-title" id="ours-7" data-astro-cid-uuxinsbd>Onze boekingen</p> <ul aria-labelledby="ours-7" data-astro-cid-uuxinsbd> <li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-4293</span> <span data-astro-cid-uuxinsbd>3 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-1579</span> <span data-astro-cid-uuxinsbd>5 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-1621</span> <span data-astro-cid-uuxinsbd>8 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-2679</span> <span data-astro-cid-uuxinsbd>10 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-9993</span> <span data-astro-cid-uuxinsbd>11 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-7014</span> <span data-astro-cid-uuxinsbd>14 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-6521</span> <span data-astro-cid-uuxinsbd>15 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li> </ul> </div> <p class="same" data-astro-cid-uuxinsbd>Dezelfde boekingen aan beide kanten. Deze hoefde je niet te openen.</p> </div> </details> </li><li data-astro-cid-uuxinsbd> <details data-astro-cid-uuxinsbd> <summary class="columns" data-astro-cid-uuxinsbd> <span class="name" data-astro-cid-uuxinsbd>Corral del Agua</span> <span class="total" data-astro-cid-uuxinsbd> <span class="vh" data-astro-cid-uuxinsbd>Hun totaal </span> 6 </span> <span class="total" data-astro-cid-uuxinsbd> <span class="vh" data-astro-cid-uuxinsbd>Ons totaal </span> 6 </span> </summary> <div class="lists" data-astro-cid-uuxinsbd> <div data-astro-cid-uuxinsbd> <p class="list-title" id="theirs-8" data-astro-cid-uuxinsbd>Hun boekingen</p> <ul aria-labelledby="theirs-8" data-astro-cid-uuxinsbd> <li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-9444</span> <span data-astro-cid-uuxinsbd>4 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-3773</span> <span data-astro-cid-uuxinsbd>6 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-7737</span> <span data-astro-cid-uuxinsbd>8 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-4540</span> <span data-astro-cid-uuxinsbd>12 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-7319</span> <span data-astro-cid-uuxinsbd>15 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-1412</span> <span data-astro-cid-uuxinsbd>17 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li> </ul> </div> <div data-astro-cid-uuxinsbd> <p class="list-title" id="ours-8" data-astro-cid-uuxinsbd>Onze boekingen</p> <ul aria-labelledby="ours-8" data-astro-cid-uuxinsbd> <li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-9444</span> <span data-astro-cid-uuxinsbd>4 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-3773</span> <span data-astro-cid-uuxinsbd>6 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-7737</span> <span data-astro-cid-uuxinsbd>8 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-4540</span> <span data-astro-cid-uuxinsbd>12 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-7319</span> <span data-astro-cid-uuxinsbd>15 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-1412</span> <span data-astro-cid-uuxinsbd>17 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li> </ul> </div> <p class="same" data-astro-cid-uuxinsbd>Dezelfde boekingen aan beide kanten. Deze hoefde je niet te openen.</p> </div> </details> </li><li data-astro-cid-uuxinsbd> <details data-broken data-astro-cid-uuxinsbd> <summary class="columns" data-astro-cid-uuxinsbd> <span class="name" data-astro-cid-uuxinsbd>Casa Romero</span> <span class="total" data-astro-cid-uuxinsbd> <span class="vh" data-astro-cid-uuxinsbd>Hun totaal </span> 7 </span> <span class="total" data-astro-cid-uuxinsbd> <span class="vh" data-astro-cid-uuxinsbd>Ons totaal </span> 6 </span> </summary> <div class="lists" data-astro-cid-uuxinsbd> <div data-astro-cid-uuxinsbd> <p class="list-title" id="theirs-9" data-astro-cid-uuxinsbd>Hun boekingen</p> <ul aria-labelledby="theirs-9" data-astro-cid-uuxinsbd> <li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-6162</span> <span data-astro-cid-uuxinsbd>4 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-9681</span> <span data-astro-cid-uuxinsbd>7 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-3070</span> <span data-astro-cid-uuxinsbd>9 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-2959</span> <span data-astro-cid-uuxinsbd>11 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-6671</span> <span data-astro-cid-uuxinsbd>12 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-6884</span> <span data-astro-cid-uuxinsbd>13 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-8928</span> <span data-astro-cid-uuxinsbd>15 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li> </ul> </div> <div data-astro-cid-uuxinsbd> <p class="list-title" id="ours-9" data-astro-cid-uuxinsbd>Onze boekingen</p> <ul aria-labelledby="ours-9" data-astro-cid-uuxinsbd> <li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-6162</span> <span data-astro-cid-uuxinsbd>4 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li><li class="gap" data-astro-cid-uuxinsbd> <span class="circled" data-astro-cid-uuxinsbd> Ontbreekt hier <svg viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true" data-astro-cid-uuxinsbd> <path d="M26 7C50 1 94 2 110 11C124 20 108 34 70 36C38 38 6 33 5 22C4 11 30 4 62 4C80 4 94 6 102 9" data-astro-cid-uuxinsbd></path> </svg> </span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-3070</span> <span data-astro-cid-uuxinsbd>9 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-2959</span> <span data-astro-cid-uuxinsbd>11 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-6671</span> <span data-astro-cid-uuxinsbd>12 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-6884</span> <span data-astro-cid-uuxinsbd>13 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-8928</span> <span data-astro-cid-uuxinsbd>15 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li> </ul> </div> <p class="same win" data-astro-cid-uuxinsbd>Gevonden. Eén deur in plaats van twaalf.</p> </div> </details> </li><li data-astro-cid-uuxinsbd> <details data-astro-cid-uuxinsbd> <summary class="columns" data-astro-cid-uuxinsbd> <span class="name" data-astro-cid-uuxinsbd>Dúplex Naranjo</span> <span class="total" data-astro-cid-uuxinsbd> <span class="vh" data-astro-cid-uuxinsbd>Hun totaal </span> 5 </span> <span class="total" data-astro-cid-uuxinsbd> <span class="vh" data-astro-cid-uuxinsbd>Ons totaal </span> 5 </span> </summary> <div class="lists" data-astro-cid-uuxinsbd> <div data-astro-cid-uuxinsbd> <p class="list-title" id="theirs-10" data-astro-cid-uuxinsbd>Hun boekingen</p> <ul aria-labelledby="theirs-10" data-astro-cid-uuxinsbd> <li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-6717</span> <span data-astro-cid-uuxinsbd>4 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-1755</span> <span data-astro-cid-uuxinsbd>5 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-5327</span> <span data-astro-cid-uuxinsbd>6 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-6451</span> <span data-astro-cid-uuxinsbd>9 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-5725</span> <span data-astro-cid-uuxinsbd>12 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li> </ul> </div> <div data-astro-cid-uuxinsbd> <p class="list-title" id="ours-10" data-astro-cid-uuxinsbd>Onze boekingen</p> <ul aria-labelledby="ours-10" data-astro-cid-uuxinsbd> <li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-6717</span> <span data-astro-cid-uuxinsbd>4 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-1755</span> <span data-astro-cid-uuxinsbd>5 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-5327</span> <span data-astro-cid-uuxinsbd>6 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-6451</span> <span data-astro-cid-uuxinsbd>9 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-5725</span> <span data-astro-cid-uuxinsbd>12 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li> </ul> </div> <p class="same" data-astro-cid-uuxinsbd>Dezelfde boekingen aan beide kanten. Deze hoefde je niet te openen.</p> </div> </details> </li><li data-astro-cid-uuxinsbd> <details data-astro-cid-uuxinsbd> <summary class="columns" data-astro-cid-uuxinsbd> <span class="name" data-astro-cid-uuxinsbd>Mirador del Río</span> <span class="total" data-astro-cid-uuxinsbd> <span class="vh" data-astro-cid-uuxinsbd>Hun totaal </span> 5 </span> <span class="total" data-astro-cid-uuxinsbd> <span class="vh" data-astro-cid-uuxinsbd>Ons totaal </span> 5 </span> </summary> <div class="lists" data-astro-cid-uuxinsbd> <div data-astro-cid-uuxinsbd> <p class="list-title" id="theirs-11" data-astro-cid-uuxinsbd>Hun boekingen</p> <ul aria-labelledby="theirs-11" data-astro-cid-uuxinsbd> <li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-3873</span> <span data-astro-cid-uuxinsbd>2 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-5708</span> <span data-astro-cid-uuxinsbd>3 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-2176</span> <span data-astro-cid-uuxinsbd>6 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-7190</span> <span data-astro-cid-uuxinsbd>9 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-5955</span> <span data-astro-cid-uuxinsbd>12 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li> </ul> </div> <div data-astro-cid-uuxinsbd> <p class="list-title" id="ours-11" data-astro-cid-uuxinsbd>Onze boekingen</p> <ul aria-labelledby="ours-11" data-astro-cid-uuxinsbd> <li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-3873</span> <span data-astro-cid-uuxinsbd>2 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-5708</span> <span data-astro-cid-uuxinsbd>3 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-2176</span> <span data-astro-cid-uuxinsbd>6 mrt</span> <span data-astro-cid-uuxinsbd>2 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-7190</span> <span data-astro-cid-uuxinsbd>9 mrt</span> <span data-astro-cid-uuxinsbd>3 nachten</span> </li><li class="booking" data-astro-cid-uuxinsbd> <span data-astro-cid-uuxinsbd>R-5955</span> <span data-astro-cid-uuxinsbd>12 mrt</span> <span data-astro-cid-uuxinsbd>1 nacht</span> </li> </ul> </div> <p class="same" data-astro-cid-uuxinsbd>Dezelfde boekingen aan beide kanten. Deze hoefde je niet te openen.</p> </div> </details> </li> </ul> </div><script type="module" src="/Portfolio/_astro/Exercise.astro_astro_type_script_index_0_lang.CbPDNMuE.js"></script> </div> </section> <section class="cache" aria-labelledby="cache-title" data-astro-cid-za64ipoj> <div class="wrap" data-astro-cid-za64ipoj> <div class="tiles" data-cache aria-hidden="true" data-astro-cid-za64ipoj> <span class="flip" style="--i:0" data-astro-cid-za64ipoj> <span class="tile" style="--x:1;--y:1" aria-hidden="true"></span> <span class="blank" data-astro-cid-za64ipoj></span> </span><span class="flip" style="--i:1" data-astro-cid-za64ipoj> <span class="tile" style="--x:1;--y:1" aria-hidden="true"></span> <span class="blank" data-astro-cid-za64ipoj></span> </span><span class="flip" style="--i:2" data-astro-cid-za64ipoj> <span class="tile" style="--x:1;--y:1" aria-hidden="true"></span> <span class="blank" data-astro-cid-za64ipoj></span> </span><span class="flip" style="--i:3" data-astro-cid-za64ipoj> <span class="tile" style="--x:1;--y:1" aria-hidden="true"></span> <span class="blank" data-astro-cid-za64ipoj></span> </span><span class="flip" style="--i:4" data-astro-cid-za64ipoj> <span class="tile" style="--x:1;--y:1" aria-hidden="true"></span> <span class="blank" data-astro-cid-za64ipoj></span> </span><span class="flip" style="--i:5" data-astro-cid-za64ipoj> <span class="tile" style="--x:1;--y:1" aria-hidden="true"></span> <span class="blank" data-astro-cid-za64ipoj></span> </span><span class="flip" style="--i:6" data-astro-cid-za64ipoj> <span class="tile" style="--x:1;--y:1" aria-hidden="true"></span> <span class="blank" data-astro-cid-za64ipoj></span> </span><span class="flip" style="--i:7" data-astro-cid-za64ipoj> <span class="tile" style="--x:1;--y:1" aria-hidden="true"></span> <span class="blank" data-astro-cid-za64ipoj></span> </span><span class="flip" style="--i:8" data-astro-cid-za64ipoj> <span class="tile" style="--x:1;--y:1" aria-hidden="true"></span> <span class="blank" data-astro-cid-za64ipoj></span> </span> </div> <div data-astro-cid-za64ipoj> <h2 id="cache-title" tabindex="-1" data-astro-cid-za64ipoj>Mijn eigen fout</h2> <p data-astro-cid-za64ipoj>Beheerders openden een pagina en zagen lege lijsten. Het was mijn ontwerp. Ik bewaarde de rechten in een cache die na 24 uur verliep, en daarna was het antwoord &#39;geen toegang&#39;.</p><p data-astro-cid-za64ipoj>Een snelle oplossing werkte één dag, en toen kwam het probleem terug. Daarom verplaatste ik de rechten naar een tabel in elke service, die met events wordt bijgehouden. Elke wijziging heeft een versienummer, zodat een oud event nooit een nieuw event overschrijft. Na de release vergeleek ik de drie tabellen rij voor rij. Ze waren gelijk.</p> <div class="fix" data-fix="{&quot;proper&quot;:&quot;Los het goed op&quot;,&quot;expired&quot;:&quot;24 uur later: geen toegang.&quot;,&quot;works&quot;:&quot;Het werkt. Eén dag.&quot;,&quot;back&quot;:&quot;En het is terug.&quot;,&quot;fixed&quot;:&quot;Opgelost. Drie tabellen, rij voor rij vergeleken.&quot;}" hidden data-astro-cid-za64ipoj> <button class="button primary" type="button" data-astro-cid-za64ipoj>Probeer de snelle oplossing</button> <p role="status" data-astro-cid-za64ipoj></p> </div> </div> </div> </section><script type="module" src="/Portfolio/_astro/Cache.astro_astro_type_script_index_0_lang.B0MqIztZ.js"></script> <section class="career" id="jobs" aria-labelledby="career-title" data-astro-cid-ypepf4gz> <div class="wrap" data-astro-cid-ypepf4gz> <h2 id="career-title" data-astro-cid-ypepf4gz>Waar ik heb gewerkt</h2> <ol class="jobs" data-astro-cid-ypepf4gz> <li data-astro-cid-ypepf4gz> <span class="tile spin" style="--x:1;--y:1" aria-hidden="true"></span> <div class="who" data-astro-cid-ypepf4gz> <h3 data-astro-cid-ypepf4gz>UVE Group</h3> <p class="role" data-astro-cid-ypepf4gz>Backend engineer</p> </div> <p data-astro-cid-ypepf4gz>Belangrijkste auteur van de backend van Volts en van de infrastructuur op AWS. Zeven services in Python met FastAPI en PostgreSQL, en meer dan 8.000 automatische tests.</p> </li><li data-astro-cid-ypepf4gz> <span class="tile spin" style="--x:2;--y:3" aria-hidden="true"></span> <div class="who" data-astro-cid-ypepf4gz> <h3 data-astro-cid-ypepf4gz>Numbia, vroeger Nespra</h3> <p class="role" data-astro-cid-ypepf4gz>Full stack developer</p> </div> <p data-astro-cid-ypepf4gz>Login, talen en rechten voor een webplatform met Django en Next.js, en het grootste deel van de nieuwe homepage van het bedrijf.</p> </li><li data-astro-cid-ypepf4gz> <span class="tile spin" style="--x:1;--y:3" aria-hidden="true"></span> <div class="who" data-astro-cid-ypepf4gz> <h3 data-astro-cid-ypepf4gz>5Digital Street</h3> <p class="role" data-astro-cid-ypepf4gz>Full stack developer</p> </div> <p data-astro-cid-ypepf4gz>Django-backends voor andere bedrijven, waaronder de koppeling met een overheidsinstantie.</p> </li><li data-astro-cid-ypepf4gz> <span class="tile spin" style="--x:0;--y:2" aria-hidden="true"></span> <div class="who" data-astro-cid-ypepf4gz> <h3 data-astro-cid-ypepf4gz>Ualise, Rotterdam</h3> <p class="role" data-astro-cid-ypepf4gz>Full stack developer, eerst als stagiair</p> </div> <p data-astro-cid-ypepf4gz>PIFMAKER, een platform om documenten voor medisch onderzoek te schrijven. Ik leidde de overstap van Django-pagina&#39;s naar React en Next.js.</p> </li> </ol> </div> </section> <section class="posters" id="projects" aria-labelledby="posters-title" data-astro-cid-vxsezwn3> <div class="wrap intro" data-astro-cid-vxsezwn3> <h2 id="posters-title" data-astro-cid-vxsezwn3>Dingen die ik heb gebouwd</h2> <p data-astro-cid-vxsezwn3>Voor bedrijven, voor een zaalvoetbalclub en voor mezelf. Als er een webadres bij een poster staat, kun je hem omdraaien en erachter kijken.</p> </div> <ul class="wall" tabindex="0" aria-label="Projecten" data-astro-cid-vxsezwn3> <li data-astro-cid-vxsezwn3> <button class="poster" type="button" aria-pressed="false" data-poster disabled aria-label="Draai de poster van PIFMAKER om" style="--back:#a7d3fa" data-astro-cid-vxsezwn3> <span class="side front" data-astro-cid-vxsezwn3>  <img src="/Portfolio/_astro/deck-pifmaker.C5kcLUT8_ZuYO5B.webp" srcset="/Portfolio/_astro/deck-pifmaker.C5kcLUT8_Z2x2VVj.webp 300w, /Portfolio/_astro/deck-pifmaker.C5kcLUT8_ZS2jlh.webp 508w" alt sizes="300px" data-astro-cid-vxsezwn3="true" loading="lazy" decoding="async" width="646" height="1134"> </span> <span class="side back" data-astro-cid-vxsezwn3>  <img src="/Portfolio/_astro/pifmaker.pfC6UoEi_ZIqx1m.webp" alt="Homepage van PIFMAKER op een telefoon" data-astro-cid-vxsezwn3="true" loading="lazy" decoding="async" width="520" height="832"> </span> <i class="tape" data-astro-cid-vxsezwn3></i> </button> <h3 data-astro-cid-vxsezwn3>PIFMAKER</h3> <p data-astro-cid-vxsezwn3>Medisch onderzoek heeft documenten nodig die patiënten begrijpen. Bij Ualise in Rotterdam werkte ik aan de documentthema&#39;s, de export naar HTML en de login.</p> <p class="status" data-astro-cid-vxsezwn3> <a href="https://www.pifmaker.nl" data-astro-cid-vxsezwn3>pifmaker.nl</a> </p> </li><li data-astro-cid-vxsezwn3> <button class="poster" type="button" aria-pressed="false" data-poster disabled aria-label="Draai de poster van Directo Producciones om" style="--back:#2044d8" data-astro-cid-vxsezwn3> <span class="side front" data-astro-cid-vxsezwn3>  <img src="/Portfolio/_astro/deck-directo.FRF6ws-s_2qu0lR.webp" srcset="/Portfolio/_astro/deck-directo.FRF6ws-s_2iVrmv.webp 300w, /Portfolio/_astro/deck-directo.FRF6ws-s_2qu0lR.webp 508w" alt sizes="300px" data-astro-cid-vxsezwn3="true" loading="lazy" decoding="async" width="508" height="1512"> </span> <span class="side back" data-astro-cid-vxsezwn3>  <img src="/Portfolio/_astro/directo.BvJmCNju_ZCCjoL.webp" alt="Homepage van Directo Producciones op een telefoon" data-astro-cid-vxsezwn3="true" loading="lazy" decoding="async" width="520" height="1067"> </span> <i class="tape" data-astro-cid-vxsezwn3></i> </button> <h3 data-astro-cid-vxsezwn3>Directo Producciones</h3> <p data-astro-cid-vxsezwn3>Een tv-productiebedrijf. Ik heb hun site verhuisd van WordPress naar Astro op Cloudflare, met een beheerpaneel zodat ze hem zelf kunnen aanpassen. Elke dag is er een versleutelde back-up, en ik heb getest dat die terug te zetten is.</p> <p class="status" data-astro-cid-vxsezwn3> <a href="https://directoproducciones.com" data-astro-cid-vxsezwn3>directoproducciones.com</a> </p> </li><li data-astro-cid-vxsezwn3> <button class="poster" type="button" aria-pressed="false" data-poster disabled aria-label="Draai de poster van Big Vape om" style="--back:#1e9963" data-astro-cid-vxsezwn3> <span class="side front" data-astro-cid-vxsezwn3>  <img src="/Portfolio/_astro/deck-bigvape.B38nInO1_Z18KzPh.webp" srcset="/Portfolio/_astro/deck-bigvape.B38nInO1_w0xoA.webp 300w, /Portfolio/_astro/deck-bigvape.B38nInO1_Z1OCfH6.webp 508w" alt sizes="300px" data-astro-cid-vxsezwn3="true" loading="lazy" decoding="async" width="645" height="1134"> </span> <span class="side back" data-astro-cid-vxsezwn3>  <img src="/Portfolio/_astro/bigvape.DxAprRcg_j7fNT.webp" alt="De kassa van Big Vape: een bon met twee producten en het betaalscherm" data-astro-cid-vxsezwn3="true" loading="lazy" decoding="async" width="520" height="832"> </span> <i class="tape" data-astro-cid-vxsezwn3></i> </button> <h3 data-astro-cid-vxsezwn3>Big Vape</h3> <p data-astro-cid-vxsezwn3>Een vapewinkel met een toonbank en een webshop. Ik installeerde de nieuwe kassa, met bonnen en pakketten, en schreef het programma dat hem met de webshop verbindt. Ze delen één voorraad, en als de verbinding wegvalt, komt geen bestelling dubbel binnen.</p> <p class="status" data-astro-cid-vxsezwn3> <a href="https://bigvape.es" data-astro-cid-vxsezwn3>bigvape.es</a> </p> </li><li data-astro-cid-vxsezwn3> <button class="poster" type="button" aria-pressed="false" data-poster disabled aria-label="Draai de poster van Nazareno Dos Hermanas FS om" style="--back:#ffbc2d" data-astro-cid-vxsezwn3> <span class="side front" data-astro-cid-vxsezwn3>  <img src="/Portfolio/_astro/deck-nazareno.BpHo6TWx_h6MPE.webp" srcset="/Portfolio/_astro/deck-nazareno.BpHo6TWx_2pOhW.webp 300w, /Portfolio/_astro/deck-nazareno.BpHo6TWx_h6MPE.webp 496w" alt sizes="300px" data-astro-cid-vxsezwn3="true" loading="lazy" decoding="async" width="496" height="1512"> </span> <span class="side back" data-astro-cid-vxsezwn3>  <img src="/Portfolio/_astro/nazareno.CuwZY_sy_Z1mgWhY.webp" alt="Homepage van Nazareno Dos Hermanas FS op een telefoon" data-astro-cid-vxsezwn3="true" loading="lazy" decoding="async" width="520" height="1067"> </span> <i class="tape" data-astro-cid-vxsezwn3></i> </button> <h3 data-astro-cid-vxsezwn3>Nazareno Dos Hermanas FS</h3> <p data-astro-cid-vxsezwn3>De zaalvoetbalclub uit mijn stad. Nieuws, teams, uitslagen en een webshop. De club beheert alles zelf, en elke release controleert dat er geen data verloren is gegaan.</p> <p class="status" data-astro-cid-vxsezwn3> <a href="https://nazarenodoshermanasfs.com" data-astro-cid-vxsezwn3>nazarenodoshermanasfs.com</a> </p> </li><li data-astro-cid-vxsezwn3> <button class="poster" type="button" aria-pressed="false" data-poster disabled aria-label="Draai de poster van Webshop voor fingerboards om" style="--back:#1a1945" data-astro-cid-vxsezwn3> <span class="side front" data-astro-cid-vxsezwn3>  <img src="/Portfolio/_astro/deck-fingerboard.CMCWIkSb_24Q2KM.webp" srcset="/Portfolio/_astro/deck-fingerboard.CMCWIkSb_Z1FqNlH.webp 300w, /Portfolio/_astro/deck-fingerboard.CMCWIkSb_24Q2KM.webp 508w" alt sizes="300px" data-astro-cid-vxsezwn3="true" loading="lazy" decoding="async" width="508" height="1512"> </span> <span class="side back" data-astro-cid-vxsezwn3>  </span> <i class="tape" data-astro-cid-vxsezwn3></i> </button> <h3 data-astro-cid-vxsezwn3>Webshop voor fingerboards</h3> <p data-astro-cid-vxsezwn3>Fingerboards zijn skateboards voor twee vingers. Ik verkocht de mijne online in 22 landen, en daarna bouwde ik er een eigen webshop voor, in vijf talen. Als twee mensen tegelijk de laatste betalen, krijgt maar één persoon hem.</p> <p class="status" data-astro-cid-vxsezwn3> <span data-astro-cid-vxsezwn3>Privécode</span> </p> </li><li data-astro-cid-vxsezwn3> <button class="poster" type="button" aria-pressed="false" data-poster disabled aria-label="Draai de poster van Vergelijker van energietarieven om" style="--back:#ff681f" data-astro-cid-vxsezwn3> <span class="side front" data-astro-cid-vxsezwn3>  <img src="/Portfolio/_astro/deck-energy.C9XBVanN_1Bz17O.webp" srcset="/Portfolio/_astro/deck-energy.C9XBVanN_1NKL83.webp 300w, /Portfolio/_astro/deck-energy.C9XBVanN_1Bz17O.webp 494w" alt sizes="300px" data-astro-cid-vxsezwn3="true" loading="lazy" decoding="async" width="494" height="1512"> </span> <span class="side back" data-astro-cid-vxsezwn3>  </span> <i class="tape" data-astro-cid-vxsezwn3></i> </button> <h3 data-astro-cid-vxsezwn3>Vergelijker van energietarieven</h3> <p data-astro-cid-vxsezwn3>Voor een onafhankelijke energieadviseur. De berekening is geschreven in Rust en werkt in de browser zonder internet. Ik test met echte rekeningen, want een fout getal kost haar een klant.</p> <p class="status" data-astro-cid-vxsezwn3> <span data-astro-cid-vxsezwn3>Privécode</span> </p> </li><li data-astro-cid-vxsezwn3> <button class="poster" type="button" aria-pressed="false" data-poster disabled aria-label="Draai de poster van La Tierra del Toro om" style="--back:#ffffff" data-astro-cid-vxsezwn3> <span class="side front" data-astro-cid-vxsezwn3>  <img src="/Portfolio/_astro/deck-toro.DbSyd2xL_Z2br41V.webp" srcset="/Portfolio/_astro/deck-toro.DbSyd2xL_Z1tk0cn.webp 300w, /Portfolio/_astro/deck-toro.DbSyd2xL_Z2oRoiO.webp 508w" alt sizes="300px" data-astro-cid-vxsezwn3="true" loading="lazy" decoding="async" width="645" height="1134"> </span> <span class="side back" data-astro-cid-vxsezwn3>  <img src="/Portfolio/_astro/toro.DdT2hFaJ_ZJXEzE.webp" alt="Homepage van La Tierra del Toro op een telefoon" data-astro-cid-vxsezwn3="true" loading="lazy" decoding="async" width="520" height="933"> </span> <i class="tape" data-astro-cid-vxsezwn3></i> </button> <h3 data-astro-cid-vxsezwn3>La Tierra del Toro</h3> <p data-astro-cid-vxsezwn3>Een eigen Spaanse nieuwssite, met WordPress. In het archief staan meer dan 23.000 artikelen.</p> <p class="status" data-astro-cid-vxsezwn3> <a href="https://www.latierradeltoro.es" data-astro-cid-vxsezwn3>latierradeltoro.es</a> </p> </li><li data-astro-cid-vxsezwn3> <button class="poster" type="button" aria-pressed="false" data-poster disabled aria-label="Draai de poster van Neu Studio om" style="--back:#ffffff" data-astro-cid-vxsezwn3> <span class="side front" data-astro-cid-vxsezwn3>  <img src="/Portfolio/_astro/deck-neustudio.DwX8-T7t_Z1GFJzx.webp" srcset="/Portfolio/_astro/deck-neustudio.DwX8-T7t_LG1sy.webp 300w, /Portfolio/_astro/deck-neustudio.DwX8-T7t_Z1GFJzx.webp 494w" alt sizes="300px" data-astro-cid-vxsezwn3="true" loading="lazy" decoding="async" width="494" height="1512"> </span> <span class="side back" data-astro-cid-vxsezwn3>  <img src="/Portfolio/_astro/neustudio.BF4yDWe1_mmtJX.webp" alt="Homepage van Neu Studio op een telefoon" data-astro-cid-vxsezwn3="true" loading="lazy" decoding="async" width="520" height="1067"> </span> <i class="tape" data-astro-cid-vxsezwn3></i> </button> <h3 data-astro-cid-vxsezwn3>Neu Studio</h3> <p data-astro-cid-vxsezwn3>Een tattoostudio. De artiesten, hun werk en een knop om te boeken, in zwart, wit en één soort blauw.</p> <p class="status" data-astro-cid-vxsezwn3> <a href="https://neustudio.es" data-astro-cid-vxsezwn3>neustudio.es</a> </p> </li> </ul> <div class="wrap code" data-astro-cid-vxsezwn3> <h3 data-astro-cid-vxsezwn3>Code die je kunt lezen</h3> <ul data-astro-cid-vxsezwn3> <li data-astro-cid-vxsezwn3> <a href="https://github.com/jdds97/ShortenerURL" data-astro-cid-vxsezwn3>ShortenerURL</a> <p data-astro-cid-vxsezwn3>Korte links met Django REST Framework. Eén test stuurt 100 bezoeken tegelijk en telt ze.</p> </li><li data-astro-cid-vxsezwn3> <a href="https://github.com/jdds97/GestorTareas" data-astro-cid-vxsezwn3>GestorTareas</a> <p data-astro-cid-vxsezwn3>Een takenbeheerder met accounts, in Django en Next.js.</p> </li><li data-astro-cid-vxsezwn3> <a href="https://github.com/jdds97/tic-tac-toe" data-astro-cid-vxsezwn3>tic-tac-toe</a> <p data-astro-cid-vxsezwn3>Een klein spel in Next.js dat je partijen bewaart.</p> </li> </ul> </div> </section><script type="module">for(let e of document.querySelectorAll(`[data-poster]`))e.disabled=!e.querySelector(`.back img`),e.addEventListener(`click`,()=>{e.setAttribute(`aria-pressed`,String(e.getAttribute(`aria-pressed`)!==`true`))});</script> <section class="task block" id="how" aria-labelledby="task-title" data-astro-cid-zosxxm24> <div class="wrap" data-astro-cid-zosxxm24> <div class="words" data-astro-cid-zosxxm24> <h2 id="task-title" data-astro-cid-zosxxm24>Hoe een taak verloopt</h2> <p data-astro-cid-zosxxm24> Een regel wordt pas doorgestreept als iemand heeft gekeken. <span class="try" data-try hidden data-astro-cid-zosxxm24>Probeer de laatste maar door te strepen.</span> </p> </div> <div class="sheet" data-task="{&quot;missing&quot;:[&quot;Nog niet. Niemand heeft gezegd wat klaar betekent.&quot;,&quot;Nog niet. Hebben we het wel nodig?&quot;,&quot;Nog niet. We hebben het niet zien falen.&quot;,&quot;Nog niet. Het is nog steeds stuk.&quot;,&quot;Nog niet. Alleen de schrijver heeft gekeken.&quot;,&quot;Nog niet. Er staat dat het gelukt is. Is dat zo?&quot;],&quot;open&quot;:&quot;Weer open. Dat gebeurt.&quot;,&quot;done&quot;:&quot;Nu wel.&quot;}" data-astro-cid-zosxxm24> <ol data-astro-cid-zosxxm24> <li data-astro-cid-zosxxm24> <span class="box" aria-hidden="true" data-astro-cid-zosxxm24> <svg viewBox="0 0 24 24" data-astro-cid-zosxxm24><path d="M4 13l6 6L21 4" pathLength="1" data-astro-cid-zosxxm24></path></svg> </span> <div data-astro-cid-zosxxm24> <h3 data-astro-cid-zosxxm24> <span class="line" data-astro-cid-zosxxm24>Afspreken wat &#39;klaar&#39; is</span> <button type="button" data-step="0" aria-pressed="false" hidden data-astro-cid-zosxxm24> <span class="vh" data-astro-cid-zosxxm24>Doorstrepen: Afspreken wat &#39;klaar&#39; is</span> </button> </h3> <p data-astro-cid-zosxxm24>Iets wat je van buitenaf kunt zien, afgesproken vóór de eerste regel code.</p> </div> </li><li data-astro-cid-zosxxm24> <span class="box" aria-hidden="true" data-astro-cid-zosxxm24> <svg viewBox="0 0 24 24" data-astro-cid-zosxxm24><path d="M4 13l6 6L21 4" pathLength="1" data-astro-cid-zosxxm24></path></svg> </span> <div data-astro-cid-zosxxm24> <h3 data-astro-cid-zosxxm24> <span class="line" data-astro-cid-zosxxm24>Vragen of het nodig is</span> <button type="button" data-step="1" aria-pressed="false" hidden data-astro-cid-zosxxm24> <span class="vh" data-astro-cid-zosxxm24>Doorstrepen: Vragen of het nodig is</span> </button> </h3> <p data-astro-cid-zosxxm24>Ik wil altijd de beste versie van alles bouwen, dus ik vraag het vooral aan mezelf.</p> </div> </li><li data-astro-cid-zosxxm24> <span class="box" aria-hidden="true" data-astro-cid-zosxxm24> <svg viewBox="0 0 24 24" data-astro-cid-zosxxm24><path d="M4 13l6 6L21 4" pathLength="1" data-astro-cid-zosxxm24></path></svg> </span> <div data-astro-cid-zosxxm24> <h3 data-astro-cid-zosxxm24> <span class="line" data-astro-cid-zosxxm24>Het zien falen</span> <button type="button" data-step="2" aria-pressed="false" hidden data-astro-cid-zosxxm24> <span class="vh" data-astro-cid-zosxxm24>Doorstrepen: Het zien falen</span> </button> </h3> <p data-astro-cid-zosxxm24>Als ik niet kan uitleggen waarom het stukging, heb ik het niet opgelost.</p> </div> </li><li data-astro-cid-zosxxm24> <span class="box" aria-hidden="true" data-astro-cid-zosxxm24> <svg viewBox="0 0 24 24" data-astro-cid-zosxxm24><path d="M4 13l6 6L21 4" pathLength="1" data-astro-cid-zosxxm24></path></svg> </span> <div data-astro-cid-zosxxm24> <h3 data-astro-cid-zosxxm24> <span class="line" data-astro-cid-zosxxm24>Eén ding oplossen</span> <button type="button" data-step="3" aria-pressed="false" hidden data-astro-cid-zosxxm24> <span class="vh" data-astro-cid-zosxxm24>Doorstrepen: Eén ding oplossen</span> </button> </h3> <p data-astro-cid-zosxxm24>Eén branch, kleine commits en een test die eerst faalde en nu slaagt.</p> </div> </li><li data-astro-cid-zosxxm24> <span class="box" aria-hidden="true" data-astro-cid-zosxxm24> <svg viewBox="0 0 24 24" data-astro-cid-zosxxm24><path d="M4 13l6 6L21 4" pathLength="1" data-astro-cid-zosxxm24></path></svg> </span> <div data-astro-cid-zosxxm24> <h3 data-astro-cid-zosxxm24> <span class="line" data-astro-cid-zosxxm24>Iemand anders laten kijken</span> <button type="button" data-step="4" aria-pressed="false" hidden data-astro-cid-zosxxm24> <span class="vh" data-astro-cid-zosxxm24>Doorstrepen: Iemand anders laten kijken</span> </button> </h3> <p data-astro-cid-zosxxm24>De ene agent schrijft, de andere reviewt. Daarna review ik, en ik doe de merge.</p> </div> </li><li data-astro-cid-zosxxm24> <span class="box" aria-hidden="true" data-astro-cid-zosxxm24> <svg viewBox="0 0 24 24" data-astro-cid-zosxxm24><path d="M4 13l6 6L21 4" pathLength="1" data-astro-cid-zosxxm24></path></svg> </span> <div data-astro-cid-zosxxm24> <h3 data-astro-cid-zosxxm24> <span class="line" data-astro-cid-zosxxm24>Het teruglezen</span> <button type="button" data-step="5" aria-pressed="false" hidden data-astro-cid-zosxxm24> <span class="vh" data-astro-cid-zosxxm24>Doorstrepen: Het teruglezen</span> </button> </h3> <p data-astro-cid-zosxxm24>Een groene test of een merge bewijst het niet. Ik ga kijken naar het eindresultaat.</p> </div> </li> </ol> <p class="answer" role="status" data-answer data-astro-cid-zosxxm24></p> <p class="stamp" aria-hidden="true" data-astro-cid-zosxxm24>Klaar</p> </div> </div> </section><script type="module">var e=document.querySelector(`[data-task]`),t=e.querySelector(`[data-answer]`),n=[...e.querySelectorAll(`[data-step]`)],r=JSON.parse(e.dataset.task);document.querySelector(`#how [data-try]`).hidden=!1;for(let i of n){i.hidden=!1;let a=i.closest(`li`);a.addEventListener(`animationend`,()=>a.classList.remove(`no`)),i.addEventListener(`click`,()=>{let o=Number(i.dataset.step),s=n.findIndex(e=>e.getAttribute(`aria-pressed`)===`false`);if(i.getAttribute(`aria-pressed`)===`true`){for(let e of n.slice(o))e.setAttribute(`aria-pressed`,`false`),e.closest(`li`).classList.remove(`off`);e.classList.remove(`finished`),t.textContent=r.open}else if(o>s)a.classList.add(`no`),t.textContent=r.missing[s];else{i.setAttribute(`aria-pressed`,`true`),a.classList.add(`off`);let s=o===n.length-1;e.classList.toggle(`finished`,s),t.textContent=s?r.done:``}})}</script> <section class="agents" aria-labelledby="agents-title" data-astro-cid-24tx6ewc> <div class="wrap" data-astro-cid-24tx6ewc> <div class="words" data-astro-cid-24tx6ewc> <h2 id="agents-title" data-astro-cid-24tx6ewc>Drie agents zeggen dat het klaar is</h2> <p data-astro-cid-24tx6ewc>Ik werk elke dag met AI-agents. Ze schrijven snel en zijn altijd heel zeker. Een keer was een oplossing gebaseerd op een citaat uit een handleiding. Dat citaat bestond niet. Nu controleer ik de bron.</p> </div> <div class="desk" data-desk="{&quot;yes&quot;:&quot;Ja. Alles klaar, alles groen.&quot;,&quot;failing&quot;:&quot;O. Er faalt één test. Geef me een minuut.&quot;,&quot;never&quot;:&quot;Graag gedaan. We hebben de tests niet gedraaid.&quot;,&quot;now&quot;:&quot;En nu?&quot;,&quot;wait&quot;:&quot;Wacht. Is het klaar?&quot;}" data-astro-cid-24tx6ewc>  <img src="/Portfolio/_astro/robots.CM-Z0Tye_Z24UuhB.webp" srcset="/Portfolio/_astro/robots.CM-Z0Tye_Z27V0f9.webp 700w, /Portfolio/_astro/robots.CM-Z0Tye_Z24UuhB.webp 1069w" alt="Tekening van Jesús aan een bureau die met een vergrootglas een blad bekijkt, terwijl drie kleine robots wachten met hun bladen al afgevinkt" sizes="(max-width: 900px) 94vw, 1100px" data-astro-cid-24tx6ewc="true" loading="lazy" decoding="async" width="1069" height="569"> <p class="bubble" role="status" data-bubble hidden data-astro-cid-24tx6ewc></p> </div> <div class="controls" data-controls hidden data-astro-cid-24tx6ewc> <button class="button primary" type="button" data-say="ask" data-astro-cid-24tx6ewc>Is het klaar?</button> <button class="button" type="button" data-say="show" hidden data-astro-cid-24tx6ewc>Laat zien</button> <button class="button" type="button" data-say="trust" hidden data-astro-cid-24tx6ewc>Mooi, bedankt</button> </div> </div> </section><script type="module">var e=document.querySelector(`[data-desk]`),t=JSON.parse(e.dataset.desk),n=e.querySelector(`[data-bubble]`),r=e.parentElement.querySelector(`[data-controls]`),[i,a,o]=[`ask`,`show`,`trust`].map(e=>r.querySelector(`[data-say="${e}"]`));r.hidden=!1;var s=e=>{n.hidden=!1,n.textContent=e,n.classList.remove(`new`),n.offsetWidth,n.classList.add(`new`)},c=e=>{i.hidden=e,a.hidden=o.hidden=!e};i.addEventListener(`click`,()=>{s(t.yes),c(!0),a.focus()}),a.addEventListener(`click`,()=>{s(t.failing),c(!1),i.textContent=t.now,i.focus()}),o.addEventListener(`click`,()=>{s(t.never),c(!1),i.textContent=t.wait,i.focus()});</script> <section class="skills block" aria-labelledby="skills-title" data-astro-cid-2zwc476k> <div class="wrap" data-astro-cid-2zwc476k> <h2 id="skills-title" data-astro-cid-2zwc476k>Wat ik gebruik, en waarvoor</h2> <dl data-astro-cid-2zwc476k> <div data-astro-cid-2zwc476k> <dt data-astro-cid-2zwc476k>De service bouwen</dt> <dd data-astro-cid-2zwc476k>Python, FastAPI, Django, SQLAlchemy, PostgreSQL, pytest</dd> </div><div data-astro-cid-2zwc476k> <dt data-astro-cid-2zwc476k>Tussen services</dt> <dd data-astro-cid-2zwc476k>EventBridge en SQS, Redis, Celery, webhooks</dd> </div><div data-astro-cid-2zwc476k> <dt data-astro-cid-2zwc476k>In productie</dt> <dd data-astro-cid-2zwc476k>AWS, Terraform, Docker, GitLab CI, GitHub Actions</dd> </div><div data-astro-cid-2zwc476k> <dt data-astro-cid-2zwc476k>Wat mensen zien</dt> <dd data-astro-cid-2zwc476k>TypeScript, React, Next.js, Astro, Cloudflare Workers</dd> </div><div data-astro-cid-2zwc476k> <dt data-astro-cid-2zwc476k>Opleiding</dt> <dd data-astro-cid-2zwc476k>BSc in Software Development and Testing (UOC, UNED en Open Universiteit), in het Engels, nog bezig</dd> </div><div data-astro-cid-2zwc476k> <dt data-astro-cid-2zwc476k>Andere studies</dt> <dd data-astro-cid-2zwc476k>Ontwikkeling van webapplicaties, eindcijfer 10 van 10. Telecommunicatie-installaties</dd> </div><div data-astro-cid-2zwc476k> <dt data-astro-cid-2zwc476k>Talen</dt> <dd data-astro-cid-2zwc476k>Spaans, moedertaal. Engels, B2</dd> </div><div data-astro-cid-2zwc476k> <dt data-astro-cid-2zwc476k>Papieren</dt> <dd data-astro-cid-2zwc476k>EU-burger, geen visum nodig</dd> </div> </dl> </div> </section> <section class="me" id="me" aria-labelledby="me-title" data-astro-cid-x3iwlpm2> <div class="wrap" data-astro-cid-x3iwlpm2> <figure class="pop" style="--tilt:-9deg" data-astro-cid-x3iwlpm2>  <img src="/Portfolio/_astro/jesus.DOWXlNUy_Z20GWf5.webp" srcset="/Portfolio/_astro/jesus.DOWXlNUy_Z20GWf5.webp 1x, /Portfolio/_astro/jesus.DOWXlNUy_ZjvAu6.webp 1.5x" alt="Jesús, met kort krullend haar, een baard en een ronde bril" data-astro-cid-x3iwlpm2="true" loading="lazy" decoding="async" width="340" height="340"> <figcaption data-astro-cid-x3iwlpm2>De echte</figcaption> </figure> <div class="words" data-astro-cid-x3iwlpm2> <h2 id="me-title" data-astro-cid-x3iwlpm2>Als ik de laptop dichtdoe</h2> <p data-astro-cid-x3iwlpm2>Ik kom uit Dos Hermanas, naast Sevilla. Ik heb in Rotterdam gewoond en dat beviel me. Ik film en monteer wedstrijden van de zaalvoetbalclub uit mijn stad.</p><p data-astro-cid-x3iwlpm2>De lampen thuis werken met een printplaatje dat ik zelf heb ingesteld, en soms gaan ze zelfs meteen aan. Probeer deze.</p> <div class="wallswitch" data-switch="{&quot;fail&quot;:&quot;Niets. Dat gebeurt. Druk nog een keer.&quot;,&quot;off&quot;:&quot;Zo. Licht uit, bij de tweede poging.&quot;,&quot;on&quot;:&quot;En weer aan.&quot;}" hidden data-astro-cid-x3iwlpm2> <button type="button" role="switch" aria-checked="true" aria-label="Licht" data-astro-cid-x3iwlpm2><i data-astro-cid-x3iwlpm2></i></button> <p role="status" data-astro-cid-x3iwlpm2></p> </div> </div>  <img src="/Portfolio/_astro/luz.D8U4uxmR_FJmTR.webp" srcset="/Portfolio/_astro/luz.D8U4uxmR_FJmTR.webp 1x, /Portfolio/_astro/luz.D8U4uxmR_1KJHrV.webp 1.4x" alt="Tekening van Jesús op een trapje die een gloeilamp vervangt" data-astro-cid-x3iwlpm2="true" loading="lazy" decoding="async" width="300" height="969" class="lamp"> </div> </section><script type="module" src="/Portfolio/_astro/Me.astro_astro_type_script_index_0_lang.BA4EcoUZ.js"></script> <section class="arrival" aria-labelledby="arrival-title" style="--city:url(/Portfolio/_astro/holanda.vYVgSNCU_Z23eVJG.webp);--city-small:url(/Portfolio/_astro/holanda.vYVgSNCU_1QSpVF.webp)" data-astro-cid-klj2wxkb> <div class="moon" aria-hidden="true" data-astro-cid-klj2wxkb></div> <div class="wrap words" data-astro-cid-klj2wxkb> <div data-astro-cid-klj2wxkb> <h2 id="arrival-title" data-astro-cid-klj2wxkb>Aangekomen.</h2> <p data-astro-cid-klj2wxkb>Ik hou van productteams en van lang aan hetzelfde product werken. Heb je twee systemen die gelijk zouden moeten zijn en dat niet zijn, dan is dat nog beter.</p> <ul data-astro-cid-klj2wxkb> <li data-astro-cid-klj2wxkb><a class="button" href="https://www.linkedin.com/in/jesus-de-dios-sanchez" data-astro-cid-klj2wxkb>LinkedIn</a></li> <li data-astro-cid-klj2wxkb><a class="button" href="https://github.com/jdds97" data-astro-cid-klj2wxkb>GitHub</a></li> <li data-astro-cid-klj2wxkb><a class="button" href="/Portfolio/cv-jesus-de-dios.pdf" data-astro-cid-klj2wxkb>CV (PDF)</a></li> </ul> </div> <a class="envelope" href="mailto:jesusdediossanchez@gmail.com" data-envelope data-astro-cid-klj2wxkb> <span class="inside" data-astro-cid-klj2wxkb></span> <span class="letter" data-astro-cid-klj2wxkb><b data-astro-cid-klj2wxkb>Schrijf me</b> jesusdediossanchez<wbr data-astro-cid-klj2wxkb>@gmail.com</span> <svg class="pocket" viewBox="0 0 420 260" preserveAspectRatio="none" aria-hidden="true" data-astro-cid-klj2wxkb> <path d="M3 3 L210 150 L417 3 V245 Q417 257 405 257 H15 Q3 257 3 245 Z" fill="#fff" stroke="#17123a" stroke-width="6" stroke-linejoin="round" data-astro-cid-klj2wxkb></path> <path d="M8 253 L160 118 M412 253 L260 118" stroke="#17123a" stroke-width="5" stroke-linecap="round" data-astro-cid-klj2wxkb></path> </svg> <svg class="flap" viewBox="0 0 420 160" preserveAspectRatio="none" aria-hidden="true" data-astro-cid-klj2wxkb> <path d="M3 3 H417 L222 150 Q210 158 198 150 Z" fill="#fff" stroke="#17123a" stroke-width="6" stroke-linejoin="round" data-astro-cid-klj2wxkb></path> <circle cx="210" cy="136" r="21" fill="#ff6a1f" stroke="#17123a" stroke-width="6" data-astro-cid-klj2wxkb></circle> </svg> </a> </div> <div class="canal" aria-hidden="true" data-astro-cid-klj2wxkb> <div class="city" data-astro-cid-klj2wxkb></div> <div class="street" data-astro-cid-klj2wxkb></div> <div class="water" data-astro-cid-klj2wxkb><div class="city" data-astro-cid-klj2wxkb></div></div>  <img src="/Portfolio/_astro/viajero.BcXqiGJb_Z1AJxWu.webp" srcset="/Portfolio/_astro/viajero.BcXqiGJb_Z1AJxWu.webp 1x, /Portfolio/_astro/viajero.BcXqiGJb_1wIdPN.webp 1.4x" alt data-astro-cid-klj2wxkb="true" loading="lazy" decoding="async" width="420" height="472" class="walker"> </div> </section><script type="module" src="/Portfolio/_astro/Arrival.astro_astro_type_script_index_0_lang.aWgvvJDr.js"></script>  </main> <div class="trip" aria-hidden="true"><span><img src="/Portfolio/_astro/viajero.BcXqiGJb_2XCJo.webp" width="52" height="58" alt=""></span></div> <footer class="site-footer"> <div class="wrap"> <p>Door mij gemaakt met Astro. De tekeningen komen uit het beeldmodel van Google, en de getekende Jesús is knapper dan ik.</p> <p><a href="https://github.com/jdds97/Portfolio">Bekijk de code</a></p> </div> </footer><script type="module" src="/Portfolio/_astro/Layout.astro_astro_type_script_index_0_lang.wjtHVz2a.js"></script> </body> </html>
