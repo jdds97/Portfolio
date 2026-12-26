@@ -1,1 +1,0 @@
-import{n as e}from"./motion.CYu8YKQJ.js";var t=document.querySelector(`[data-envelope]`);t.getBoundingClientRect().top>innerHeight&&(t.classList.add(`closed`),e(t,()=>t.classList.remove(`closed`),.9));
