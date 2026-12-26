@@ -56,7 +56,7 @@ test('the envelopes of the canal escape the global max-width, which would make t
 
 test('what only works with JavaScript is hidden until it runs', () => {
 	const { html } = pages[0];
-	for (const hook of ['data-lights', 'data-drop', 'data-fix', 'data-controls', 'data-switch', 'data-panel', 'data-try']) {
+	for (const hook of ['data-lights', 'data-drop', 'data-fix', 'data-controls', 'data-switch', 'data-panel', 'data-try', 'data-techno']) {
 		const tag = html.match(new RegExp(`<[^>]*\\s${hook}\\b[^>]*>`))?.[0] ?? '';
 		assert.match(tag, /\shidden\b/, hook);
 	}

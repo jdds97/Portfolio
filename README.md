@@ -48,6 +48,7 @@ Some decisions, and why:
 - Everything works with the keyboard, and changes are announced to screen readers.
 - The first visit follows the language of the browser. If you choose another one, the page remembers it.
 - The bulb in the header turns off the lights.
+- Nothing makes a sound by itself. The techno in the last section starts with a button, and it stops when you leave that part.
 
 ## Run it
 
