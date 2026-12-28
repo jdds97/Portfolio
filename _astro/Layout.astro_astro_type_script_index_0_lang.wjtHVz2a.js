@@ -1,1 +1,0 @@
-import"./lights.u6RpNU9u.js";for(let e of document.querySelectorAll(`[data-lang]`)){let t=()=>{try{localStorage.setItem(`lang`,e.dataset.lang)}catch{}};e.addEventListener(`click`,t),e.addEventListener(`auxclick`,e=>e.button===1&&t())}
