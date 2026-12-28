@@ -17,17 +17,23 @@ if (hero) {
 	const note = $('.note');
 	const finger = $('.finger');
 	const message = $('.message');
-	const pieces = [...hero.querySelectorAll('[data-piece]')];
-	const piece = (id: string) => pieces.find((el) => (el as HTMLElement).dataset.piece === id);
+	/** Every piece and its room, which is lit when the booking gets there. */
+	const pieces = [...hero.querySelectorAll('[data-piece], [data-room]')];
+	const mark = (id: string, name: 'on' | 'broken') => {
+		for (const el of hero.querySelectorAll(`[data-piece=${id}], [data-room=${id}]`)) {
+			el.classList.remove('on', 'broken');
+			el.classList.add(name);
+		}
+	};
 
 	// In the units of the drawing.
 	const SPOT: Record<Place | 'button', [number, number]> = {
-		button: [120, 281],
-		code: [326, 122],
-		data: [566, 122],
-		queue: [566, 332],
-		notices: [326, 332],
-		phone: [130, 366],
+		button: [120, 327],
+		code: [344, 206],
+		data: [548, 404],
+		queue: [440, 404],
+		notices: [318, 404],
+		phone: [130, 428],
 	};
 	const at = ([x, y]: [number, number], more = '') => `translate(${x}px, ${y}px) ${more}`;
 	const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
@@ -47,12 +53,11 @@ if (hero) {
 		for (const el of pieces) el.classList.remove('on', 'broken');
 	};
 	const light = (id: string) => {
-		const el = piece(id);
-		el?.classList.remove('broken');
-		el?.classList.add('on');
-		if (el && !calm.matches) {
+		mark(id, 'on');
+		const thing = hero.querySelector(`[data-piece=${id}] .thing`);
+		if (thing && !calm.matches) {
 			const bump = ['none', 'scale(1.16, 0.9)', 'scale(0.95, 1.08)', 'none'].map((transform) => ({ transform }));
-			el.querySelector('.thing')!.animate(bump, { duration: 380 });
+			thing.animate(bump, { duration: 380 });
 		}
 	};
 
@@ -61,7 +66,7 @@ if (hero) {
 		const gone = () => mine !== turn;
 		clean();
 		state('wait');
-		if (broken) piece('notices')!.classList.add('broken');
+		if (broken) mark('notices', 'broken');
 		let from: Place | 'button' = 'button';
 		for (const step of route(broken)) {
 			says.textContent = words.says[step.say];
@@ -72,7 +77,12 @@ if (hero) {
 						[
 							{ opacity: 1, transform: at(SPOT[from]) },
 							// Out of the phone by the pipe, not over the machine.
-							...(from === 'button' ? [{ opacity: 1, transform: at([238, 122]), offset: 0.6 }] : []),
+							...(from === 'button' ? [{ opacity: 1, transform: at([238, 206]), offset: 0.6 }] : []),
+							// Behind him, and down to the ground floor.
+							...(step.place === 'data' ? [
+								{ opacity: 1, transform: at([602, 206]), offset: 0.55 },
+								{ opacity: 1, transform: at([602, 404]), offset: 0.9 },
+							] : []),
 							{ opacity: phone ? 0 : 1, transform: at(SPOT[step.place], phone ? 'scale(0.4)' : '') },
 						],
 						{ duration: calm.matches ? 1 : 640, easing: 'ease-in-out', fill: 'forwards' },
@@ -102,7 +112,7 @@ if (hero) {
 		turn++;
 		demo = 'over';
 		clean();
-		for (const { place } of route(false)) piece(place)?.classList.add('on');
+		for (const { place } of route(false)) mark(place, 'on');
 		message.classList.add('on');
 		state('free');
 		says.textContent = words.yours;
@@ -122,10 +132,10 @@ if (hero) {
 		await finger
 			.animate(
 				[
-					{ opacity: 0, transform: at([190, 400]) },
-					{ opacity: 1, transform: at([128, 296]), offset: 0.65 },
-					{ opacity: 1, transform: at([128, 296], 'scale(0.88)'), offset: 0.85 },
-					{ opacity: 0, transform: at([170, 360]) },
+					{ opacity: 0, transform: at([190, 470]) },
+					{ opacity: 1, transform: at([128, 342]), offset: 0.65 },
+					{ opacity: 1, transform: at([128, 342], 'scale(0.88)'), offset: 0.85 },
+					{ opacity: 0, transform: at([170, 420]) },
 				],
 				{ duration: 1500, easing: 'ease-in-out' },
 			)
@@ -161,6 +171,8 @@ if (hero) {
 	} else {
 		smash.hidden = false;
 		says.textContent = words.start;
+		// The lights are on until somebody presses.
+		for (const { place } of route(false)) if (place !== 'phone') mark(place, 'on');
 		state('free');
 		whileVisible($('.machine'), (visible) => {
 			if (visible && demo === 'waiting') show();

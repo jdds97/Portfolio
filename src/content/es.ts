@@ -27,7 +27,7 @@ export const es: Text = {
 		title: 'Tú pulsas un botón. Yo construyo lo que pasa detrás.',
 		lead: 'Soy Jesús de Dios, de Sevilla. Diseño y construyo backend con Python y AWS, y me aseguro de que nada se pierda por el camino.',
 		cv: 'Mi CV (PDF, en inglés)',
-		alt: 'Un móvil con un botón para reservar un piso. Detrás, unidos por tuberías: mi código, los datos, la cola y los avisos, con Jesús y su portátil en medio',
+		alt: 'Un móvil con un botón para reservar un piso. Detrás, una casa de Sevilla abierta por delante: arriba, Jesús y su código; abajo, los datos, la cola y los avisos, todo unido por tuberías',
 		flat: 'Piso en Sevilla',
 		book: 'Reservar',
 		booked: 'Reservado',

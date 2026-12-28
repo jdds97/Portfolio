@@ -4,7 +4,7 @@
 
 I'm Jesús de Dios, a software engineer who works on backend and architecture. A list of technologies says little about how somebody works, so this page lets you try the ideas behind my projects. You press a button, and I build what happens behind it.
 
-![Somebody presses Book on a phone. The booking goes through my code, the data, the queue and the notices. Then a piece breaks, the message waits, and I fix it](docs/hero.webp)
+![Somebody presses Book on a phone. Behind it, a house in Seville with its front open: each room is lit when the booking gets there. Then the notices break, the message waits, and I fix it](docs/hero.webp)
 
 ## Things to try
 

@@ -26,7 +26,7 @@ export const en = {
 		title: 'You press a button. I build what happens behind it.',
 		lead: "I'm Jesús de Dios, from Seville. I design and build backend systems with Python and AWS, and I make sure nothing gets lost on the way.",
 		cv: 'My CV (PDF)',
-		alt: 'A phone with a button to book a flat. Behind it, joined by pipes: my code, the data, the queue and the notices, with Jesús and his laptop in the middle',
+		alt: 'A phone with a button to book a flat. Behind it, a house in Seville with its front open: upstairs, Jesús and his code; downstairs, the data, the queue and the notices, all joined by pipes',
 		flat: 'Flat in Seville',
 		book: 'Book',
 		booked: 'Booked',

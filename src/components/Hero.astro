@@ -3,16 +3,19 @@ import { getImage } from 'astro:assets';
 import broadcast from '../assets/art/things/broadcast.webp';
 import database from '../assets/art/things/database.webp';
 import laptop from '../assets/art/laptop.webp';
+import roof from '../assets/art/roof.webp';
 import queue from '../assets/art/things/queue.webp';
-import sevilla from '../assets/art/sevilla.webp';
+import street from '../assets/art/street.webp';
+import giralda from '../assets/art/giralda.webp';
 import type { Text } from '../content/index.ts';
 import { withBase } from '../lib/url.ts';
 
 const { t, job, email } = Astro.props as { t: Text['hero']; job: string; email: string };
 
-const [big, small, him, db, box, horn] = await Promise.all([
-	getImage({ src: sevilla, width: 3398, format: 'webp', quality: 78 }),
-	getImage({ src: sevilla, width: 1700, format: 'webp', quality: 68 }),
+const [houses, tower, tiles, him, db, box, horn] = await Promise.all([
+	getImage({ src: street, width: 1800, format: 'webp', quality: 76 }),
+	getImage({ src: giralda, height: 1000, format: 'webp', quality: 76 }),
+	getImage({ src: roof, width: 912, format: 'webp', quality: 80 }),
 	getImage({ src: laptop, height: 460, format: 'webp', quality: 80 }),
 	getImage({ src: database, height: 200, format: 'webp', quality: 80 }),
 	getImage({ src: queue, height: 200, format: 'webp', quality: 80 }),
@@ -24,35 +27,46 @@ const draw = (image: { src: string }, { width, height }: { width: number; height
 	const w = Math.round((h * width) / height);
 	return { href: image.src, x: x - w / 2, y: y - h / 2, width: w, height: h };
 };
+// The house is open at the front: one room for each piece. The light goes on when the booking gets there.
 const PIECES = [
-	{ id: 'code', x: 326, y: 122, label: 58 },
-	{ id: 'data', x: 566, y: 122, label: 58, image: draw(db, database, 566, 124, 100) },
-	{ id: 'queue', x: 566, y: 332, label: 414, image: draw(box, queue, 566, 328, 104) },
-	{ id: 'notices', x: 326, y: 332, label: 414, image: draw(horn, broadcast, 326, 330, 98) },
+	{ id: 'code', x: 344, y: 206, label: 118, room: [262, 80, 356, 218], light: '#a9d3ff' },
+	{ id: 'data', x: 549, y: 404, label: 338, room: [506, 312, 112, 156], light: '#ff6a1f', image: draw(db, database, 548, 404, 92) },
+	{ id: 'queue', x: 440, y: 404, label: 338, room: [384, 312, 112, 156], light: '#58c98f', image: draw(box, queue, 440, 403, 100) },
+	{ id: 'notices', x: 318, y: 404, label: 338, room: [262, 312, 112, 156], light: '#ffbf2b', image: draw(horn, broadcast, 318, 405, 94) },
 ] as const;
 ---
 
-<link rel="preload" as="image" href={small.src} media="(max-width: 820px)" fetchpriority="high" />
-<link rel="preload" as="image" href={big.src} media="(min-width: 821px)" fetchpriority="high" />
+<link rel="preload" as="image" href={houses.src} fetchpriority="high" />
 
-<section class="hero" aria-labelledby="hero-title" data-words={JSON.stringify(t)} style={`--city:url(${big.src});--city-small:url(${small.src})`}>
+<section class="hero" aria-labelledby="hero-title" data-words={JSON.stringify(t)} style={`--houses:url(${houses.src});--giralda:url(${tower.src})`}>
 	<div class="sky" aria-hidden="true">
 		<div class="sun"></div>
-		<div class="city"></div>
+		<div class="tower"></div>
+		<div class="street"></div>
 		<div class="ground"><i></i></div>
 	</div>
 	<div class="wrap">
 		<div class="words">
 			<p class="job">{job}</p>
-			<h1 id="hero-title">{t.title}</h1>
+			<h1 id="hero-title">{t.title.split(/(?<=\.) /).map((sentence) => <span>{sentence} </span>)}</h1>
 		</div>
 		<div class="stage">
 			<div class="machine">
-				<svg viewBox="0 0 640 440" role="img" aria-label={t.alt} stroke-linejoin="round" stroke-linecap="round">
-					<rect class="panel" x="248" y="6" width="386" height="428" rx="22" stroke-width="6"></rect>
+				<svg viewBox="0 0 640 512" role="img" aria-label={t.alt} stroke-linejoin="round" stroke-linecap="round">
+					<g class="house">
+						<path class="ink" d="M576-14V20M552-6l48-10M558-14l6 12M580-19l6 12M594-22l6 12" fill="none" stroke-width="4"></path>
+						<path class="ink wall" d="M494 30v-34h34v34z" stroke-width="5"></path>
+						<path class="ink wall" d="M487-14h48v11h-48z" stroke-width="5"></path>
+						<rect class="ink wall" x="250" y="66" width="380" height="430" stroke-width="6"></rect>
+						<rect class="ink" x="247" y="476" width="386" height="30" fill="#1f45d8" stroke-width="6"></rect>
+						<image href={tiles.src} x="234" y="4" width="412" height="68"></image>
+					</g>
+					{PIECES.map(({ id, room: [x, y, width, height], light }) => (
+						<rect class="ink room" data-room={id} {...{ x, y, width, height }} style={`--light:${light}`} stroke-width="5" />
+					))}
 					<g fill="none" stroke-linejoin="round">
-						<path class="ink" d="M222 122H566V334H222" stroke-width="24"></path>
-						<path d="M222 122H566V334H222" stroke="#6d64b8" stroke-width="13"></path>
+						<path class="ink" d="M222 206H602V404H222" stroke-width="20"></path>
+						<path d="M222 206H602V404H222" stroke="#8f87d6" stroke-width="10"></path>
 					</g>
 					{
 						PIECES.map((piece) => (
@@ -61,8 +75,8 @@ const PIECES = [
 									{'image' in piece ? (
 										<image {...piece.image} />
 									) : (
-										<g class="ink" stroke-width="6">
-											<path d="M312 160h28l6 18h-40z" fill="#a9d3ff" />
+										<g class="ink" stroke-width="6" transform="translate(-24 68) scale(1.13)">
+											<path d="M312 160h28l6 18h-40z" fill="#fff" />
 											<rect x="270" y="80" width="112" height="82" rx="10" fill="#ff6a1f" />
 											<rect x="281" y="91" width="90" height="60" rx="4" fill="#17123a" />
 											<path d="M307 108l-14 13 14 13M345 108l14 13-14 13M332 105l-12 32" fill="none" stroke="#7ff0b8" />
@@ -70,38 +84,38 @@ const PIECES = [
 									)}
 								</g>
 								<g class="fault">
-									<circle class="ink" cx={piece.x + 42} cy={piece.y - 38} r="22" fill="#e5342c" stroke-width="5" />
-									<path d={`M${piece.x + 34} ${piece.y - 46}l16 16m0-16-16 16`} stroke="#fff" stroke-width="6" />
+									<circle class="ink" cx={piece.x + 34} cy={piece.y - 22} r="21" fill="#e5342c" stroke-width="5" />
+									<path d={`M${piece.x + 26} ${piece.y - 30}l16 16m0-16-16 16`} stroke="#fff" stroke-width="6" />
 								</g>
-								<text class="name" x={piece.x} y={piece.label} text-anchor="middle">
+								<text class="name" x={piece.id === 'code' ? 276 : piece.x} y={piece.label} text-anchor={piece.id === 'code' ? 'start' : 'middle'} style={piece.id !== 'code' && t.pieces[piece.id].length > 8 ? 'font-size:17.5px' : undefined}>
 									{t.pieces[piece.id]}
 								</text>
 							</g>
 						))
 					}
 					<g class="him">
-						<image {...draw(him, laptop, 446, 236, 196)}></image>
+						<image {...draw(him, laptop, 498, 192, 208)}></image>
 					</g>
-					<g class="keys" fill="none" stroke="#7ff0b8" stroke-width="6">
-						<path d="M370 156l-10 10 10 10M516 156l10 10-10 10"></path>
+					<g class="keys" fill="none" stroke="#17123a" stroke-width="7">
+						<path d="M424 120l-10 10 10 10M574 120l10 10-10 10"></path>
 					</g>
 					<g>
-						<rect class="ink" x="10" y="16" width="220" height="408" rx="32" fill="#17123a" stroke-width="5"></rect>
-						<rect x="21" y="29" width="198" height="382" rx="21" fill="#fff"></rect>
+						<rect class="ink" x="10" y="16" width="220" height="482" rx="34" fill="#17123a" stroke-width="5"></rect>
+						<rect x="21" y="29" width="198" height="456" rx="23" fill="#fff"></rect>
 						<rect x="92" y="36" width="56" height="11" rx="5.5" fill="#17123a"></rect>
-						<rect x="33" y="60" width="174" height="104" rx="13" fill="#a9d3ff"></rect>
-						<path class="ink" d="M78 146v-38l42-30 42 30v38z" fill="#ff6a1f" stroke-width="6"></path>
-						<rect class="ink" x="108" y="118" width="24" height="28" fill="#fff" stroke-width="5"></rect>
-						<text class="flat" x="34" y="196" textLength={t.flat.length > 14 ? 172 : undefined}>{t.flat}</text>
-						<path d="M37 218h104" stroke="#c9c6dd" stroke-width="10"></path>
+						<rect x="33" y="60" width="174" height="138" rx="13" fill="#a9d3ff"></rect>
+						<path class="ink" d="M70 180v-46l50-36 50 36v46z" fill="#ff6a1f" stroke-width="6"></path>
+						<rect class="ink" x="106" y="146" width="28" height="34" fill="#fff" stroke-width="5"></rect>
+						<text class="flat" x="34" y="232" textLength={t.flat.length > 14 ? 172 : undefined}>{t.flat}</text>
+						<path d="M37 255h104" stroke="#c9c6dd" stroke-width="10"></path>
 						<g class="press">
-							<rect class="ink" x="31" y="242" width="178" height="78" rx="18" stroke-width="6"></rect>
-							<text class="ask" x="120" y="290" text-anchor="middle">{t.book}</text>
-							<text class="yes" x="120" y="290" text-anchor="middle">{t.booked}</text>
+							<rect class="ink" x="31" y="284" width="178" height="86" rx="18" stroke-width="6"></rect>
+							<text class="ask" x="120" y="336" text-anchor="middle">{t.book}</text>
+							<text class="yes" x="120" y="336" text-anchor="middle">{t.booked}</text>
 						</g>
 						<g class="message">
-							<path class="ink" d="M45 338h150a14 14 0 0 1 14 14v34a14 14 0 0 1-14 14H45a14 14 0 0 1-14-14v-34a14 14 0 0 1 14-14z" fill="#a9d3ff" stroke-width="5"></path>
-							<text x="120" y="377" text-anchor="middle">{t.message}</text>
+							<path class="ink" d="M45 392h150a14 14 0 0 1 14 14v44a14 14 0 0 1-14 14H45a14 14 0 0 1-14-14v-44a14 14 0 0 1 14-14z" fill="#a9d3ff" stroke-width="5"></path>
+							<text x="120" y="435" text-anchor="middle">{t.message}</text>
 						</g>
 					</g>
 					<g class="note">
@@ -132,14 +146,28 @@ const PIECES = [
 
 <style>
 	.hero {
-		--curb: clamp(36px, 5svh, 52px);
-		--road: 104px;
+		/* Everything is measured with the width and with the height of the window. */
+		/* The words and the machine start at the same height and stand on the same ground. */
+		--tall: 0.8; /* 512 / 640 */
+		--machine: min(
+			(min(100vw, var(--wide)) - 2 * var(--gutter)) * 0.57,
+			(var(--room) - var(--road) - 24px) / var(--tall)
+		);
+		--long: 11.3;
+		--room: max(482px, 100svh - 72px - var(--bar, 0px));
+		--curb: clamp(30px, var(--room) * 0.055, 62px);
+		--road: clamp(80px, var(--room) * 0.142, 140px);
 		--ground: calc(var(--curb) + var(--road));
-		--room: calc(100svh - 72px - var(--bar, 0px));
+		--town: clamp(40px, var(--room) * 0.24 - 78px, 200px);
+		/* The free space at each side of the content. */
+		--side: calc(max(0px, (100vw - var(--wide)) / 2) + var(--gutter));
 		position: relative;
 		overflow: clip;
 		background: var(--sky);
 		color: var(--on-sky);
+	}
+	:global([lang='nl']) .hero {
+		--long: 12.3;
 	}
 	:global(.notice ~ main) .hero {
 		--bar: 46px;
@@ -150,22 +178,35 @@ const PIECES = [
 	}
 	.sun {
 		position: absolute;
-		right: 5vw;
-		bottom: calc(var(--ground) + 20svh);
-		width: 48svh;
+		right: calc(var(--side) - 25svh);
+		bottom: calc(var(--ground) + 24svh);
+		width: 46svh;
 		aspect-ratio: 1;
 		border-radius: 50%;
 		background: var(--sun);
 		transition: background-color 500ms, transform 900ms var(--out);
 	}
 	:global([data-night]) .sun {
-		transform: translate(3vw, -14svh) scale(0.36);
+		transform: translate(-6svh, -14svh) scale(0.36);
 	}
-	.city {
+	/* It stands at the edge, behind the machine and never behind the words. */
+	.tower {
+		--high: calc((var(--room) - var(--ground)) * 0.93);
+		position: absolute;
+		right: max(6px, (var(--side) - var(--high) * 0.23) / 2);
+		bottom: calc(var(--ground) - 4px);
+		width: calc(var(--high) * 0.23);
+		height: var(--high);
+		background: var(--giralda) center / 100% 100% no-repeat;
+		filter: brightness(var(--dim));
+		transition: filter 500ms;
+	}
+	/* Low houses: the words end over their roofs. */
+	.street {
 		position: absolute;
 		inset: auto 0 var(--ground);
-		height: 56svh;
-		background: var(--city) right -2vw bottom / auto 100% repeat-x;
+		height: var(--town);
+		background: var(--houses) left bottom / auto 100% repeat-x;
 		filter: brightness(var(--dim));
 		transition: filter 500ms;
 	}
@@ -185,51 +226,63 @@ const PIECES = [
 	}
 	.wrap {
 		position: relative;
-		display: grid;
-		grid-template: 'words stage' auto 'more stage' 1fr / minmax(0, 1fr) auto;
-		column-gap: clamp(28px, 4vw, 64px);
-		min-height: clamp(600px, var(--room), 1000px);
+		display: flex;
+		flex-direction: column;
+		width: min(100%, var(--wide));
+		min-height: var(--room);
+	}
+	/* The words go down to the height of the phone, but only if they still end over the roofs. */
+	.wrap::before {
+		content: '';
+		flex: 1000 0 10px;
+		max-height: calc(var(--room) - var(--road) - var(--machine) * var(--tall));
+	}
+	.wrap::after {
+		content: '';
+		flex: 1 0 calc(var(--ground) + var(--town) + 6px);
+	}
+	.words,
+	.more {
+		width: calc(100% - var(--machine) - clamp(28px, 4vw, 72px));
 	}
 	.words {
-		grid-area: words;
-		padding-top: clamp(24px, 6svh, 64px);
+		/* Level with the top of the phone. */
+		padding-top: calc(var(--machine) * 0.014);
+		container-type: inline-size;
 	}
 	.job {
 		max-width: none;
 		font-weight: 650;
-		font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem);
+		font-size: clamp(0.9375rem, min(100cqi / 22.8, var(--room) * 0.029), 1.625rem);
 	}
 	h1 {
-		margin-top: 10px;
-		font-size: clamp(2.25rem, min(0.4rem + 3.7vw, 7.6svh), 4.5rem);
+		margin-top: 0.18em;
+		/* Two lines for each sentence, or three in all when the window is wide and low. */
+		font-size: clamp(2rem, min(9.2cqi, max(var(--room) * 0.074, min(100cqi / var(--long), var(--room) * 0.088))), 7rem);
 		line-height: 1;
 	}
-	/* Longer words, smaller letters. */
-	:global(:is([lang='es'], [lang='nl'])) h1 {
-		font-size: clamp(2.125rem, min(0.5rem + 3.1vw, 6.8svh), 4rem);
-	}
-	.more {
-		grid-area: more;
-		padding-bottom: calc(var(--ground) + 24px);
+	h1 span {
+		display: block;
+		text-wrap: balance;
 	}
 	.lead {
 		max-width: 30em;
-		margin-top: 18px;
-		font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.3125rem);
+		margin-top: clamp(10px, var(--room) * 0.024, 26px);
+		font-size: clamp(1.0625rem, min(0.9rem + 0.45vw, var(--room) * 0.03), 1.75rem);
 		font-weight: 500;
-		line-height: 1.45;
+		line-height: 1.4;
 	}
 	.actions {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 12px;
-		margin-top: 22px;
+		margin-top: clamp(14px, var(--room) * 0.028, 30px);
 	}
 	.stage {
-		grid-area: stage;
-		align-self: end;
-		/* As wide as the page allows, and never higher than the sky. */
-		width: min(46vw, 760px, calc((clamp(600px, var(--room), 1000px) - var(--road) - 28px) * 1.45));
+		position: absolute;
+		right: var(--gutter);
+		bottom: 0;
+		width: var(--machine);
 	}
 	.machine {
 		position: relative;
@@ -245,17 +298,23 @@ const PIECES = [
 	.ink {
 		stroke: #17123a;
 	}
-	.panel {
-		fill: #2a2456;
-		stroke: #17123a;
+	.wall {
+		fill: #fff;
 	}
-	:global([data-night]) .panel {
-		fill: #14103a;
-		stroke: #6d64b8;
+	:global([data-night]) .wall {
+		fill: #b9b3e6;
+	}
+	.room {
+		fill: var(--light);
+		transition: fill 260ms;
 	}
 	.name {
-		fill: #fff;
-		font-size: 23px;
+		fill: #17123a;
+		font-size: 20px;
+		transition: fill 260ms;
+	}
+	[data-piece='code'] .name {
+		font-size: 25px;
 	}
 	.flat {
 		fill: #17123a;
@@ -296,8 +355,18 @@ const PIECES = [
 	}
 	/* Only the script makes the machine wait. Without it, everything has already happened. */
 	:global(.js) .hero {
+		/* Lights off until the booking gets to the room. */
 		& .piece:not(.on, .broken) .thing {
-			filter: brightness(0.62) saturate(0.7);
+			filter: brightness(0.5) saturate(0.7);
+		}
+		& .room:not(.on) {
+			fill: #2a2456;
+		}
+		& .room.broken {
+			fill: #7d1b2c;
+		}
+		& .piece:not(.on) .name {
+			fill: #fff;
 		}
 		& .message:not(.on) {
 			opacity: 0;
@@ -329,9 +398,9 @@ const PIECES = [
 	.book {
 		position: absolute;
 		left: 4.2%;
-		top: 53%;
+		top: 53.5%;
 		width: 29.2%;
-		height: 22%;
+		height: 20.5%;
 		border: 0;
 		border-radius: 3cqi;
 		background: none;
@@ -379,7 +448,7 @@ const PIECES = [
 			transition: opacity 200ms;
 		}
 		@supports (animation-timeline: scroll()) {
-			.city {
+			.tower {
 				animation: slide linear both;
 				animation-timeline: scroll(root);
 				animation-range: 0 100svh;
@@ -411,12 +480,44 @@ const PIECES = [
 	}
 	@keyframes slide {
 		to {
-			translate: 0 6svh;
+			translate: 0 9svh;
 		}
 	}
 	@keyframes set {
 		to {
 			translate: 0 34svh;
+		}
+	}
+	@media (max-width: 1300px) {
+		.hero {
+			--town: 44px;
+		}
+	}
+	/* Tablets on their side: the words need the place of the houses. */
+	@media (min-width: 901px) and (max-width: 1180px) {
+		.hero {
+			--town: 0px;
+		}
+		.street {
+			display: none;
+		}
+	}
+	@media (min-width: 901px) and (max-width: 1080px) {
+		h1 {
+			font-size: clamp(1.875rem, 8.2cqi, 3rem);
+		}
+		.lead {
+			margin-top: 8px;
+			font-size: 1rem;
+			line-height: 1.35;
+		}
+		.actions {
+			gap: 8px;
+			margin-top: 12px;
+		}
+		.actions .button {
+			padding-inline: 14px;
+			font-size: 1rem;
 		}
 	}
 	/* On a phone: the title, the machine, and then who I am, down on the road. */
@@ -438,34 +539,43 @@ const PIECES = [
 			overflow: clip;
 			background: var(--sky);
 		}
-		.city {
-			/* Lower than the machine, so the tower does not cross the title. */
-			height: 58vw;
-			background-image: var(--city-small);
+		.tower {
+			display: none;
+		}
+		.street {
+			height: 30vw;
 		}
 		.sun {
-			right: -4vw;
-			bottom: calc(var(--curb) + 12vw);
-			width: 58vw;
+			/* Under the title, behind the roof. */
+			right: -6vw;
+			bottom: calc(var(--curb) + 18vw);
+			width: 50vw;
 		}
 		/* There is no free sky for the moon. */
 		:global([data-night]) .sun {
 			transform: scale(0.3);
 		}
+		.wrap::before,
+		.wrap::after {
+			display: none;
+		}
 		.words,
 		.under,
 		.more {
+			width: auto;
 			padding-inline: var(--gutter);
+		}
+		.job {
+			font-size: clamp(0.9375rem, 100cqi / 22.8, 1.375rem);
 		}
 		.words {
 			position: relative;
 			grid-area: 1 / 1;
 			padding-top: clamp(16px, 2.6svh, 40px);
 		}
-		h1,
-		:global(:is([lang='es'], [lang='nl'])) h1 {
+		h1 {
 			margin-top: 6px;
-			font-size: clamp(1.625rem, 8vw, 4rem);
+			font-size: clamp(1.625rem, 8.6cqi, 4.5rem);
 		}
 		.machine {
 			grid-area: 2 / 1;
@@ -492,9 +602,6 @@ const PIECES = [
 		}
 	}
 	@media (max-width: 480px) {
-		.job {
-			font-size: 1rem;
-		}
 		.under {
 			flex-wrap: wrap;
 			align-content: flex-start;

@@ -27,7 +27,7 @@ export const nl: Text = {
 		title: 'Jij drukt op een knop. Ik bouw wat erachter gebeurt.',
 		lead: 'Ik ben Jesús de Dios, uit Sevilla. Ik ontwerp en bouw backendsystemen met Python en AWS, en ik zorg dat er onderweg niets verloren gaat.',
 		cv: 'Mijn cv (pdf, Engels)',
-		alt: 'Een telefoon met een knop om een flat te boeken. Erachter, verbonden met buizen: mijn code, de data, de wachtrij en de berichten, met Jesús en zijn laptop in het midden',
+		alt: 'Een telefoon met een knop om een flat te boeken. Erachter een huis in Sevilla met een open voorkant: boven Jesús en zijn code; beneden de data, de wachtrij en de berichten, allemaal verbonden met buizen',
 		flat: 'Flat in Sevilla',
 		book: 'Boeken',
 		booked: 'Geboekt',

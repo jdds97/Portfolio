@@ -22,17 +22,18 @@ for (const [, src] of machine.matchAll(/href="([^"]+)"/g)) {
 const html = `<!doctype html><meta charset="utf-8"><style>
 @font-face{font-family:D;src:url(${font})}
 *{box-sizing:border-box}body{margin:0;width:1200px;height:630px;overflow:hidden;position:relative;background:#ffbf2b;color:#17123a;font-family:D}
-h1{position:absolute;left:44px;top:96px;margin:0;font-weight:400;font-size:57px;line-height:1;letter-spacing:-1px}
-p{position:absolute;left:46px;top:44px;margin:0;font-size:24px;line-height:1.25}
-.sun{position:absolute;right:20px;bottom:200px;width:400px;height:400px;border-radius:50%;background:#ff6a1f}
-.city{position:absolute;inset:auto 0 60px;height:480px;background:url(${await art('sevilla')}) right -60px bottom/auto 100% repeat-x}
+h1{position:absolute;left:44px;top:196px;margin:0;font-weight:400;font-size:42px;line-height:1.02;letter-spacing:-.5px}
+p{position:absolute;left:46px;top:126px;margin:0;font-size:22px;line-height:1.3}
+.sun{position:absolute;right:-70px;bottom:230px;width:360px;height:360px;border-radius:50%;background:#ff6a1f}
+.tower{position:absolute;right:6px;bottom:60px;width:116px;height:504px;background:url(${await art('giralda')}) 0 0/100% 100%}
+.street{position:absolute;inset:auto 0 60px;height:124px;background:url(${await art('street')}) left bottom/auto 100% repeat-x}
 .curb{position:absolute;inset:auto 0 16px;height:48px;background:url(${await art('azulejos')}) 0 -48px/192px auto;border-block:3px solid #17123a}
 .road{position:absolute;inset:auto 0 0;height:16px;background:#2a2456}
-svg{position:absolute;right:28px;bottom:26px;width:660px;overflow:visible}
-.ink,.panel{stroke:#17123a}.panel{fill:#2a2456}.name{fill:#fff;font-size:23px}.flat,.message text{fill:#17123a;font-size:20px}.message text{font-size:19px}
+svg{position:absolute;right:70px;bottom:20px;width:620px;overflow:visible}
+.ink{stroke:#17123a}.wall{fill:#fff}.room{fill:var(--light)}.name{fill:#17123a;font-size:20px}[data-piece=code] .name{font-size:25px}.flat,.message text{fill:#17123a;font-size:20px}.message text{font-size:19px}
 .press rect{fill:#1f45d8}.yes{fill:#fff;font-size:25px}.ask,.fault,.keys,.note,.finger{display:none}</style>
-<div class="sun"></div><div class="city"></div><div class="curb"></div><div class="road"></div>${machine}
-<h1>You press<br>a button.<br>I build what<br>happens<br>behind it.</h1><p>Jesús de Dios, software engineer, backend and architecture</p>`;
+<div class="sun"></div><div class="tower"></div><div class="street"></div><div class="curb"></div><div class="road"></div>${machine}
+<h1>You press<br>a button.<br>I build what<br>happens behind it.</h1><p>Jesús de Dios, software engineer,<br>backend and architecture</p>`;
 
 const dir = await mkdtemp(join(tmpdir(), 'portfolio-og-'));
 try {
