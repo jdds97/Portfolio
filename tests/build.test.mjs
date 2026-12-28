@@ -56,11 +56,10 @@ test('the envelopes of the canal escape the global max-width, which would make t
 
 test('what only works with JavaScript is hidden until it runs', () => {
 	const { html } = pages[0];
-	for (const hook of ['data-lights', 'data-drop', 'data-fix', 'data-controls', 'data-switch', 'data-panel', 'data-try', 'data-techno']) {
+	for (const hook of ['data-lights', 'data-drop', 'data-fix', 'data-controls', 'data-switch', 'data-panel', 'data-try', 'data-techno', 'data-book', 'data-break', 'data-stop']) {
 		const tag = html.match(new RegExp(`<[^>]*\\s${hook}\\b[^>]*>`))?.[0] ?? '';
 		assert.match(tag, /\shidden\b/, hook);
 	}
-	assert.match(html, /<div class="wrap play"[^>]*\shidden/);
 });
 
 test('without JavaScript no poster button can be pressed', () => {
@@ -87,7 +86,7 @@ test('no phone number', () => {
 	for (const number of ['1,727', '8,000', '23,000', '1200', 'viewBox="0 0 420 260"']) assert.doesNotMatch(number, PHONE);
 	for (const { name, html } of pages) {
 		// Sizes and coordinates are long runs of numbers that nobody can dial.
-		const text = content(html).replace(/\s(?:viewBox|style|srcset|sizes)="[^"]*"/g, '');
+		const text = content(html).replace(/\s(?:viewBox|style|srcset|sizes|d)="[^"]*"/g, '');
 		assert.doesNotMatch(text, PHONE, name);
 		assert.doesNotMatch(text, /href="tel:|"telephone"/, name);
 	}

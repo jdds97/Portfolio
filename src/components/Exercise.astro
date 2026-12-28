@@ -1,4 +1,5 @@
 ---
+// One booking is missing. The totals, drawn as dots, say where to look.
 import type { Text } from '../content/index.ts';
 import { buildExercise, type Booking } from '../lib/exercise.ts';
 import { fill } from '../lib/fill.ts';
@@ -11,77 +12,100 @@ const properties = buildExercise().map((property) => {
 });
 const nights = (b: Booking) => fill(b.nights === 1 ? t.night : t.nights, { n: b.nights });
 const day = (b: Booking) => b.checkIn.replace('Mar', t.month);
-const words = { one: t.one, many: t.many, found: t.found };
+const words = { one: t.one, many: t.many, same: t.same, found: t.found };
 ---
 
-<div class="ledger" data-ledger={JSON.stringify(words)}>
-	<p class="invented"><span role="status" data-opened></span><span>{t.invented}</span></p>
-	<div class="columns head" aria-hidden="true">
-		<span>{t.property}</span>
-		<span>{t.theirTotal}</span>
-		<span>{t.ourTotal}</span>
+<div class="exercise">
+	<div class="ledger" data-ledger={JSON.stringify(words)}>
+		<div class="ask">
+			<p class="question" id="ledger-question">{t.question}</p>
+			<div class="answer">
+				<p role="status" data-tally></p>
+				<span class="invented">{t.invented}</span>
+			</div>
+		</div>
+		{/* The roles are spelled out because the rows are laid out as grids. */}
+		<table role="table" aria-labelledby="ledger-question">
+			<thead role="rowgroup">
+				<tr role="row">
+					<th role="columnheader" scope="col">{t.property}</th>
+					<th role="columnheader" scope="col" class="theirs">{t.theirTotal}</th>
+					<th role="columnheader" scope="col" class="ours">{t.ourTotal}</th>
+				</tr>
+			</thead>
+			<tbody role="rowgroup">
+				{
+					properties.map((property, i) => {
+						const complete = property.theirs.length === property.ours.length;
+						return (
+							<>
+								<tr role="row" data-row data-broken={complete ? undefined : ''}>
+									<th role="rowheader" scope="row">
+										{property.name}
+									</th>
+									{(['theirs', 'ours'] as const).map((side) => (
+										<td role="cell" class={side}>
+											<span class="total">{property[side].length}</span>
+											<span class="dots" aria-hidden="true">
+												{property[side].map(() => (
+													<i />
+												))}
+											</span>
+										</td>
+									))}
+								</tr>
+								<tr role="row" class="detail" id={`lists-${i}`} hidden>
+									<td role="cell" colspan="3">
+										<div class="lists">
+											<div>
+												<p class="list-title" id={`theirs-${i}`}>
+													{t.theirs}
+												</p>
+												<ul aria-labelledby={`theirs-${i}`}>
+													{property.rows.map((b) => (
+														<li class="entry">
+															<span>{b.ref}</span> <span>{day(b)}</span> <span>{nights(b)}</span>
+														</li>
+													))}
+												</ul>
+											</div>
+											<div>
+												<p class="list-title" id={`ours-${i}`}>
+													{t.ours}
+												</p>
+												<ul aria-labelledby={`ours-${i}`}>
+													{property.rows.map((b) =>
+														b.found ? (
+															<li class="entry">
+																<span>{b.ref}</span> <span>{day(b)}</span> <span>{nights(b)}</span>
+															</li>
+														) : (
+															<li class="gap">
+																<span class="circled">{t.missing}</span>
+															</li>
+														),
+													)}
+												</ul>
+											</div>
+										</div>
+									</td>
+								</tr>
+							</>
+						);
+					})
+				}
+			</tbody>
+		</table>
+		{/* Readable here without JavaScript; the script keeps it for the right answer. */}
+		<p class="why" data-why>{t.why}</p>
 	</div>
-	<ul class="rows">
-		{
-			properties.map((property, i) => {
-				const complete = property.theirs.length === property.ours.length;
-				return (
-					<li>
-						<details data-broken={complete ? undefined : ''}>
-							<summary class="columns">
-								<span class="name">{property.name}</span>
-								<span class="total">
-									<span class="vh">{t.theirTotal} </span>
-									{property.theirs.length}
-								</span>
-								<span class="total">
-									<span class="vh">{t.ourTotal} </span>
-									{property.ours.length}
-								</span>
-							</summary>
-							<div class="lists">
-								<div>
-									<p class="list-title" id={`theirs-${i}`}>{t.theirs}</p>
-									<ul aria-labelledby={`theirs-${i}`}>
-										{property.rows.map((b) => (
-											<li class="booking">
-												<span>{b.ref}</span> <span>{day(b)}</span> <span>{nights(b)}</span>
-											</li>
-										))}
-									</ul>
-								</div>
-								<div>
-									<p class="list-title" id={`ours-${i}`}>{t.ours}</p>
-									<ul aria-labelledby={`ours-${i}`}>
-										{property.rows.map((b) =>
-											b.found ? (
-												<li class="booking">
-													<span>{b.ref}</span> <span>{day(b)}</span> <span>{nights(b)}</span>
-												</li>
-											) : (
-												<li class="gap">
-													<span class="circled">
-														{t.missing}
-														<svg viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true">
-															<path d="M26 7C50 1 94 2 110 11C124 20 108 34 70 36C38 38 6 33 5 22C4 11 30 4 62 4C80 4 94 6 102 9" />
-														</svg>
-													</span>
-												</li>
-											),
-										)}
-									</ul>
-								</div>
-								{complete ? <p class="same">{t.same}</p> : <p class="same win">{t.win}</p>}
-							</div>
-						</details>
-					</li>
-				);
-			})
-		}
-	</ul>
+	<p class="after">{t.after}</p>
 </div>
 
 <style>
+	.exercise {
+		min-width: 0;
+	}
 	.ledger {
 		container-type: inline-size;
 		border: 4px solid var(--ink);
@@ -91,136 +115,300 @@ const words = { one: t.one, many: t.many, found: t.found };
 		color: var(--on-paper);
 		font-variant-numeric: tabular-nums;
 		font-size: 1.0625rem;
-		line-height: 1.4;
+		line-height: 1.3;
 	}
-	.invented {
-		display: flex;
-		justify-content: space-between;
-		gap: 16px;
-		max-width: none;
-		padding: 12px 20px;
+	/* The question follows the reader down the table, and the answer comes with it. */
+	.ask {
+		position: sticky;
+		top: 72px;
+		z-index: 1;
+		padding: 10px 16px;
 		background: var(--ink);
 		color: #fff;
-		font-size: 1rem;
+	}
+	.question {
+		max-width: none;
+		font: 400 clamp(1.0625rem, 0.95rem + 0.6vw, 1.375rem) / 1.2 var(--display);
+		text-wrap: balance;
+	}
+	.answer {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		min-height: 1.75rem;
+		margin-top: 2px;
+	}
+	.answer p {
+		max-width: none;
+		font-size: 0.9375rem;
+	}
+	.answer p:empty + .invented {
+		display: block;
+	}
+	.invented {
+		display: none;
+		margin-left: auto;
+		align-self: end;
+		font-size: 0.9375rem;
+		color: #cfcbea;
+	}
+	.answer :global(.result) {
+		display: block;
+		color: var(--ochre);
+		font: 400 1.375rem/1.2 var(--display);
+		text-wrap: balance;
+	}
+	.answer :global(.count) {
+		display: block;
+		color: var(--ochre);
+		font-weight: 700;
+	}
+	table,
+	thead,
+	tbody {
+		display: block;
+		width: 100%;
+	}
+	tr {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 7.75rem;
+		column-gap: 8px;
+		padding: 0 16px;
+	}
+	th {
+		grid-row: span 2;
+		align-self: center;
+		padding: 0;
+		text-align: left;
 		font-weight: 600;
 	}
-	.invented span:last-child {
-		margin-left: auto;
+	td {
+		padding: 0;
+	}
+	thead tr {
+		padding-block: 6px;
+		color: var(--soft);
+		font-size: 0.875rem;
+		line-height: 1.25;
+	}
+	thead th {
 		font-weight: 400;
+	}
+	thead th:not(:first-child) {
+		grid-row: auto;
+		grid-column: 2;
+	}
+	thead .theirs::before,
+	thead .ours::before {
+		content: '';
+		display: inline-block;
+		width: 9px;
+		height: 9px;
+		margin-right: 6px;
+		border-radius: 50%;
+		background: var(--dot);
+	}
+	.theirs {
+		--dot: var(--orange);
+	}
+	.ours {
+		--dot: var(--link);
+	}
+	tbody tr[data-row] {
+		min-height: 46px;
+		align-content: center;
+		border-top: 2px solid color-mix(in srgb, var(--on-paper) 14%, transparent);
+	}
+	tbody td.theirs,
+	tbody td.ours {
+		grid-column: 2;
+		display: flex;
+		align-items: center;
+		gap: 7px;
+		line-height: 1;
+	}
+	.total {
+		min-width: 0.75em;
+		font: 400 0.9375rem/1.15 var(--display);
+	}
+	.dots {
+		display: flex;
+		gap: 3px;
+	}
+	.dots i {
+		width: 10px;
+		height: 10px;
+		border-radius: 50%;
+		background: var(--dot);
+	}
+	th :global(button) {
+		width: 100%;
+		min-height: 44px;
+		padding: 0;
+		border: 0;
+		background: none;
+		text-align: left;
+		font-weight: 600;
+		line-height: 1.2;
+	}
+	th :global(button:focus-visible) {
+		outline: 3px solid var(--link);
+		box-shadow: none;
+	}
+	tr[data-row]:global(.live) {
+		cursor: pointer;
+	}
+	@media (hover: hover) {
+		tr[data-row]:global(.live):hover {
+			background: color-mix(in srgb, var(--ochre) 35%, transparent);
+		}
+	}
+	tr[data-row]:global(.open) {
+		background: var(--cobalt);
+		color: #fff;
+		--link: #a9d3ff;
+	}
+	tr[data-row][data-broken]:global(.open) {
+		background: var(--orange);
+		color: var(--ink);
+		--dot: var(--ink);
+	}
+	tr[data-row][data-broken]:global(.open) td {
+		--dot: var(--ink);
+	}
+	tr[data-row]:global(.open) th :global(button:focus-visible) {
+		outline-color: currentColor;
+	}
+	.detail {
+		grid-template-columns: minmax(0, 1fr);
 	}
 	ul {
 		list-style: none;
 		margin: 0;
 		padding: 0;
 	}
-	.columns {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) 6.5rem 6.5rem;
-		align-items: center;
-		gap: 8px;
-		padding: 8px 20px;
-	}
-	.columns > :not(:first-child) {
-		text-align: right;
-	}
-	.head {
-		color: var(--soft);
-		font-size: 1rem;
-	}
-	.rows > li {
-		border-top: 2px solid color-mix(in srgb, var(--on-paper) 14%, transparent);
-	}
-	summary {
-		min-height: 48px;
-		list-style: none;
-		cursor: pointer;
-		font-weight: 600;
-	}
-	summary::-webkit-details-marker {
-		display: none;
-	}
-	summary:focus-visible {
-		outline-offset: -4px;
-		outline-color: var(--cobalt);
-		box-shadow: none;
-	}
-	@media (hover: hover) {
-		summary:hover {
-			background: var(--ochre);
-			color: var(--ink);
-		}
-	}
-	.total {
-		font: 400 1.25rem/1 var(--display);
-	}
-	details[open] summary {
-		background: var(--cobalt);
-		color: #fff;
-	}
-	details[open][data-broken] summary {
-		background: var(--orange);
-		color: var(--ink);
-	}
 	.lists {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 8px 24px;
-		padding: 16px 20px 20px;
-		font-size: 1rem;
+		gap: 8px 16px;
+		padding-block: 12px;
+		font-size: 0.9375rem;
 	}
 	.list-title {
 		margin: 0 0 4px;
 		color: var(--soft);
 	}
-	.booking,
+	.entry,
 	.gap {
 		display: flex;
 		flex-wrap: wrap;
 		align-content: center;
-		column-gap: 14px;
-		min-height: 36px;
+		column-gap: 12px;
+		min-height: 32px;
+	}
+	.gap span,
+	.circled {
+		scroll-margin: 220px 0 24px;
 	}
 	.circled {
-		padding: 4px 12px;
+		padding: 3px 10px;
 		border-radius: 8px;
 		background: var(--orange);
 		color: var(--ink);
 		font-weight: 650;
 		white-space: nowrap;
 	}
-	.circled svg {
-		display: none;
+	.why {
+		max-width: none;
+		padding: 12px 16px 16px;
+		border-top: 2px solid color-mix(in srgb, var(--on-paper) 14%, transparent);
+		font-weight: 600;
+		line-height: 1.45;
 	}
-	.same {
-		grid-column: 1 / -1;
-		margin: 8px 0 0;
+	td .why {
+		padding: 12px 0;
+		border-top: 0;
+		border-bottom: 2px solid color-mix(in srgb, var(--on-paper) 14%, transparent);
+	}
+	.after {
+		margin-top: 16px;
 		color: var(--soft);
-	}
-	.win {
-		font: 400 1.375rem/1.2 var(--display);
-		color: var(--on-paper);
+		font-size: 1rem;
 	}
 	@container (width < 440px) {
-		.columns {
-			grid-template-columns: minmax(0, 1fr) 3.25rem 3.25rem;
-			padding-inline: 14px;
-		}
-		.head {
-			font-size: 0.9375rem;
-			line-height: 1.2;
-		}
-		.lists {
-			gap: 8px 12px;
-			padding-inline: 14px;
-			font-size: 0.9375rem;
-		}
-		.booking span:first-child {
+		.entry span:first-child {
 			flex-basis: 100%;
 			font-weight: 600;
 		}
-		.booking,
+		.entry,
 		.gap {
-			min-height: 52px;
+			min-height: 46px;
+		}
+	}
+	/* Bigger dots where there is room: the eye finds the row, not the numbers. */
+	@container (width >= 480px) {
+		tr {
+			grid-template-columns: minmax(0, 1fr) 10.5rem;
+		}
+		.dots {
+			gap: 4px;
+		}
+		.dots i {
+			width: 15px;
+			height: 15px;
+		}
+	}
+	@media (max-width: 820px) {
+		.ask {
+			top: 64px;
+		}
+	}
+	/* On the narrowest phones the twelve go two by two, so they still fit with the question. */
+	@media (max-width: 359px) {
+		.ask {
+			padding-inline: 10px;
+		}
+		.question {
+			font-size: 1rem;
+		}
+		thead tr {
+			grid-template-columns: auto auto;
+			justify-content: space-between;
+			padding-inline: 10px;
+		}
+		thead th:first-child {
+			display: none;
+		}
+		thead th:not(:first-child) {
+			grid-column: auto;
+		}
+		tbody {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			grid-auto-flow: row dense;
+		}
+		tbody tr[data-row] {
+			grid-template-columns: minmax(0, 1fr);
+			padding: 0 10px 4px;
+		}
+		tbody tr[data-row]:nth-of-type(4n + 1) {
+			border-right: 2px solid color-mix(in srgb, var(--on-paper) 14%, transparent);
+		}
+		tbody th {
+			grid-row: auto;
+			font-size: 0.875rem;
+		}
+		th :global(button) {
+			min-height: 30px;
+		}
+		tbody td.theirs,
+		tbody td.ours {
+			grid-column: 1;
+		}
+		.detail {
+			grid-column: 1 / -1;
+			padding-inline: 10px;
 		}
 	}
 </style>
@@ -228,19 +416,43 @@ const words = { one: t.one, many: t.many, found: t.found };
 <script>
 	import { fill } from '../lib/fill.ts';
 
-	const ledger = document.querySelector<HTMLElement>('[data-ledger]');
-	const words = JSON.parse(ledger?.dataset.ledger ?? '{}') as Record<'one' | 'many' | 'found', string>;
-	const status = ledger?.querySelector('[data-opened]');
+	const ledger = document.querySelector<HTMLElement>('[data-ledger]')!;
+	const words = JSON.parse(ledger.dataset.ledger!) as Record<'one' | 'many' | 'same' | 'found', string>;
+	const status = ledger.querySelector('[data-tally]')!;
+	const rows = [...ledger.querySelectorAll<HTMLTableRowElement>('[data-row]')];
+	const why = ledger.querySelector('[data-why]')!;
 	const opened = new Set<Element>();
-	ledger?.addEventListener(
-		'toggle',
-		(event) => {
-			const row = event.target as HTMLDetailsElement;
-			if (!row.open || !status) return;
+	const detailOf = (row: Element) => row.nextElementSibling as HTMLTableRowElement;
+
+	detailOf(rows.find((row) => 'broken' in row.dataset)!).querySelector('td')!.prepend(why);
+
+	const line = (className: string, text: string) => Object.assign(document.createElement('span'), { className, textContent: text });
+
+	for (const row of rows) {
+		const name = row.querySelector('th')!;
+		const button = document.createElement('button');
+		button.type = 'button';
+		button.textContent = name.textContent!.trim();
+		button.ariaExpanded = 'false';
+		button.setAttribute('aria-controls', detailOf(row).id);
+		name.replaceChildren(button);
+		row.classList.add('live');
+
+		// The whole row is the target; the button inside is what the keyboard reaches.
+		row.addEventListener('click', () => {
+			const open = !row.classList.contains('open');
+			detailOf(row).hidden = !open;
+			row.classList.toggle('open', open);
+			button.ariaExpanded = String(open);
+			if (!open) return;
 			opened.add(row);
-			const doors = fill(opened.size === 1 ? words.one : words.many, { n: opened.size });
-			status.textContent = 'broken' in row.dataset ? fill(words.found, { doors }) : doors;
-		},
-		true,
-	);
+			const n = opened.size;
+			if ('broken' in row.dataset) {
+				status.replaceChildren(line('result', fill(words.found, { n, total: rows.length })));
+				detailOf(row).querySelector('.circled')!.scrollIntoView({ block: 'nearest' });
+			} else {
+				status.replaceChildren(line('count', fill(n === 1 ? words.one : words.many, { n })), words.same);
+			}
+		});
+	}
 </script>

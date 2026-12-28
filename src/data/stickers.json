@@ -1,6 +1,7 @@
 [
 	{
 		"id": "python",
+		"big": true,
 		"name": "Python",
 		"group": "build",
 		"shape": "round",
@@ -15,6 +16,7 @@
 	},
 	{
 		"id": "ddd",
+		"name": "DDD",
 		"group": "design",
 		"shape": "word",
 		"back": "#ff6a1f",
@@ -23,6 +25,7 @@
 	},
 	{
 		"id": "postgresql",
+		"big": true,
 		"name": "PostgreSQL",
 		"group": "build",
 		"shape": "round",
@@ -37,6 +40,7 @@
 	},
 	{
 		"id": "fastapi",
+		"big": true,
 		"name": "FastAPI",
 		"group": "build",
 		"shape": "pill",
@@ -65,6 +69,7 @@
 	},
 	{
 		"id": "aws",
+		"big": true,
 		"name": "AWS",
 		"group": "run",
 		"shape": "round",
@@ -83,6 +88,7 @@
 	},
 	{
 		"id": "claude",
+		"big": true,
 		"name": "Claude Code",
 		"group": "ai",
 		"shape": "pill",
@@ -97,6 +103,7 @@
 	},
 	{
 		"id": "docker",
+		"big": true,
 		"name": "Docker",
 		"group": "run",
 		"shape": "round",
@@ -111,6 +118,7 @@
 	},
 	{
 		"id": "django",
+		"big": true,
 		"name": "Django",
 		"group": "build",
 		"shape": "square",
@@ -125,6 +133,7 @@
 	},
 	{
 		"id": "terraform",
+		"big": true,
 		"name": "Terraform",
 		"group": "run",
 		"shape": "round",
@@ -280,6 +289,7 @@
 	},
 	{
 		"id": "cqrs",
+		"name": "CQRS",
 		"group": "design",
 		"shape": "word",
 		"back": "#1f45d8",

@@ -61,3 +61,12 @@ test('a house that is off sends nothing', () => {
 	assert.deepEqual(sendBooking(canal), []);
 	assert.deepEqual(changeAccess(canal), []);
 });
+
+test('with Check-in off one booking waits, and turned on again it goes on to the door code', () => {
+	const canal = createCanal();
+	toggle(canal, 'checkin');
+	assert.deepEqual(run(canal, sendBooking(canal)), ['booking checkin waiting']);
+	assert.equal(canal.waiting.checkin.length, 1);
+	assert.deepEqual(run(canal, toggle(canal, 'checkin')), ['booking checkin done', 'registered locks done', 'code checkin done']);
+	assert.equal(canal.waiting.checkin.length, 0);
+});

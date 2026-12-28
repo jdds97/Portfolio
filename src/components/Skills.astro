@@ -12,41 +12,71 @@ const drawing = (id: string) => files[`../assets/art/things/${id}.webp`].default
 const random = seeded(7);
 const loose = (most: number) => ((random() * 2 - 1) * most).toFixed(1);
 const place = (i: number) => `--i:${i};--turn:${loose(13)}deg;--x:${loose(5)}%;--y:${loose(9)}%`;
+// Every sticker but the slogans is a tool: it has a name and a place where he used it.
+type Tool = keyof typeof t.where;
+const stickers = STICKERS.map((sticker) => {
+	if (sticker.group === 'say') return { ...sticker, line: undefined };
+	// The only name that changes with the language.
+	const name = sticker.id === 'hexagon' ? t.hexagon : sticker.name!;
+	return { ...sticker, name, line: `${name}: ${t.where[sticker.id as Tool]}` };
+});
+const first = 'python';
 ---
 
 <section class="skills block" aria-labelledby="skills-title">
 	<div class="wrap">
 		<h2 id="skills-title">{t.title}</h2>
 		<div class="desk">
-			<div class="laptop" aria-hidden="true">
+			<div class="laptop">
+				<p class="prompt" data-try hidden>{t.prompt}</p>
 				<div class="lid" data-lid>
 					{
-						STICKERS.map(({ id, group, shape, name, back, ink, word, art, box, paths }, i) => (
-							<span class={`sticker ${shape}`} data-group={group} data-name={shape === 'pill' ? undefined : name} style={`${place(i)};--back:${back};--letters:${ink ?? paths?.[0][0]}`}>
-								{paths && (
-									<svg viewBox={`0 0 ${box} ${box}`}>
-										{paths.map(([fill, d]) => (
-											<path fill={fill} d={d} />
-										))}
-									</svg>
-								)}
-								{shape === 'pill' && <b>{name}</b>}
-								{word && <b>{word}</b>}
-								{shape === 'say' && <b>{t.slogans[id as keyof typeof t.slogans]}</b>}
-								{shape === 'hexagon' && (
-									<svg viewBox="0 0 100 100" stroke-linejoin="round" stroke-linecap="round">
-										<path d="M50 5 89 27.5v45L50 95 11 72.500v-45z" fill={back} stroke="var(--ink)" stroke-width="16" />
-										<path d="M50 5 89 27.500v45L50 95 11 72.500v-45z" fill={back} stroke="#fff" stroke-width="9" />
-										<path d="M50 32 66 41v18L50 68 34 59V41z" fill={ink} />
-										<path d="M50 32V17M66 59l13 7.500M34 59l-13 7.500" stroke={ink} stroke-width="6" />
-									</svg>
-								)}
-								{art && <Image src={drawing(art)} alt="" height={130} />}
-							</span>
-						))
+						stickers.map(({ id, group, shape, name, big, back, ink, word, art, box, paths, line }, i) => {
+							const Sticker = line ? 'button' : 'span';
+							return (
+								<Sticker
+									class:list={['sticker', shape, { big }]}
+									type={line ? 'button' : undefined}
+									disabled={line !== undefined}
+									aria-label={line && name}
+									aria-pressed={line ? (id === first ? 'true' : 'false') : undefined}
+									aria-hidden={line ? undefined : 'true'}
+									data-group={group}
+									data-line={line}
+									data-name={shape === 'pill' || shape === 'word' ? undefined : name}
+									style={`${place(i)};--back:${back};--letters:${ink ?? paths?.[0][0]}`}
+								>
+									{paths && (
+										<svg viewBox={`0 0 ${box} ${box}`} aria-hidden="true">
+											{paths.map(([fill, d]) => (
+												<path fill={fill} d={d} />
+											))}
+										</svg>
+									)}
+									{shape === 'pill' && <b>{name}</b>}
+									{word && <b>{word}</b>}
+									{shape === 'say' && <b>{t.slogans[id as keyof typeof t.slogans]}</b>}
+									{shape === 'hexagon' && (
+										<svg viewBox="0 0 100 100" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+											<path d="M50 5 89 27.5v45L50 95 11 72.500v-45z" fill={back} stroke="var(--ink)" stroke-width="16" />
+											<path d="M50 5 89 27.500v45L50 95 11 72.500v-45z" fill={back} stroke="#fff" stroke-width="9" />
+											<path d="M50 32 66 41v18L50 68 34 59V41z" fill={ink} />
+											<path d="M50 32V17M66 59l13 7.500M34 59l-13 7.500" stroke={ink} stroke-width="6" />
+										</svg>
+									)}
+									{art && <Image src={drawing(art)} alt="" height={180} />}
+								</Sticker>
+							);
+						})
 					}
 				</div>
 				<div class="base"></div>
+				<p class="used" data-used>{stickers.find(({ id }) => id === first)!.line}</p>
+				<noscript>
+					<ul class="places">
+						{stickers.map(({ line }) => line && <li>{line}</li>)}
+					</ul>
+				</noscript>
 			</div>
 			<dl>
 				{
@@ -80,16 +110,33 @@ const place = (i: number) => `--i:${i};--turn:${loose(13)}deg;--x:${loose(5)}%;-
 		position: sticky;
 		top: 104px;
 	}
+	.prompt {
+		margin-bottom: 12px;
+		font-weight: 650;
+	}
+	.used {
+		max-width: none;
+		margin-top: 16px;
+		font: 400 clamp(1.25rem, 0.9rem + 1.3vw, 2rem) / 1.2 var(--display);
+		text-align: center;
+		text-wrap: balance;
+	}
+	.places {
+		columns: 2 16em;
+		margin-top: 16px;
+	}
 	.lid {
-		--s: clamp(56px, 13.4cqi, 96px);
+		--base: clamp(44px, 10.4cqi, 68px);
+		--s: var(--base);
 		display: flex;
 		flex-wrap: wrap;
 		align-content: center;
 		align-items: center;
 		justify-content: center;
-		gap: calc(var(--s) * 0.13) calc(var(--s) * 0.1);
-		min-height: 62cqi;
-		padding: calc(var(--s) * 0.34) calc(var(--s) * 0.2);
+		gap: calc(var(--s) * 0.12) calc(var(--s) * 0.14);
+		min-height: 56cqi;
+		/* The sides leave room for the ring of the chosen sticker. */
+		padding: calc(var(--s) * 0.22) max(14px, calc(var(--s) * 0.16));
 		border: 6px solid var(--ink);
 		border-radius: 30px 30px 10px 10px;
 		background: #c3cdf0;
@@ -113,6 +160,7 @@ const place = (i: number) => `--i:${i};--turn:${loose(13)}deg;--x:${loose(5)}%;-
 		place-items: center;
 		translate: calc(var(--x) + var(--mx, 0px)) calc(var(--y) + var(--my, 0px));
 		rotate: var(--turn);
+		padding: 0;
 		border: calc(var(--s) * 0.06) solid #fff;
 		background: var(--back);
 		box-shadow: 0 0 0 3px var(--ink);
@@ -120,6 +168,14 @@ const place = (i: number) => `--i:${i};--turn:${loose(13)}deg;--x:${loose(5)}%;-
 		cursor: grab;
 		transition: scale 160ms var(--out), opacity 160ms;
 		user-select: none;
+	}
+	.sticker:disabled,
+	span.sticker {
+		cursor: default;
+	}
+	.big {
+		--s: calc(var(--base) * 1.4);
+		margin-inline: 3px;
 	}
 	.sticker svg {
 		width: 64%;
@@ -132,7 +188,7 @@ const place = (i: number) => `--i:${i};--turn:${loose(13)}deg;--x:${loose(5)}%;-
 		border-radius: 50%;
 	}
 	.square {
-		width: calc(var(--s) * 0.92);
+		width: max(44px, calc(var(--s) * 0.92));
 		aspect-ratio: 1;
 		border-radius: 24%;
 	}
@@ -142,7 +198,7 @@ const place = (i: number) => `--i:${i};--turn:${loose(13)}deg;--x:${loose(5)}%;-
 	.pill {
 		grid-auto-flow: column;
 		gap: calc(var(--s) * 0.1);
-		height: calc(var(--s) * 0.66);
+		height: max(44px, calc(var(--s) * 0.66));
 		padding-inline: calc(var(--s) * 0.16) calc(var(--s) * 0.2);
 		border-radius: 99px;
 	}
@@ -150,11 +206,19 @@ const place = (i: number) => `--i:${i};--turn:${loose(13)}deg;--x:${loose(5)}%;-
 		width: calc(var(--s) * 0.32);
 	}
 	.sticker b {
-		font: 400 calc(var(--s) * 0.21) / 1.05 var(--display);
+		font: 400 max(11px, calc(var(--s) * 0.21)) / 1.05 var(--display);
 		white-space: nowrap;
+	}
+	/* A long sticker turned as much as a round one would hit its neighbours. */
+	.pill,
+	.say,
+	.word {
+		rotate: calc(var(--turn) * 0.4);
 	}
 	.word,
 	.say {
+		min-width: 44px;
+		min-height: 44px;
 		padding: calc(var(--s) * 0.12) calc(var(--s) * 0.18);
 		border-radius: calc(var(--s) * 0.16);
 	}
@@ -176,7 +240,7 @@ const place = (i: number) => `--i:${i};--turn:${loose(13)}deg;--x:${loose(5)}%;-
 	}
 	.drawing :global(img) {
 		width: auto;
-		height: calc(var(--s) * 1.04);
+		height: max(44px, calc(var(--s) * 1.04));
 		filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff);
 		pointer-events: none;
 	}
@@ -199,8 +263,20 @@ const place = (i: number) => `--i:${i};--turn:${loose(13)}deg;--x:${loose(5)}%;-
 	.sticker:hover {
 		z-index: 2;
 	}
-	.sticker:hover::after {
+	.sticker:hover::after,
+	.sticker:focus-visible::after {
 		visibility: visible;
+	}
+	/* The one the line below talks about. */
+	.sticker[aria-pressed='true'] {
+		z-index: 1;
+		outline: 5px solid var(--orange);
+		outline-offset: 5px;
+	}
+	.sticker:focus-visible {
+		z-index: 2;
+		outline: 5px solid var(--cobalt);
+		outline-offset: 5px;
 	}
 	.sticker:global(.held) {
 		z-index: 3;
@@ -247,6 +323,90 @@ const place = (i: number) => `--i:${i};--turn:${loose(13)}deg;--x:${loose(5)}%;-
 			margin-inline: auto;
 		}
 	}
+	/* A phone: question, lid and answer share one screen, so the stickers sit closer. */
+	@media (max-width: 560px) {
+		.laptop {
+			width: 100%;
+		}
+		.prompt {
+			margin-bottom: 8px;
+			font-size: 1rem;
+			line-height: 1.4;
+		}
+		.lid {
+			gap: 7px 6px;
+			min-height: 0;
+			padding: 12px 6px;
+		}
+		.sticker {
+			translate: var(--mx, 0px) var(--my, 0px);
+			rotate: calc(var(--turn) * 0.4);
+		}
+		.big {
+			--s: calc(var(--base) * 1.36);
+		}
+		.pill.big {
+			height: 52px;
+		}
+		.pill.big b {
+			font-size: 0.875rem;
+		}
+		.say {
+			min-height: 0;
+			height: 34px;
+		}
+		.say b {
+			font-size: 0.6875rem;
+		}
+		.say {
+			padding-inline: 8px;
+		}
+		.used {
+			margin-top: 8px;
+			font-size: 1rem;
+		}
+	}
+	/* The smallest phones: the lid takes almost the whole width, and nothing shrinks under a finger. */
+	@media (max-width: 360px) {
+		.laptop {
+			width: auto;
+			margin-inline: -12px;
+		}
+		.prompt,
+		.used {
+			padding-inline: 12px;
+		}
+		.prompt {
+			font-size: 0.9375rem;
+		}
+		.lid {
+			gap: 4px 3px;
+			padding: 8px 2px;
+			border-width: 4px;
+			border-radius: 20px 20px 8px 8px;
+		}
+		.base {
+			width: 100%;
+			height: 18px;
+			margin-left: 0;
+		}
+		.sticker {
+			rotate: calc(var(--turn) * 0.25);
+		}
+		.big {
+			--s: calc(var(--base) * 1.3);
+			margin-inline: 1px;
+		}
+		.pill.big {
+			height: 48px;
+		}
+		.pill b {
+			font-size: 0.625rem;
+		}
+		.pill.big b {
+			font-size: 0.8125rem;
+		}
+	}
 </style>
 
 <!-- Point at a row and its stickers come forward. -->
@@ -261,19 +421,39 @@ const place = (i: number) => `--i:${i};--turn:${loose(13)}deg;--x:${loose(5)}%;-
 		onceVisible(lid, () => lid.classList.replace('empty', 'filling'), 0.2);
 	}
 
+	const used = document.querySelector<HTMLElement>('[data-used]')!;
+	const tools = [...lid.querySelectorAll<HTMLButtonElement>('button.sticker')];
+	for (const tool of tools) tool.disabled = false;
+	document.querySelector<HTMLElement>('.skills [data-try]')!.hidden = false;
+	/** Where the pointer went down, and whether it then moved far enough to be a drag. */
+	let start = { x: 0, y: 0 };
+	let dragged = false;
+	lid.addEventListener('click', (event) => {
+		const tool = (event.target as Element).closest<HTMLButtonElement>('button.sticker');
+		// A click from the keyboard has no detail, and no drag before it.
+		if (!tool || (dragged && event.detail)) return;
+		for (const other of tools) other.setAttribute('aria-pressed', String(other === tool));
+		// Only what somebody asks for is read aloud, not what is there on arrival.
+		used.setAttribute('role', 'status');
+		used.textContent = tool.dataset.line!;
+	});
+
 	// With a mouse or a pen, every sticker can be moved. A finger keeps scrolling the page.
 	let held: { sticker: HTMLElement; x: number; y: number } | undefined;
 	const far = (sticker: HTMLElement, name: string) => parseFloat(sticker.style.getPropertyValue(name)) || 0;
 	lid.addEventListener('pointerdown', (event) => {
 		const sticker = (event.target as Element).closest<HTMLElement>('.sticker');
+		dragged = false;
 		if (!sticker || event.pointerType === 'touch' || event.button) return;
 		event.preventDefault();
+		start = { x: event.clientX, y: event.clientY };
 		held = { sticker, x: event.clientX - far(sticker, '--mx'), y: event.clientY - far(sticker, '--my') };
 		sticker.setPointerCapture(event.pointerId);
 		sticker.classList.add('held');
 	});
 	lid.addEventListener('pointermove', (event) => {
 		if (!held) return;
+		dragged ||= Math.hypot(event.clientX - start.x, event.clientY - start.y) > 6;
 		held.sticker.style.setProperty('--mx', `${event.clientX - held.x}px`);
 		held.sticker.style.setProperty('--my', `${event.clientY - held.y}px`);
 	});

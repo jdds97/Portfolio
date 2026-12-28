@@ -31,3 +31,12 @@ test('missing tiles are at least four places apart', () => {
 test('the wall is the same on every visit', () => {
 	assert.deepEqual(missingTiles(72), missingTiles(72));
 });
+
+test('the reports that arrived and the missing ones add up to all of them', () => {
+	for (const width of WIDTHS) {
+		const missing = new Set(missingTiles(columnsFor(width)));
+		const arrived = Array.from({ length: REPORTS }, (_, tile) => tile).filter((tile) => !missing.has(tile));
+		assert.equal(arrived.length, 1699, `${width}`);
+		assert.equal(arrived.length + missing.size, REPORTS, `${width}`);
+	}
+});

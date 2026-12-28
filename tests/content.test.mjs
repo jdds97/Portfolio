@@ -50,5 +50,5 @@ test('fill puts the values in, and complains about a forgotten one', () => {
 });
 
 test('the robot guard opens for the same things in the three languages', () => {
-	for (const { name, rules } of [en, es, nl]) assert.deepEqual(rules.tries.map(({ pass }) => pass), [false, false, true, true, true], name);
+	for (const { name, rules } of [en, es, nl]) assert.deepEqual(rules.tries.map(({ pass }) => pass), [false, false, false, true, true], name);
 });

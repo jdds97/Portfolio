@@ -12,10 +12,9 @@ const houses = Object.entries(t.houses).map(([id, name]) => ({
 	id,
 	name,
 	art: files[`../assets/art/houses/${id}.webp`].default,
-	works: (SWITCHES as readonly string[]).includes(id),
 }));
 const site = projects.find((p) => p.id === 'volts')!.url;
-const words = { houses: t.houses, says: t.says, waiting: t.waiting };
+const words = { houses: t.houses, says: t.says, waiting: t.waiting, stop: t.stop, resume: t.resume };
 ---
 
 <section class="volts" id="work" aria-labelledby="volts-title">
@@ -24,26 +23,23 @@ const words = { houses: t.houses, says: t.says, waiting: t.waiting };
 		<div>
 			<p>{t.text}</p>
 			<p><a class="site" href={site}>{new URL(site).hostname}</a></p>
-			<p>{t.how} <strong data-try hidden>{t.try}</strong></p>
 		</div>
 	</div>
 	<div class="canal" data-canal={JSON.stringify(words)}>
 		<ul>
 			{
-				houses.map(({ id, name, art, works }) => (
+				houses.map(({ id, name, art }) => (
 					<li data-house={id}>
-						<b class="waits" data-waits hidden />
-						{works ? (
-							<button type="button" aria-pressed="false" aria-label={fill(t.turnOff, { house: name })} disabled>
-								<Image src={art} alt="" width={259} />
-							</button>
-						) : (
+						<span class="house">
 							<Image src={art} alt="" width={259} />
-						)}
-						<span class="name">
-							{name}
-							{works && <i data-knob hidden />}
+							<b class="waits" data-waits hidden />
+							{/* The message that stopped at the door. */}
+							<svg class="letter" data-letter viewBox="0 0 64 44" aria-hidden="true">
+								<rect x="2" y="2" width="60" height="40" rx="5" />
+								<path d="M4 5l28 21L60 5" />
+							</svg>
 						</span>
+						<span class="name">{name}</span>
 					</li>
 				))
 			}
@@ -52,13 +48,29 @@ const words = { houses: t.houses, says: t.says, waiting: t.waiting };
 	</div>
 	<div class="water">
 		<div class="wrap" data-panel hidden>
-			<p class="status" role="status">{t.says.start}</p>
-			<div class="buttons">
-				<button class="button" type="button" data-send="booking">{t.send}</button>
-				<button class="button" type="button" data-send="twice">{t.twice}</button>
-				<button class="button" type="button" data-send="access">{t.access}</button>
+			<button class="button primary" type="button" data-main>{t.stop}</button>
+			<div class="result">
+				<p role="status"></p>
+				{/* What the automatic demo says. It is not announced, the visitor asked for nothing. */}
+				<p data-demo></p>
 			</div>
-			<p class="note">{t.note}</p>
+			<details>
+				<summary class="button">{t.more}</summary>
+				<div class="buttons">
+					{
+						SWITCHES.map((house) => (
+							<button class="button" type="button" data-turn={house} aria-pressed="false">
+								{fill(t.turnOff, { house: t.houses[house] })}
+								<i aria-hidden="true" />
+							</button>
+						))
+					}
+					<button class="button" type="button" data-send="booking">{t.send}</button>
+					<button class="button" type="button" data-send="twice">{t.twice}</button>
+					<button class="button" type="button" data-send="access">{t.access}</button>
+				</div>
+				<p class="note">{t.note}</p>
+			</details>
 		</div>
 	</div>
 </section>
@@ -91,6 +103,9 @@ const words = { houses: t.houses, says: t.says, waiting: t.waiting };
 		font-weight: 800;
 	}
 	.canal {
+		--quay: 76px;
+		/* Height of the screen that is not houses: header, quay, button and result. */
+		--rest: 340px;
 		position: relative;
 		margin-top: clamp(64px, 7vw, 104px);
 	}
@@ -113,7 +128,7 @@ const words = { houses: t.houses, says: t.says, waiting: t.waiting };
 		content: '';
 		position: absolute;
 		inset: auto -100vw 0;
-		height: 76px;
+		height: var(--quay);
 		background: #2a2456;
 		border-block: 6px solid var(--ink);
 		z-index: 0;
@@ -121,70 +136,66 @@ const words = { houses: t.houses, says: t.says, waiting: t.waiting };
 	li:nth-child(5)::after {
 		display: none;
 	}
-	li button {
-		width: 100%;
-		padding: 0;
-		border: 0;
-		background: none;
-		display: grid;
-		justify-items: center;
-	}
-	li button:disabled {
-		cursor: default;
-	}
-	li :global(img) {
+	.house {
 		position: relative;
 		z-index: 1;
-		width: min(92%, 156px);
+		display: grid;
+		justify-items: center;
+		/* The drawings are about 0.32 as wide as tall, so this keeps scene, button and result on one screen. */
+		width: min(92%, 156px, (100svh - var(--rest)) * 0.32);
+	}
+	.house :global(img) {
+		width: 100%;
 		transform-origin: 50% 100%;
 		filter: brightness(var(--dim));
 		transition: filter 260ms;
 	}
-	li:global(.out) :global(img) {
+	li:global(.out) .house :global(img) {
 		filter: brightness(0.34) saturate(0.7);
 	}
-	@media (hover: hover) {
-		li button:not(:disabled):hover :global(img) {
-			transform: scaleY(1.03);
-		}
+	.letter {
+		position: absolute;
+		bottom: 6%;
+		width: 52%;
+		overflow: visible;
+		fill: #fff;
+		stroke: var(--ink);
+		stroke-width: 5;
+		stroke-linejoin: round;
+		visibility: hidden;
+	}
+	.letter path {
+		fill: none;
+	}
+	li:global(.holding) .letter {
+		visibility: visible;
 	}
 	.name {
 		position: relative;
 		z-index: 1;
 		display: flex;
-		flex-wrap: wrap;
 		align-items: center;
 		justify-content: center;
-		gap: 4px 10px;
 		width: 100%;
-		height: 76px;
+		height: var(--quay);
 		color: #fff;
 		font-weight: 650;
 		font-size: clamp(0.9375rem, 0.7rem + 0.55vw, 1.125rem);
 		line-height: 1.15;
 		text-align: center;
-		pointer-events: none;
-	}
-	.name i {
-		width: 34px;
-		height: 20px;
-		border: 3px solid #fff;
-		border-radius: 20px;
-		background: radial-gradient(circle at calc(100% - 7px) 50%, #17123a 5px, transparent 5.5px) var(--ochre);
-	}
-	li:global(.out) .name i {
-		background: radial-gradient(circle at 7px 50%, #fff 5px, transparent 5.5px) #17123a;
 	}
 	.waits {
 		position: absolute;
-		bottom: calc(100% + 8px);
+		top: -14px;
+		left: 50%;
+		translate: -50% 0;
 		z-index: 3;
-		padding: 6px 12px 7px;
+		padding: 7px 14px 9px;
 		border: 4px solid var(--ink);
 		border-radius: 14px;
 		background: var(--orange);
 		color: var(--ink);
-		font: 400 0.9375rem/1.1 var(--display);
+		font: 400 1.375rem/1.1 var(--display);
 		white-space: nowrap;
 	}
 	.sky {
@@ -206,45 +217,91 @@ const words = { houses: t.houses, says: t.says, waiting: t.waiting };
 	.water {
 		position: relative;
 		min-height: 96px;
-		padding-block: clamp(28px, 3vw, 44px) clamp(36px, 4vw, 60px);
+		padding-block: clamp(20px, 3vw, 36px) clamp(36px, 4vw, 60px);
 		background: var(--wall);
 		color: #fff;
 	}
 	.water .wrap {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-columns: auto minmax(0, 1fr);
 		align-items: center;
-		gap: 18px 40px;
+		gap: 16px 32px;
 	}
-	.status {
+	/* The same width with either text, so the result beside it does not jump. */
+	[data-main] {
+		min-width: 15em;
+		border-color: #fff;
+	}
+	/* Both sentences share one place: the announced one and the one of the demo. */
+	.result {
+		display: grid;
+		align-items: center;
 		min-height: 2.5em;
-		max-width: 24em;
 		font: 400 clamp(1.1875rem, 1rem + 0.9vw, 1.625rem) / 1.25 var(--display);
+	}
+	.result p {
+		grid-area: 1 / 1;
+		max-width: 26em;
+	}
+	details {
+		grid-column: 1 / -1;
+	}
+	summary {
+		display: inline-flex;
+		gap: 10px;
+		min-height: 46px;
+		list-style: none;
+		cursor: pointer;
+	}
+	summary::-webkit-details-marker {
+		display: none;
+	}
+	summary::after {
+		content: '+';
+		font-weight: 800;
+	}
+	details[open] summary::after {
+		content: '−';
 	}
 	.buttons {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 10px;
+		margin-top: 16px;
+	}
+	[data-turn] {
+		gap: 10px;
+	}
+	[data-turn] i {
+		flex: none;
+		width: 34px;
+		height: 20px;
+		border: 3px solid var(--ink);
+		border-radius: 20px;
+		background: radial-gradient(circle at calc(100% - 7px) 50%, #17123a 5px, transparent 5.5px) var(--ochre);
+	}
+	[data-turn][aria-pressed='true'] i {
+		background: radial-gradient(circle at 7px 50%, #fff 5px, transparent 5.5px) #17123a;
 	}
 	.note {
-		grid-column: 1 / -1;
+		margin-top: 14px;
 		max-width: none;
 		font-size: 1rem;
 		color: #dfe6ff;
-	}
-	@media (max-width: 1100px) {
-		.water .wrap {
-			grid-template-columns: minmax(0, 1fr);
-		}
 	}
 	@media (max-width: 820px) {
 		.words {
 			grid-template-columns: minmax(0, 1fr);
 		}
+		.canal {
+			--quay: 56px;
+			--rest: 400px;
+			margin-top: 56px;
+		}
 		/* Four houses on the first quay, three on the second. */
 		ul {
 			grid-template-columns: repeat(8, minmax(0, 1fr));
-			row-gap: 52px;
+			row-gap: 30px;
 			padding-inline: 6px;
 		}
 		li {
@@ -256,17 +313,17 @@ const words = { houses: t.houses, says: t.says, waiting: t.waiting };
 		li:nth-child(5)::after {
 			display: block;
 		}
-		li :global(img) {
-			width: min(94%, 130px);
+		/* Two rows of houses share what is left. */
+		.house {
+			width: min(94%, 130px, (100svh - var(--rest)) * 0.16);
 		}
 		.name {
-			flex-flow: column;
-			justify-content: flex-start;
-			padding-top: 15px;
+			padding-top: 4px;
 		}
 		.waits {
-			font-size: 0.8125rem;
-			padding: 4px 7px 5px;
+			top: -10px;
+			font-size: 1rem;
+			padding: 5px 9px 7px;
 			border-width: 3px;
 		}
 		.sky :global(svg) {
@@ -275,14 +332,38 @@ const words = { houses: t.houses, says: t.says, waiting: t.waiting };
 			width: 48px;
 			height: 33px;
 		}
-		.status {
+		.water .wrap {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 14px;
+		}
+		.result {
 			min-height: 3.75em;
+			align-items: start;
 		}
 	}
 	@media (max-width: 420px) {
 		.name {
 			font-size: 0.875rem;
 			letter-spacing: -0.01em;
+		}
+	}
+	/* Short phones: thinner quays and a smaller sentence. */
+	@media (max-width: 820px) and (max-height: 700px) {
+		.canal {
+			--quay: 40px;
+			--rest: 330px;
+		}
+		ul {
+			row-gap: 14px;
+		}
+		.water {
+			padding-top: 10px;
+		}
+		.water .wrap {
+			gap: 8px;
+		}
+		.result {
+			font-size: 1.0625rem;
 		}
 	}
 	@media (max-width: 560px) {

@@ -8,7 +8,7 @@ import type { Text } from '../content/index.ts';
 const { t } = Astro.props as { t: Text['rules'] };
 ---
 
-<section class="rules" aria-labelledby="rules-title">
+<section class="rules" id="how" aria-labelledby="rules-title">
 	<div class="wrap">
 		<div class="words">
 			<h2 id="rules-title">{t.title}</h2>
@@ -25,14 +25,24 @@ const { t } = Astro.props as { t: Text['rules'] };
 				<rect x="8" y="56" width="36" height="144" rx="8" fill="#1f45d8" stroke="#17123a" stroke-width="6"></rect>
 				<circle cx="26" cy="79" r="8" fill="#ffbf2b" stroke="#17123a" stroke-width="5"></circle>
 			</svg>
-			<div class="place robot"><div class="steps"><Image src={robot} alt="" widths={[220, 440]} sizes="(max-width: 900px) 24vw, 210px" /></div></div>
+			<div class="place robot">
+				<div class="steps">
+					<!-- The work it hands in. It comes before the drawing, so that the hand holds it. -->
+					<svg class="page" viewBox="0 0 80 100" aria-hidden="true">
+						<rect x="4" y="4" width="72" height="92" rx="8" fill="#fff" stroke="#17123a" stroke-width="7"></rect>
+						<path class="tick" d="M18 52l16 17 29-38" fill="none" stroke="#0c6a45" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"></path>
+						<path class="cross" d="M22 30l36 40M58 30L22 70" fill="none" stroke="#c9141f" stroke-width="13" stroke-linecap="round"></path>
+					</svg>
+					<Image src={robot} alt="" widths={[220, 440]} sizes="(max-width: 900px) 24vw, 210px" />
+				</div>
+			</div>
 			<p class="bubble" data-reply hidden></p>
 		</div>
-		<div class="tries" role="group" aria-labelledby="rules-ask" data-tries hidden>
+		<div class="tries" role="group" aria-labelledby="rules-ask" data-controls hidden>
 			<p id="rules-ask">{t.ask}</p>
 			{
-				t.tries.map(({ name, pass, says }) => (
-					<button class="button" type="button" aria-pressed="false" data-pass={pass ? '' : undefined} data-says={says}>
+				t.tries.map(({ name, pass, says }, i) => (
+					<button class={i ? 'button' : 'button primary'} type="button" aria-pressed="false" data-pass={pass ? '' : undefined} data-says={says}>
 						{name}
 					</button>
 				))
@@ -50,6 +60,16 @@ const { t } = Astro.props as { t: Text['rules'] };
 				}
 			</dl>
 		</noscript>
+		<ul class="points">
+			{
+				t.points.map(([title, line]) => (
+					<li>
+						<h3>{title}</h3>
+						<p>{line}</p>
+					</li>
+				))
+			}
+		</ul>
 	</div>
 </section>
 
@@ -106,11 +126,31 @@ const { t } = Astro.props as { t: Text['rules'] };
 	}
 	.arm {
 		transform-origin: 26px 79px;
-		transition: transform 420ms var(--out);
 	}
 	.robot {
 		left: 0;
 		width: 17cqw;
+	}
+	.steps {
+		position: relative;
+	}
+	.steps :global(img) {
+		position: relative;
+	}
+	.page {
+		position: absolute;
+		left: 72%;
+		top: 47%;
+		width: 50%;
+		rotate: 8deg;
+		overflow: visible;
+	}
+	.cross,
+	.gate:global([data-cross]) .tick {
+		visibility: hidden;
+	}
+	.gate:global([data-cross]) .cross {
+		visibility: visible;
 	}
 	.gate:global([data-pass='no']) .robot {
 		translate: var(--stop);
@@ -160,13 +200,32 @@ const { t } = Astro.props as { t: Text['rules'] };
 		text-align: center;
 		font-weight: 650;
 	}
+	/* The first try keeps its colour: pressed is said with a line under the name, too. */
 	.tries [aria-pressed='true'] {
-		background: var(--ink);
-		color: #fff;
+		text-decoration: underline 4px;
+		text-underline-offset: 6px;
 	}
-	:global([data-night]) .tries [aria-pressed='true'] {
-		background: var(--ochre);
+	.tries [aria-pressed='true']:not(.primary) {
+		background: var(--orange);
 		color: var(--ink);
+	}
+	.points {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 24px clamp(24px, 4vw, 56px);
+		margin-top: clamp(48px, 6vw, 80px);
+	}
+	.points li {
+		padding-top: 18px;
+		border-top: 4px solid currentColor;
+	}
+	.points p {
+		margin-top: 8px;
+	}
+	@media (max-width: 700px) {
+		.points {
+			grid-template-columns: minmax(0, 1fr);
+		}
 	}
 	dl {
 		margin-top: 28px;
@@ -178,6 +237,16 @@ const { t } = Astro.props as { t: Text['rules'] };
 		margin: 0 0 12px;
 	}
 	@media (prefers-reduced-motion: no-preference) {
+		.arm {
+			transition: transform 420ms var(--out);
+		}
+		/* The tick stays until the guard has asked to see it. */
+		.gate:global([data-cross]) .tick {
+			animation: before 1.1s step-end;
+		}
+		.gate:global([data-cross]) .cross {
+			animation: after 1.1s step-end;
+		}
 		.gate:global([data-pass='no']) .robot {
 			animation: refused 1.15s linear;
 		}
@@ -192,6 +261,16 @@ const { t } = Astro.props as { t: Text['rules'] };
 		}
 		.bubble {
 			animation: answer 320ms 620ms var(--out) backwards;
+		}
+	}
+	@keyframes before {
+		from {
+			visibility: visible;
+		}
+	}
+	@keyframes after {
+		from {
+			visibility: hidden;
 		}
 	}
 	@keyframes refused {
@@ -227,14 +306,52 @@ const { t } = Astro.props as { t: Text['rules'] };
 			transform: scale(0.7);
 		}
 	}
+	/* On a computer the title, the scene and its buttons arrive together. */
+	@media (min-width: 901px) {
+		.rules {
+			padding-top: clamp(40px, 6svh, 112px);
+		}
+		h2 {
+			font-size: clamp(2.5rem, 1rem + 3.1vw, 4.5rem);
+		}
+		.gate {
+			width: clamp(640px, (100svh - 465px) * 2.34, min(100%, 1100px));
+			/* Room for a bubble of two lines. */
+			margin-top: 48px;
+		}
+		.bubble {
+			/* Two lines for the longest answer, also when the scene is small. */
+			max-width: min(560px, 54cqw + (100vw - 100cqw) / 2 - 24px);
+			font-size: clamp(1rem, 2.2cqw, 1.375rem);
+		}
+		.tries {
+			margin-top: 20px;
+		}
+	}
 	@media (max-width: 900px) {
 		.words {
 			grid-template-columns: minmax(0, 1fr);
+		}
+		.tries {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 8px;
+			margin-top: 16px;
+		}
+		.tries p,
+		.tries .primary {
+			grid-column: 1 / -1;
+		}
+		.tries .button {
+			min-height: 48px;
+			padding: 6px 8px;
+			font-size: 1rem;
 		}
 		.gate {
 			--stop: 11cqw;
 			--home: 56cqw;
 			aspect-ratio: 1 / 0.86;
+			margin-top: 20px;
 			width: calc(100% + var(--gutter));
 			margin-left: calc(var(--gutter) * -0.5);
 		}
@@ -265,20 +382,23 @@ const { t } = Astro.props as { t: Text['rules'] };
 </style>
 
 <script>
-	import { calm, onceVisible } from '../scripts/motion.ts';
+	import { onceVisible } from '../scripts/motion.ts';
 
 	const gate = document.querySelector<HTMLElement>('[data-gate]')!;
 	const answer = gate.querySelector<HTMLElement>('[data-reply]')!;
-	const tries = gate.parentElement!.querySelector<HTMLElement>('[data-tries]')!;
+	const tries = gate.parentElement!.querySelector<HTMLElement>('[data-controls]')!;
 	const buttons = [...tries.querySelectorAll('button')];
 
 	/** The robot walks to the barrier. It opens, or it doesn't, and the guard says why. */
 	const go = (button: HTMLButtonElement) => {
 		for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
 		delete gate.dataset.pass;
+		delete gate.dataset.cross;
 		answer.hidden = true;
 		void gate.offsetWidth;
 		gate.dataset.pass = 'pass' in button.dataset ? 'yes' : 'no';
+		// Only the first try is about the page: the tests turn out to fail.
+		if (button === buttons[0]) gate.dataset.cross = '';
 		answer.textContent = button.dataset.says!;
 		answer.hidden = false;
 	};
@@ -291,6 +411,7 @@ const { t } = Astro.props as { t: Text['rules'] };
 		});
 	}
 	onceVisible(gate, () => {
-		if (!calm.matches && !gate.dataset.pass) go(buttons[0]);
+		// Without motion this is already how the first try ends.
+		if (!gate.dataset.pass) go(buttons[0]);
 	});
 </script>

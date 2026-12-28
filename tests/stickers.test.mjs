@@ -18,3 +18,22 @@ test('every group has stickers, and no sticker is there twice', () => {
 	for (const group of GROUPS) assert.ok(STICKERS.some((sticker) => sticker.group === group), group);
 	assert.equal(new Set(STICKERS.map(({ id }) => id)).size, STICKERS.length);
 });
+
+const tools = STICKERS.filter(({ group }) => group !== 'say');
+
+test('every tool sticker has a place in the three languages, and every place has its sticker', () => {
+	for (const [lang, { skills }] of Object.entries(TEXTS)) {
+		assert.deepEqual(Object.keys(skills.where).sort(), tools.map(({ id }) => id).sort(), lang);
+		for (const [id, place] of Object.entries(skills.where)) assert.ok(place, `${lang}: ${id}`);
+	}
+});
+
+test('every tool sticker has a name to say, the hexagon in each language', () => {
+	for (const { id, name } of tools) assert.equal(Boolean(name), id !== 'hexagon', id);
+	assert.deepEqual(Object.values(TEXTS).map(({ skills }) => skills.hexagon).sort(), ['Arquitectura hexagonal', 'Hexagonal architecture', 'Hexagonale architectuur']);
+});
+
+test('the eight he uses most are the big stickers', () => {
+	const big = STICKERS.filter((sticker) => sticker.big).map(({ id }) => id);
+	assert.deepEqual(big.sort(), ['aws', 'claude', 'django', 'docker', 'fastapi', 'postgresql', 'python', 'terraform']);
+});

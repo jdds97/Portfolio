@@ -2,22 +2,23 @@
 
 **[jdds97.github.io/Portfolio](https://jdds97.github.io/Portfolio/)**, in [English](https://jdds97.github.io/Portfolio/), [Spanish](https://jdds97.github.io/Portfolio/es/) and [Dutch](https://jdds97.github.io/Portfolio/nl/).
 
-I'm Jesús de Dios, a software engineer who works on backend and architecture. A list of technologies says little about how somebody works, so this page lets you try the ideas behind my projects.
+I'm Jesús de Dios, a software engineer who works on backend and architecture. A list of technologies says little about how somebody works, so this page lets you try the ideas behind my projects. You press a button, and I build what happens behind it.
 
-![A cartoon of me pushes a trolley with a database, a mailbox, a list of tests and an alarm through Seville](docs/hero.webp)
+![Somebody presses Book on a phone. The booking goes through my code, the data, the queue and the notices. Then a piece breaks, the message waits, and I fix it](docs/hero.webp)
 
 ## Things to try
 
-| Part | What it shows |
-| --- | --- |
-| **The trolley** | Pieces of a system, one by one. Do we need it? Each answer is a decision I took in a real project |
-| **The canal** | Seven services are seven houses, and events are envelopes. Turn one off, send a message twice, or let an old one arrive late |
-| **The wall** | 1,727 tiles, one for each report that was sent. 28 never arrived |
-| **The missing booking** | Two lists that should agree. Find the difference without opening all of them |
-| **The checklist** | How I take a task to done. It won't let you cross off the last line first |
-| **The barrier** | The house rules of my AI agents. Choose what the robot tries, and see if the guard lets it pass |
+| Part | What you do | What it says |
+| --- | --- | --- |
+| **The button** | Book a flat, or break a piece | A message can wait. The booking is already safe |
+| **The canal** | Turn off a service | The other six keep working, and nothing gets lost |
+| **The wall** | Look for the 28 reports that never arrived | "Sent" is not proof |
+| **The missing booking** | Find the row that doesn't match | A good comparison saves opening everything |
+| **The door** | Jump 24 hours with each fix | The mistake was mine, and so was the proper fix |
+| **The barrier** | Choose what the robot tries | I use AI every day, with limits that are code |
+| **The laptop** | Press a sticker | Where I used each tool |
 
-![Seven canal houses. An envelope flies from Bookings to Check-in, and then to Locks](docs/canal.webp)
+![Seven canal houses, one for each service. Check-in goes dark, so the booking waits at its door. When the lights come back it goes in, and then to Locks](docs/canal.webp)
 
 The canal follows the same rules as the real system: a service that is off keeps its messages, a repeated one counts once, and an old version never replaces a new one. The rules are in [`src/lib/canal.ts`](src/lib/canal.ts), without any drawing code, and [`tests/canal.test.mjs`](tests/canal.test.mjs) checks them.
 
@@ -28,7 +29,7 @@ Astro builds four static pages. The browser gets HTML, one style block and small
 ```text
 src/content/     All the texts, one file for each language, with the same shape
 src/components/  One component for each part of the page
-src/lib/         Rules without the browser: canal, trolley, wall, exercise
+src/lib/         Rules without the browser: the button, the canal, the wall
 src/scripts/     What moves. It draws what src/lib decides
 src/assets/art/  The drawings
 tests/           Rules, texts and the built HTML
@@ -46,10 +47,10 @@ Some decisions, and why:
 
 - All the text is there without JavaScript.
 - With reduced motion, nothing flies and the games still work.
+- What starts by itself plays once, and stops.
 - Everything works with the keyboard, and changes are announced to screen readers.
 - The first visit follows the language of the browser. If you choose another one, the page remembers it.
 - The bulb in the header turns off the lights.
-- The stickers on the laptop are decoration. Everything they say is also in the list next to them.
 - Nothing makes a sound by itself. The techno in the last section starts with a button, and it stops when you leave that part.
 
 ## Run it
@@ -68,7 +69,7 @@ npm run dev
 | `npm run build` | Build to `dist/` |
 | `npm run preview` | Serve the build |
 | `npm run check:live` | Open every project linked from the page and look for a text that has to be there. A status 200 is not enough |
-| `npm run og` | Draw `public/og.png` again. It needs Chrome, or `CHROME_PATH` |
+| `npm run og` | Draw `public/og.png` again. It needs a build first, and Chrome, or `CHROME_PATH` |
 
 `SITE_URL` and `BASE_PATH` set the address. For GitHub Pages:
 

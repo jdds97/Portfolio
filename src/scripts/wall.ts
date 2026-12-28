@@ -1,10 +1,10 @@
 import { columnsFor, MISSING, missingTiles, REPORTS } from '../lib/sheet.ts';
-import { seeded } from '../lib/random.ts';
-import { calm, whileVisible } from './motion.ts';
+import { reportMotifs } from '../lib/tiles.ts';
+import { calm, onceVisible, whileVisible } from './motion.ts';
 
 /*
- * Every tile looks fine from far away. Under the magnifying glass, 28 are not there.
- * The glass moves on its own until somebody takes it.
+ * Every tile is a report. The 28 that never arrived fall once, on their own.
+ * Then the visitor can put them back and look for them with the magnifying glass.
  */
 const canvas = document.querySelector<HTMLCanvasElement>('[data-wall]');
 const ctx = canvas?.getContext('2d');
@@ -12,14 +12,13 @@ const ctx = canvas?.getContext('2d');
 if (canvas && ctx) {
 	const section = canvas.closest('section')!;
 	const countNode = section.querySelector<HTMLElement>('[data-found]')!;
-	const label = section.querySelector<HTMLElement>('[data-label]')!;
-	const drop = section.querySelector<HTMLButtonElement>('[data-drop]')!;
+	const of = section.querySelector<HTMLElement>('[data-of]')!;
+	const status = section.querySelector<HTMLElement>('[role="status"]')!;
+	const button = section.querySelector<HTMLButtonElement>('[data-drop]')!;
 	const INK = '#17123a';
 	const HOLE = '#ff6a1f';
-	const words = JSON.parse(canvas.dataset.words!) as Record<'found' | 'all' | 'drop' | 'again', string>;
-
-	const random = seeded(29);
-	const motif = Array.from({ length: REPORTS }, () => Math.floor(random() * 16));
+	const words = JSON.parse(canvas.dataset.words!) as { never: string };
+	const motif = reportMotifs(REPORTS);
 	const sprite = new Image();
 	const base = document.createElement('canvas'); // the wall, already painted
 	const pen = base.getContext('2d')!;
@@ -32,32 +31,33 @@ if (canvas && ctx) {
 	let missing: number[] = [];
 	const found = new Set<number>();
 	const falling: { tile: number; x: number; y: number; vy: number; vx: number; turn: number; wait: number }[] = [];
-	const glass = { x: 0, y: 0, tx: 0, ty: 0, held: false, target: -1, rest: 0 };
+	const glass = { x: 0, y: 0, tx: 0, ty: 0, held: false };
 	const drops: number[] = [];
 	let frame = 0;
 	let last = 0;
 	let ready = false;
 	let visible = false;
+	let dropped = false; // the 28 have fallen, or are falling
+	let hunting = false; // the visitor has the glass
 
 	const place = (tile: number) => ({ x: (tile % columns) * cell, y: Math.floor(tile / columns) * cell });
 
-	/** The classic lattice of a tiled Seville courtyard. */
+	/** The classic lattice of a tiled Seville courtyard, in blues only: orange is kept for the holes. */
 	function colour(tile: number) {
 		const col = tile % columns;
 		const row = Math.floor(tile / columns);
 		const down = (col + row) % 12 === 0;
 		const up = (((col - row) % 12) + 12) % 12 === 0;
-		if (down && up) return '#ff9a5c';
-		if (down || up) return '#ffcf5a';
-		return (col + row) % 2 ? '' : '#cfe4ff';
+		if (down || up) return '#a9c4ff';
+		return (col + row) % 2 ? '' : '#dcebff';
 	}
 
 	function tileAt(target: CanvasRenderingContext2D, index: number, x: number, y: number, size: number) {
-		const m = motif[index];
+		const [mx, my] = motif[index];
 		const s = sprite.naturalWidth / 4;
 		// From far away the painted border is only noise, so small tiles show the drawing alone.
 		const cut = size < 40 ? s * 0.17 : 0;
-		target.drawImage(sprite, (m % 4) * s + cut, Math.floor(m / 4) * s + cut, s - cut * 2, s - cut * 2, x, y, size, size);
+		target.drawImage(sprite, mx * s + cut, my * s + cut, s - cut * 2, s - cut * 2, x, y, size, size);
 		const tint = colour(index);
 		if (tint) {
 			target.globalCompositeOperation = 'multiply';
@@ -94,7 +94,7 @@ if (canvas && ctx) {
 
 	function setCount() {
 		countNode.textContent = String(found.size);
-		label.textContent = found.size === MISSING ? words.all : words.found;
+		of.hidden = !hunting;
 	}
 
 	function find(tile: number, falls = false) {
@@ -104,19 +104,26 @@ if (canvas && ctx) {
 		hole(pen, x, y, cell);
 		if (falls) falling.push({ tile, x, y, vy: -60 - Math.random() * 120, vx: (Math.random() - 0.5) * 90, turn: 0, wait: 0 });
 		setCount();
-		if (found.size === MISSING) drop.textContent = words.again;
+		if (hunting && found.size === MISSING) status.textContent = `${MISSING} ${words.never}`;
 	}
 
-	/** No tile left in the air or about to fall, and the button says what it said first. */
-	function rearm() {
+	/** No tile left in the air or about to fall. */
+	function still() {
 		drops.splice(0).forEach(clearTimeout);
 		falling.length = 0;
-		drop.textContent = words.drop;
+	}
+
+	/** The 28 fall one by one while the third figure counts them. */
+	function drop() {
+		if (hunting) return;
+		dropped = true;
+		missing.forEach((tile, i) => drops.push(window.setTimeout(() => find(tile, true), i * 80)));
 	}
 
 	function lens() {
 		const r = Math.min(110, Math.max(66, width * 0.075));
-		const zoom = (r * 0.78) / cell;
+		// Big enough to see a tile, small enough to show several at once.
+		const zoom = (r * 0.56) / cell;
 		const { x, y } = glass;
 		ctx!.save();
 		ctx!.beginPath();
@@ -136,7 +143,7 @@ if (canvas && ctx) {
 				const py = y + (row * cell - y) * zoom;
 				if (missing.includes(tile)) {
 					hole(ctx!, px, py, size);
-					if (Math.hypot(px + size / 2 - x, py + size / 2 - y) < r * 0.6) find(tile);
+					if (Math.hypot(px + size / 2 - x, py + size / 2 - y) < r * 0.85) find(tile);
 				} else tileAt(ctx!, tile, px, py, size);
 			}
 		}
@@ -169,7 +176,7 @@ if (canvas && ctx) {
 		ctx!.clearRect(0, 0, canvas!.width, canvas!.height);
 		ctx!.drawImage(base, 0, 0);
 		ctx!.setTransform(ratio, 0, 0, ratio, 0, 0);
-		lens();
+		if (hunting) lens();
 		for (const f of falling) {
 			f.vy += 1500 * dt;
 			f.x += f.vx * dt;
@@ -191,23 +198,6 @@ if (canvas && ctx) {
 		frame = requestAnimationFrame(loop);
 		const dt = Math.min(0.04, (now - last) / 1000);
 		last = now;
-		if (!glass.held) {
-			glass.rest -= dt;
-			if (glass.rest <= 0) {
-				const left = missing.filter((tile) => !found.has(tile));
-				const near = left.sort((a, b) => {
-					const p = place(a);
-					const q = place(b);
-					return Math.hypot(p.x - glass.x, p.y - glass.y) - Math.hypot(q.x - glass.x, q.y - glass.y);
-				})[Math.min(left.length - 1, 2)];
-				if (near !== undefined) {
-					const p = place(near);
-					glass.tx = p.x + cell / 2;
-					glass.ty = p.y + cell / 2;
-				}
-				glass.rest = 2.4;
-			}
-		}
 		const ease = 1 - Math.exp(-dt * (glass.held ? 22 : 2.6));
 		glass.x += (glass.tx - glass.x) * ease;
 		glass.y += (glass.ty - glass.y) * ease;
@@ -227,46 +217,60 @@ if (canvas && ctx) {
 		cell = width / columns;
 		if (again) {
 			missing = missingTiles(columns);
+			still();
 			found.clear();
+			// Without motion, or once they have fallen, a new wall shows its holes straight away.
+			if (!hunting && (dropped || calm.matches)) missing.forEach((tile) => found.add(tile));
 			setCount();
-			rearm();
 			glass.x = glass.tx = width * 0.3;
 			glass.y = glass.ty = height * 0.4;
 		}
 		paint();
-		if (calm.matches) for (const tile of missing) find(tile);
 		draw(0);
 	}
 
-	const move = (event: PointerEvent) => {
-		const box = canvas.getBoundingClientRect();
-		glass.held = true;
-		glass.tx = event.clientX - box.left;
-		glass.ty = event.clientY - box.top;
+	/** Moves the glass, inside the wall. */
+	function look(x: number, y: number) {
+		if (!hunting) return;
+		glass.tx = Math.min(width, Math.max(0, x));
+		glass.ty = Math.min(height, Math.max(0, y));
 		if (calm.matches) {
 			glass.x = glass.tx;
 			glass.y = glass.ty;
 			draw(0);
 		}
+	}
+
+	const move = (event: PointerEvent) => {
+		const box = canvas.getBoundingClientRect();
+		glass.held = true;
+		look(event.clientX - box.left, event.clientY - box.top);
 	};
 	canvas.addEventListener('pointermove', move);
 	canvas.addEventListener('pointerdown', move);
-	canvas.addEventListener('pointerleave', () => {
+	canvas.addEventListener('pointerleave', () => (glass.held = false));
+	// The same hunt with the keyboard: one tile for each press of an arrow.
+	canvas.addEventListener('keydown', (event) => {
+		const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
+		if (!step || !hunting) return;
+		event.preventDefault();
 		glass.held = false;
-		glass.rest = 1.2;
+		look(glass.tx + step[0] * cell, glass.ty + step[1] * cell);
 	});
 
-	drop.addEventListener('click', () => {
-		if (found.size === MISSING) {
-			found.clear();
-			rearm();
-			paint();
-			setCount();
-			return;
-		}
-		missing
-			.filter((tile) => !found.has(tile))
-			.forEach((tile, i) => drops.push(window.setTimeout(() => find(tile, true), i * 55)));
+	/* Every tile back in its place, and the glass in the visitor's hand. */
+	button.addEventListener('click', () => {
+		hunting = true;
+		still();
+		found.clear();
+		status.textContent = '';
+		canvas.classList.add('hunting');
+		canvas.tabIndex = 0;
+		setCount();
+		glass.x = glass.tx = width / 2;
+		glass.y = glass.ty = height / 2;
+		paint();
+		draw(0);
 	});
 
 	const start = () => {
@@ -274,10 +278,11 @@ if (canvas && ctx) {
 		sprite.src = getComputedStyle(document.documentElement).getPropertyValue('--tiles').replace(/^url\(["']?|["']?\)$/g, '');
 		sprite.decode().then(() => {
 			ready = true;
-			drop.hidden = calm.matches;
+			button.hidden = false;
 			resize();
 			new ResizeObserver(resize).observe(canvas);
 			run();
+			if (!calm.matches) onceVisible(canvas, () => setTimeout(drop, 500), 0.6);
 		});
 	};
 	const run = () => {

@@ -2,7 +2,6 @@
 import type { Lang } from '../content/index.ts';
 import { pathOf, TEXTS } from '../content/index.ts';
 import Layout from '../layouts/Layout.astro';
-import Agents from './Agents.astro';
 import Arrival from './Arrival.astro';
 import Cache from './Cache.astro';
 import Canal from './Canal.astro';
@@ -13,7 +12,6 @@ import Me from './Me.astro';
 import Posters from './Posters.astro';
 import Rules from './Rules.astro';
 import Skills from './Skills.astro';
-import Task from './Task.astro';
 import Topics from './Topics.astro';
 import Wall from './Wall.astro';
 
@@ -22,7 +20,7 @@ const t = TEXTS[lang];
 ---
 
 <Layout lang={lang} title={t.meta.title} description={t.meta.description} path={pathOf(lang)}>
-	<Hero t={t.hero} things={t.things} email={t.nav.email} />
+	<Hero t={t.hero} job={t.meta.job} email={t.nav.email} />
 	<Canal t={t.volts} />
 	<Topics t={t.topics} />
 	<Wall t={t.wall} locale={t.locale} />
@@ -31,7 +29,6 @@ const t = TEXTS[lang];
 			<div class="words">
 				<h2 id="booking-title">{t.booking.title}</h2>
 				{t.booking.text.map((text) => <p>{text}</p>)}
-				<p class="after">{t.booking.after}</p>
 			</div>
 			<Exercise t={t.booking} />
 		</div>
@@ -39,8 +36,6 @@ const t = TEXTS[lang];
 	<Cache t={t.cache} />
 	<Career t={t.career} />
 	<Posters t={t.projects} />
-	<Task t={t.task} />
-	<Agents t={t.agents} />
 	<Rules t={t.rules} />
 	<Skills t={t.skills} />
 	<Me t={t.me} />
@@ -63,10 +58,6 @@ const t = TEXTS[lang];
 	}
 	.words p {
 		margin-top: 20px;
-	}
-	.after {
-		color: var(--soft);
-		font-size: 1rem;
 	}
 	@media (max-width: 900px) {
 		.booking .wrap {

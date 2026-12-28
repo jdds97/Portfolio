@@ -9,6 +9,8 @@ export interface Sticker {
 	group: Group;
 	shape: 'round' | 'square' | 'pill' | 'word' | 'say' | 'hexagon' | 'drawing';
 	name?: string;
+	/** The ones he uses most are bigger. */
+	big?: boolean;
 	/** Colours of the paper and of the letters. */
 	back?: string;
 	ink?: string;
