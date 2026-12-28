@@ -116,6 +116,8 @@ const choose = false;
 	--text: 'Onest Variable', 'Onest fallback', system-ui, sans-serif;
 	--out: cubic-bezier(0.22, 1, 0.36, 1);
 	--gutter: clamp(20px, 5vw, 72px);
+	/* The header and the first screen grow with big monitors. */
+	--wide: max(1360px, min(75vw, 150svh) + 144px);
 	color-scheme: light;
 }
 :root[data-night] {
@@ -332,6 +334,7 @@ main:focus {
 	display: flex;
 	align-items: center;
 	gap: 28px;
+	width: min(100%, var(--wide));
 	min-height: 72px;
 }
 .home {
