@@ -248,11 +248,15 @@ export const nl: Text = {
 			play: 'Zet wat techno op',
 			stop: 'Stop de muziek',
 		},
+		reading: {
+			title: 'En de rustige kant',
+			text: 'Ik lees ook, vooral filosofie. Die boeken hebben geen tests die zeggen of je het goed hebt.',
+			alt: 'Tekening van Jesús die in het gras leest, naast een sinaasappelboom en een stapel boeken',
+		},
 		likes: [
 			{ id: 'gym', title: 'De sportschool', text: 'Staat op bijna elke takenlijst die ik schrijf.', alt: 'Tekening van Jesús die met veel moeite een halter optilt' },
 			{ id: 'games', title: 'Games', text: 'Op een pc. De onderdelen kiezen is de helft van het spel.', alt: 'Tekening van Jesús die met een koptelefoon op achter zijn computer speelt' },
 			{ id: 'films', title: 'Films en series', text: 'Ik zet ze sneller op de lijst dan ik ze kijk.', alt: 'Tekening van Jesús op een bank met een grote emmer popcorn' },
-			{ id: 'books', title: 'Filosofie', text: 'Boeken zonder tests die zeggen of je het goed hebt.', alt: 'Tekening van Jesús op een stapel grote boeken' },
 			{ id: 'travel', title: 'Reizen', text: 'Italië, Litouwen, de Verenigde Staten. Er is altijd een volgende.', alt: 'Tekening van Jesús die met een koffer loopt' },
 			{ id: 'boards', title: 'Klussen thuis', text: 'De lampen heb ik zelf ingesteld. Soms gaan ze zelfs meteen aan.', alt: 'Tekening van Jesús aan een werkbank, met een kleine printplaat en een gloeilamp' },
 		],

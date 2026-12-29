@@ -247,11 +247,15 @@ export const en = {
 			play: 'Play some techno',
 			stop: 'Stop the music',
 		},
+		reading: {
+			title: 'And the quiet side',
+			text: 'I read too, mostly philosophy. Those books have no tests to tell you if you got it right.',
+			alt: 'Cartoon of Jesús reading on the grass, next to an orange tree and a pile of books',
+		},
 		likes: [
 			{ id: 'gym', title: 'The gym', text: "It's on almost every list I write.", alt: 'Cartoon of Jesús lifting a barbell with a lot of effort' },
 			{ id: 'games', title: 'Video games', text: 'On a PC. Choosing the parts is half the game.', alt: 'Cartoon of Jesús playing on his computer with headphones on' },
 			{ id: 'films', title: 'Films and series', text: 'I add them to the list faster than I watch them.', alt: 'Cartoon of Jesús on a sofa with a big bucket of popcorn' },
-			{ id: 'books', title: 'Philosophy', text: 'Books with no tests to tell you if you got it right.', alt: 'Cartoon of Jesús sitting on a pile of big books' },
 			{ id: 'travel', title: 'Travelling', text: 'Italy, Lithuania, the United States. There is always a next one.', alt: 'Cartoon of Jesús walking with a suitcase' },
 			{ id: 'boards', title: 'Building things at home', text: 'I set up the lights myself. Sometimes they even turn on the first time.', alt: 'Cartoon of Jesús at a workbench, with a small circuit board and a light bulb' },
 		],

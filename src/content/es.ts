@@ -248,11 +248,15 @@ export const es: Text = {
 			play: 'Pon algo de techno',
 			stop: 'Para la música',
 		},
+		reading: {
+			title: 'Y el otro lado',
+			text: 'También leo, sobre todo filosofía. Son libros sin tests que te digan si lo has entendido.',
+			alt: 'Dibujo de Jesús leyendo en el césped, junto a un naranjo y una pila de libros',
+		},
 		likes: [
 			{ id: 'gym', title: 'El gimnasio', text: 'Sale en casi todas las listas de tareas que escribo.', alt: 'Dibujo de Jesús levantando una barra con mucho esfuerzo' },
 			{ id: 'games', title: 'Los videojuegos', text: 'En PC. Elegir las piezas es la mitad del juego.', alt: 'Dibujo de Jesús jugando en su ordenador con los cascos puestos' },
 			{ id: 'films', title: 'El cine y las series', text: 'Las apunto más rápido de lo que las veo.', alt: 'Dibujo de Jesús en un sofá con un cubo enorme de palomitas' },
-			{ id: 'books', title: 'La filosofía', text: 'Libros sin tests que te digan si lo has entendido.', alt: 'Dibujo de Jesús sentado en una pila de libros enormes' },
 			{ id: 'travel', title: 'Viajar', text: 'Italia, Lituania, Estados Unidos. Siempre hay un siguiente.', alt: 'Dibujo de Jesús caminando con una maleta' },
 			{ id: 'boards', title: 'Cacharrear en casa', text: 'Las luces las monté yo. A veces hasta se encienden a la primera.', alt: 'Dibujo de Jesús en una mesa de trabajo, con una placa pequeña y una bombilla' },
 		],
