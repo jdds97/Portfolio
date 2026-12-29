@@ -242,9 +242,9 @@ export const es: Text = {
 		alt: 'Jesús, con el pelo corto y rizado, barba y gafas redondas',
 		text: 'Soy de Dos Hermanas, al lado de Sevilla. He vivido en Róterdam y me gustó. Grabo y edito partidos del club de fútbol sala de mi pueblo.',
 		music: {
-			title: 'Música alta y un libro',
-			text: 'Me encantan la electrónica y los festivales. Y sí, me llevo un libro.',
-			alt: 'Dibujo de Jesús leyendo en el césped de un festival, mientras dos personas bailan junto a una torre de altavoces',
+			title: 'Música alta',
+			text: 'Me encantan la electrónica y los festivales.',
+			alt: 'Dibujo de Jesús bailando en el césped de un festival con dos amigos, junto a una torre de altavoces',
 			play: 'Pon algo de techno',
 			stop: 'Para la música',
 		},

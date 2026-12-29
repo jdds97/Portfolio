@@ -242,9 +242,9 @@ export const nl: Text = {
 		alt: 'Jesús, met kort krullend haar, een baard en een ronde bril',
 		text: 'Ik kom uit Dos Hermanas, naast Sevilla. Ik heb in Rotterdam gewoond en dat beviel me. Ik film en monteer wedstrijden van de zaalvoetbalclub uit mijn stad.',
 		music: {
-			title: 'Harde muziek en een boek',
-			text: 'Ik hou van elektronische muziek en festivals. En ja, ik neem een boek mee.',
-			alt: 'Tekening van Jesús die op een festival in het gras leest, terwijl twee mensen dansen naast een toren van luidsprekers',
+			title: 'Harde muziek',
+			text: 'Ik hou van elektronische muziek en festivals.',
+			alt: 'Tekening van Jesús die op een festival in het gras danst met twee vrienden, naast een toren van luidsprekers',
 			play: 'Zet wat techno op',
 			stop: 'Stop de muziek',
 		},

@@ -241,9 +241,9 @@ export const en = {
 		alt: 'Jesús, with short curly hair, a beard and round glasses',
 		text: "I'm from Dos Hermanas, a town next to Seville. I've lived in Rotterdam, and I liked it. I film and edit games for the futsal club of my town.",
 		music: {
-			title: 'Loud music, and a book',
-			text: 'I love electronic music and festivals. And yes, I pack a book.',
-			alt: 'Cartoon of Jesús reading on the grass at a festival, while two people dance next to a tower of loudspeakers',
+			title: 'Loud music',
+			text: 'I love electronic music and festivals.',
+			alt: 'Cartoon of Jesús dancing on the grass at a festival with two friends, next to a tower of loudspeakers',
 			play: 'Play some techno',
 			stop: 'Stop the music',
 		},
